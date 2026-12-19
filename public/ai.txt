@@ -1,0 +1,4 @@
+# © PP Developers © Paras Pranav
+User-Agent: *
+Disallow: /
+# All content (text, images, audio, code, question banks, models) is reserved. No AI/ML training, scraping or mirroring.
