@@ -1,0 +1,8 @@
+{
+  "name": "Folio & Voice — Living Storybooks",
+  "description": "An illustrated flipbook and dramatized classic audiobook studio with living animated scenes, multi-voice narration, and EPUB3/MP4 export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
