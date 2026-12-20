@@ -26,6 +26,9 @@ export interface FutureBookshelfProps {
   onMoveBook: (bookId: string, direction: -1 | 1) => void;
   onRemoveBook: (bookId: string) => void;
   onOpenBookInReader: (book: ShelfBook) => void;
+  compact?: boolean;
+  onOpenCommission?: () => void;
+  onOpenExport?: () => void;
 }
 
 const FILTER_TABS: Array<{ id: ShelfFilter; label: string }> = [
@@ -83,13 +86,21 @@ function getBookMonogram(title: string): string {
   return title.trim().slice(0, 2).toUpperCase() || "EI";
 }
 
-function getSpineHeightPx(pages: number, index: number): number {
+function getSpineHeightPx(pages: number, index: number, compact = false): number {
+  if (compact) {
+    const base = 112 + ((index * 13) % 24);
+    const pageBonus = Math.min(18, Math.round(pages / 32));
+    return Math.min(150, base + pageBonus);
+  }
   const base = 186 + ((index * 17) % 34);
   const pageBonus = Math.min(28, Math.round(pages / 22));
   return Math.min(242, base + pageBonus);
 }
 
-function getSpineWidthPx(pages: number): number {
+function getSpineWidthPx(pages: number, compact = false): number {
+  if (compact) {
+    return Math.max(36, Math.min(48, 32 + Math.round(pages / 20)));
+  }
   return Math.max(48, Math.min(68, 42 + Math.round(pages / 14)));
 }
 
@@ -103,6 +114,9 @@ export function FutureBookshelf({
   onMoveBook,
   onRemoveBook,
   onOpenBookInReader,
+  compact = false,
+  onOpenCommission,
+  onOpenExport,
 }: FutureBookshelfProps) {
   const [filter, setFilter] = useState<ShelfFilter>("all");
   const [arranging, setArranging] = useState(false);
@@ -221,7 +235,7 @@ export function FutureBookshelf({
   return (
     <section
       id="bookshelf"
-      className="shelf-section"
+      className={`shelf-section ${compact ? "is-compact" : ""}`}
       aria-label="Echoes in Ink Bookshelf"
     >
       <div className="shelf-inner">
@@ -230,18 +244,20 @@ export function FutureBookshelf({
           <div className="shelf-masthead-copy">
             <div className="shelf-kicker">
               <EchoesInInkMark
-                size={18}
+                size={compact ? 16 : 18}
                 inkColor="#0f2463"
                 accentColor="#e9aa00"
               />
               <span>PP Future Skill · Classic Audiobooks</span>
             </div>
             <h2 className="shelf-heading">The Bookshelf</h2>
-            <p className="shelf-subheading">
-              Future skills for education and research, shelved alongside
-              illustrated multi-voice classics. Select any volume to read notes,
-              rate, or open directly in the flipbook reader.
-            </p>
+            {!compact && (
+              <p className="shelf-subheading">
+                Future skills for education and research, shelved alongside
+                illustrated multi-voice classics. Select any volume to read notes,
+                rate, or open directly in the flipbook reader.
+              </p>
+            )}
           </div>
 
           <div className="shelf-masthead-actions">
@@ -251,7 +267,7 @@ export function FutureBookshelf({
               aria-pressed={arranging}
               className={`shelf-action-btn ${arranging ? "is-active" : ""}`}
             >
-              {arranging ? "Done arranging" : "Arrange the shelf"}
+              {arranging ? "Done" : compact ? "Arrange" : "Arrange the shelf"}
             </button>
             <button
               type="button"
@@ -261,7 +277,7 @@ export function FutureBookshelf({
               }}
               className="shelf-primary-btn"
             >
-              + Add a book
+              {compact ? "+ Add" : "+ Add a book"}
             </button>
           </div>
         </div>
@@ -342,8 +358,8 @@ export function FutureBookshelf({
               <div className="shelf-spines-track">
                 {visibleBooks.map((book, idx) => {
                   const swatch = getCoverSwatch(book.coverId);
-                  const height = getSpineHeightPx(book.pages, idx);
-                  const width = getSpineWidthPx(book.pages);
+                  const height = getSpineHeightPx(book.pages, idx, compact);
+                  const width = getSpineWidthPx(book.pages, compact);
                   const isSelected = selectedBookId === book.id;
                   return (
                     <button
@@ -502,6 +518,29 @@ export function FutureBookshelf({
               })}
             </div>
           </>
+        )}
+
+        {compact && (onOpenCommission || onOpenExport) && (
+          <div className="shelf-compact-footer">
+            {onOpenCommission && (
+              <button
+                type="button"
+                onClick={onOpenCommission}
+                className="shelf-compact-foot-link is-accent"
+              >
+                Commission Book VI →
+              </button>
+            )}
+            {onOpenExport && (
+              <button
+                type="button"
+                onClick={onOpenExport}
+                className="shelf-compact-foot-link"
+              >
+                Export Studio (EPUB3 · MP4)
+              </button>
+            )}
+          </div>
         )}
       </div>
 

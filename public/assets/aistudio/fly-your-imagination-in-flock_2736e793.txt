@@ -1,0 +1,1684 @@
+---
+name: fly-your-imagination-in-flock
+description: Build an HTML page whose own text and tables lift off as a live flock of grains, form a shape, then land as the same or a new page. Ready engine, 8 worlds, 9 shapes, 210 uses. Use for flock, swarm, jhund or flying page.
+---
+
+# Fly Your Imagination in Flock (अपनी कल्पना को झुंड में उड़ाएँ)
+
+> **One-file edition (एक फ़ाइल संस्करण).** Everything is inside this file: 1 Guide, 2 Starter page with the full engine, 3 Gate helper, 4 Sixty recipes, 5 One hundred and fifty ideas, 6 Gold ledger.
+> **By hand:** copy all of Part 2 into a file named `my-page.html` and open it in Chrome or Edge on a computer.
+> **With any AI:** attach this file and say: "Use this skill. Copy Part 2 exactly, then change only the content, the FLOCK line and the optional script. Topic: ... World: ... Shape: ..."
+
+# Part 1. Guide (मार्गदर्शिका)
+
+A skill by Paras Pranav. Every pixel of a real HTML page is a grain (कण). The grains rest as the page, lift into a flock (झुंड), fly as a shape (आकृति), and land as a page again. The text stays real: selectable, editable, sortable, readable by a screen reader (स्क्रीन रीडर).
+
+**Start from `starter.html` (Part 2).** It is complete and runs as it is. Change the content and one config line. Do not rebuild the engine from memory.
+
+## 1. Build a page in 5 steps (पाँच चरण)
+
+1. Copy `starter.html` (Part 2) to a new file.
+2. **EDIT 1, the page (पृष्ठ):** replace the headline, note and table inside `<article id="page">`. Write good plain HTML first. Keep it to one screen; the engine shrinks text to 60% at most, then warns in the console.
+3. **EDIT 2, the look (रूप):** set `window.FLOCK = { world, shape, start }`. Open the file with `#mixer` at the end of the address to try every world and shape live.
+4. **EDIT 3, behaviour (व्यवहार), optional:** use `window.Flock` (section 4).
+5. Check with section 7, then deliver one self-contained HTML file.
+
+## 2. Config (सेटिंग): `window.FLOCK`, set before the engine
+
+| Key | Default | Values and meaning |
+|---|---|---|
+| `world` | `dusk` | `dusk` reed lake, `village` huts and palms, `city` lit skyline, `desert` dunes, `ocean`, `meadow` hills, `space`, `paper` (day: cream paper, night: green blackboard) |
+| `shape` | `ribbon` | `ribbon` bird flock, `orbit` ring and core, `vortex` funnel, `wave` cloth, `globe`, `helix` DNA, `infinity`, `heart`, `rangoli` petals |
+| `start` | `day` | `day` or `night` |
+| `flipLight` | `true` | each flight turns day to night and back |
+| `intro`, `introSec` | `true`, `4.2` | the page flies once by itself on load |
+| `caret` | `true` | puts the caret at the end of the headline on load; use `false` when the page is embedded |
+| `spell` | `13` | seconds between the flock writing the headline in the sky; `0` is never |
+| `grains`, `pixels` | `1150000`, `4.4e6` | upper limits; try `400000` and `2e6` for weak computers |
+| `phones` | `false` | phones get the plain page; `true` lets capable ones try |
+| `seed` | `20261` | another number draws another ground |
+
+8 worlds x 9 shapes x 2 lights = 144 looks before any new code.
+
+## 3. HTML hooks (एचटीएमएल संकेत)
+
+| Attribute | On | Does |
+|---|---|---|
+| `data-flock-headline` | one heading | fitted to its box; written in the sky |
+| `data-flock-fly`, `data-flock-land` | buttons | take off, land (Escape also lands) |
+| `data-flock-hold` | up to 5 elements | never turn to grains; stay usable in flight |
+| `data-flock-sort` | `<table>` with `<th aria-sort><button>` | sorting makes rows fly; numbers and text both work |
+| `data-flock-move` | any block | default target of `Flock.move()` |
+| `data-flock-clear` | any element | the ground stays below it (text, buttons, tables and images already count) |
+| `contenteditable="plaintext-only"` | text | edits shake grains loose; in flight, words are written in the sky |
+
+Keep `#stage`, `#page` and `#ground` ids, and both canvas attributes: `content="drawable" layoutsubtree`.
+
+## 4. Controls (नियंत्रण): `window.Flock`
+
+```js
+Flock.fly(el?, keepLight?)          // take off from an element
+Flock.land(); Flock.toggle()
+Flock.turn(() => { /* change the DOM */ }, 5)      // page turn: fly, swap content in mid-air, land after 5 s
+Flock.move(() => { /* reorder the DOM */ }, '.card') // each matched block flies from its old place to its new one
+Flock.write('#note', 3)             // in flight: write this element in the sky for 3 s
+Flock.world('ocean'); Flock.shape('heart'); Flock.light('night')   // change live
+Flock.strike(x, y)                  // scatter the flock at a point
+Flock.refresh()                     // after you change content yourself
+Flock.on('mode', m => {})           // 'fly' | 'land' | 'rest';  Flock.on('plain', why => {})
+Flock.info()                        // mode, grains, level, night, err
+```
+
+All of these are safe where the flight cannot run: `turn` and `move` still make the change, the rest do nothing.
+
+Rules for `move`: target blocks that do not contain each other, and keep their size the same. It animates only at rest; in flight the change simply appears on landing.
+
+### Copy-paste patterns
+
+```js
+// A. Story or lesson: many pages, one file
+const pages = [{ h: 'Page one', p: '...' }, { h: 'Page two', p: '...' }]; let i = 0;
+nextButton.onclick = () => Flock.turn(() => { i = (i + 1) % pages.length; h1.textContent = pages[i].h; note.textContent = pages[i].p; });
+
+// B. Quiz: the right answer makes a heart, a wrong one shakes the question
+choice.onclick = e => { if (e.target.dataset.right !== undefined) { Flock.shape('heart'); Flock.fly(e.target); setTimeout(Flock.land, 5000); }
+  else { result.textContent = 'Try again (फिर कोशिश करें)'; Flock.refresh(); } };
+
+// C. Filter or group cards
+filter.onchange = () => Flock.move(() => cards.sort(byGroup).forEach(c => box.append(c)), '.card');
+
+// D. Clock-driven light
+const hr = new Date().getHours(); Flock.light(hr < 6 || hr >= 18 ? 'night' : 'day');
+
+// E. Timer: fly for the break, land when it ends
+Flock.fly(); setTimeout(Flock.land, 60000);
+```
+
+## 5. Add your own world or shape (नया संसार, नई आकृति)
+
+**World:** add a row to `WORLDS` in the engine: `day` and `night` (five colours each, top to horizon, 0 to 1), `glow`, `shade`, `cloud`, `light` (sun and moon), `stars`, `water` (waterline, `1` is none), `ground`, `ink` (six ground tones, far to near). Day skies must be light, because the page ink is dark; at night the ink turns pale by itself.
+
+**Ground:** add a branch in `drawGround()`. Helpers: `shore`, `ridge`, `tree`, `palm`, `hut`, `stand`. Call `mark(x, y)` or `span(x0, x1, y)` for everything tall, and never draw above `floor`.
+
+**Shape:** add its name to `SHAPES` and a branch in `flock()`. Return a point in CSS pixels around `C`. Use `gR` (three even random numbers per grain), `q` (the same, bell-shaped), `t` (seconds) and `m` (short side of the screen). Two rules learned in testing: keep turning under about 1 radian a second or the springs lag and the figure shrinks; on a closed loop, thicken with `q.yzy`, not `q`, or a gap opens where the loop joins.
+
+**How it works, knob by knob:** Part 6.
+
+## 6. Where it runs (कहाँ चलेगा)
+
+- The flight needs HTML-in-Canvas: Chrome or Edge 157 or newer on a computer (the number comes from the source page; the engine probes the feature, never the version).
+- Everywhere else the **same page appears as ordinary HTML**, with sorting and page turns working. Keep one `.plain-only` line that says so. Say the requirement once to the person; do not promise it on phones.
+- Want a poster or video there instead? Put `gate.js` (Part 3) before the engine.
+- Reduced motion (कम गति): no opening flight, page turns are instant; the Fly button still flies because the reader asked.
+- Fonts load from jsDelivr and fall back to local ones, including Devanagari. For a fully offline file, embed them as base64.
+
+## 7. Check before delivery (जाँच)
+
+- [ ] Opens with no console error; `Flock.info().err` is `0`.
+- [ ] Fly, type in flight, Land, Escape, sort, resize.
+- [ ] Text does not sit on the ground at 1200 x 675 and 1440 x 900.
+- [ ] Headline readable by day and by night.
+- [ ] Plain page: run `delete HTMLCanvasElement.prototype.requestPaint` before the engine; all content must show.
+- [ ] Phone width 390: no sideways scroll.
+- [ ] Speed on a real computer: add `#fps`; the tab title shows fps and grains.
+
+Screenshots without a live GPU: set `window.__FLOCK_TEST = { manual: true, lock: true }` before the engine, then `Flock.fly(); Flock.test.advance(5, 1/30)`.
+
+## 8. House rules (नियम)
+
+- Text: English with the Hindi term in brackets beside it, unless the person asks otherwise.
+- Public pages: no real school name, place or personal details; say "a rural Indian school".
+- Use real data and real quotes only. Sample rows must be labelled as samples.
+- Never fly text someone must read at that moment, such as exam questions with a timer or safety steps.
+- One idea per page, one world, one shape. The flight should explain or reward something.
+
+## 9. Pick an idea (विचार चुनें)
+
+- Part 4: 60 uses that need only config and section 4 controls.
+- Part 5: 150 bigger ideas in 15 fields; many need a new shape, world or data feed. Its knob names map to this engine in the ledger.
+
+# Part 2. Starter page with the full engine: `starter.html`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fly Your Imagination in Flock</title>
+<style>
+/* Fonts come from jsDelivr; without a network the page falls back to local ones and still works. */
+@font-face { font-family: "Bricolage Grotesque Variable"; font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; ascent-override: 79%; descent-override: 13%; line-gap-override: 0%; src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5/files/bricolage-grotesque-latin-standard-normal.woff2) format("woff2"); }
+@font-face { font-family: "Fraunces Variable"; font-style: italic; font-weight: 100 900; font-display: swap; src: url(https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/files/fraunces-latin-standard-italic.woff2) format("woff2"); }
+:root {
+  --ink: #10131a; --ink-soft: rgba(16, 19, 26, .8); --glow: #ffe9d4;
+  --display: "Bricolage Grotesque Variable", "Arial Narrow", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Helvetica Neue", Arial, sans-serif;
+  --note: "Fraunces Variable", Georgia, "Noto Serif Devanagari", "Nirmala UI", "Kohinoor Devanagari", serif;
+  color-scheme: light;
+}
+html, body { height: 100%; }
+body { margin: 0; overflow: hidden; color: var(--ink); font-family: var(--display); }
+#stage { display: block; width: 100%; height: 100%; touch-action: none; }
+#page {
+  --fit: 1;
+  position: relative; box-sizing: border-box; overflow: hidden; width: 100vw; height: 100vh;
+  padding-block: clamp(18px, 3.6vh, 40px) 0;
+  padding-left: max(clamp(20px, 4.4vw, 72px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(20px, 4.4vw, 72px), env(safe-area-inset-right, 0px));
+  display: grid; grid-template-rows: auto auto 1fr; gap: calc(clamp(10px, 2.6vh, 30px) * var(--fit));
+  color: var(--ink); font-family: var(--display); -webkit-font-smoothing: antialiased; cursor: default;
+}
+#page ::selection { background: rgba(255, 233, 212, .85); color: var(--ink); }
+#page [contenteditable] { outline: none; cursor: text; caret-color: var(--ink); }
+#ground { position: absolute; z-index: -1; left: 0; bottom: 0; width: 100%; height: 100%; pointer-events: none; }
+[hidden] { display: none !important; }
+#page :is(a, button):focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; font-size: clamp(12px, 1.6vh, 14px); font-weight: 600; }
+#air { display: flex; align-items: baseline; gap: 1.2em; font-size: 1.25em; visibility: hidden; opacity: 0; transition: opacity .6s ease .5s, visibility 0s linear 1.1s; }
+#page[data-air] #air { visibility: visible; opacity: 1; transition: opacity .6s ease .5s; }
+#air i { font-family: var(--note); font-size: 1.1em; font-weight: 420; color: var(--ink-soft); }
+.text-button { font: inherit; font-weight: 700; color: var(--ink); background: none; border: 0; border-bottom: 1.5px solid currentColor; padding: 0 0 2px; cursor: pointer; }
+.text-button:hover { border-bottom-width: 3px; }
+
+.head { font-size: calc(min(10.4vw, 18.5vh) * var(--fit)); height: 1.72em; max-width: min(13.5em, 84%); }
+h1 { margin: 0; font-size: 1em; line-height: .86; font-weight: 800; font-variation-settings: "wdth" 76; letter-spacing: -.022em; text-wrap: balance; }
+h1:lang(hi) { line-height: 1.15; letter-spacing: 0; }
+.cols { display: grid; grid-template-columns: minmax(0, 30em) minmax(0, 27em); justify-content: space-between; align-items: start; gap: clamp(24px, 6vw, 110px); min-height: 0; font-size: calc(clamp(13px, 2.15vh, 17px) * var(--fit)); }
+.note { display: grid; gap: clamp(12px, 2.6vh, 26px); justify-items: start; min-width: 0; }
+.note p { margin: 0; font-family: var(--note); font-style: italic; font-weight: 420; font-size: 1.24em; line-height: 1.42; text-wrap: pretty; }
+.act { display: flex; align-items: baseline; gap: 1.5em; flex-wrap: wrap; }
+.fly { display: inline-flex; align-items: center; gap: .32em; font: inherit; font-size: 2.05em; font-weight: 800; font-variation-settings: "wdth" 76; letter-spacing: -.012em; line-height: 1; padding: 0 0 .13em; border: 0; border-bottom: .11em solid currentColor; background: none; color: var(--ink); cursor: pointer; }
+.fly svg { width: .62em; height: .62em; transition: transform .25s ease; }
+.fly:hover svg { transform: translate(.1em, -.1em); }
+.hint { font-family: var(--note); font-style: italic; font-size: 1.08em; font-weight: 420; color: var(--ink-soft); }
+
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; min-width: 0; }
+caption { caption-side: top; text-align: left; padding-bottom: .7em; font-size: .9em; font-weight: 600; }
+th, td { text-align: left; padding: .5em 0; }
+th { border-bottom: 2px solid var(--ink); padding-top: 0; }
+td { border-bottom: 1px solid rgba(16, 19, 26, .42); font-weight: 500; font-size: 1.06em; }
+:is(th, td):nth-child(n+2) { text-align: right; }
+td:first-child { font-family: var(--note); font-style: italic; font-size: 1.16em; font-weight: 440; }
+th button { font: inherit; font-size: .9em; font-weight: 700; color: inherit; background: none; border: 0; padding: .2em 0; cursor: pointer; }
+th button::after { content: "\2195"; display: inline-block; margin-left: .45em; opacity: .4; font-weight: 400; }
+th[aria-sort="ascending"] button::after { content: "\2191"; opacity: 1; }
+th[aria-sort="descending"] button::after { content: "\2193"; opacity: 1; }
+
+@media (max-width: 860px), (max-height: 560px) { .cols { grid-template-columns: minmax(0, 1fr); } .wide-only { display: none; } }
+/* the ordinary page, where the flight cannot run */
+.plain-only { display: none; }
+body.plain { overflow: auto; }
+body.plain #page { width: 100%; height: auto; min-height: 100vh; padding-bottom: 40px; }
+body.plain :is([data-flock-fly], #air, .hint) { display: none; }
+body.plain .plain-only { display: block; }
+body.plain .wide-only { display: table; }
+body.plain .head { height: auto; }
+</style>
+</head>
+<body>
+<!-- EDIT 1: the page. Plain, good HTML first. One screen per page. -->
+<canvas id="stage" content="drawable" layoutsubtree>
+  <article id="page" drawable>
+    <svg id="ground" aria-hidden="true"></svg>
+    <header class="top">
+      <span>Your title line (शीर्ष पंक्ति)</span>
+      <span id="air" data-flock-hold><i>Keep typing (लिखते रहें)</i><button class="text-button" type="button" data-flock-land>Land (उतारें)</button></span>
+    </header>
+    <div class="head"><h1 data-flock-headline contenteditable="plaintext-only" spellcheck="false">Let your imagination fly.</h1></div>
+    <div class="cols">
+      <section class="note">
+        <p contenteditable="plaintext-only" spellcheck="false">Every letter here is real text and also a few hundred grains (कण). Press the button and the page lifts into a flock (झुंड), then lands again as the same page. Type over any of this to make it yours.</p>
+        <div class="act">
+          <button class="fly" type="button" data-flock-fly>Fly this page<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="square" aria-hidden="true"><path d="M5 19 18 6M8 5h11v11"/></svg></button>
+          <span class="hint">Click any text and type (क्लिक करके लिखें)</span>
+        </div>
+        <p class="plain-only">The flight needs Chrome or Edge 157 or newer on a computer. Everything else on this page works here.</p>
+      </section>
+      <table class="wide-only" data-flock-sort>
+        <caption>Sample table: press a heading to sort (नमूना तालिका)</caption>
+        <thead><tr>
+          <th scope="col" aria-sort="none"><button type="button">Topic (विषय)</button></th>
+          <th scope="col" aria-sort="descending"><button type="button">Pages (पृष्ठ)</button></th>
+          <th scope="col" aria-sort="none"><button type="button">Minutes (मिनट)</button></th>
+        </tr></thead>
+        <tbody>
+          <tr><td>First idea</td><td>42</td><td>35</td></tr>
+          <tr><td>Second idea</td><td>31</td><td>50</td></tr>
+          <tr><td>Third idea</td><td>24</td><td>20</td></tr>
+          <tr><td>Fourth idea</td><td>18</td><td>45</td></tr>
+          <tr><td>Fifth idea</td><td>9</td><td>15</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+</canvas>
+<!-- EDIT 2: the look. Add #mixer to the address to try every world and shape live. -->
+<script>
+window.FLOCK = { world: 'dusk', shape: 'ribbon', start: 'day' };
+</script>
+<script>
+/* flock-engine.js : Fly Your Imagination in Flock
+ * Skill by Paras Pranav. Engine distilled from the "Swarm" HTML-in-Canvas artifact, made config-driven.
+ * Every pixel of a live HTML page is a grain. Grains rest as the page, lift into a flock, fly, land as the page.
+ * Set window.FLOCK = {...} before this script. Control it afterwards through window.Flock.
+ */
+(function () {
+  'use strict';
+  var C = Object.assign({
+    world: 'dusk',        // dusk village city desert ocean meadow space paper
+    shape: 'ribbon',      // ribbon orbit vortex wave globe helix infinity heart rangoli
+    start: 'day',         // day | night : the light the page opens in
+    flipLight: true,      // each flight turns day to night, or night to day
+    intro: true,          // page flies once by itself after loading (never under reduced motion)
+    introSec: 4.2,        // how long that first flight lasts
+    caret: true,          // put the caret at the end of the headline on load
+    spell: 13,            // seconds between the flock writing the headline in the sky; 0 = never
+    grains: 1150000,      // upper limit on grains
+    pixels: 4.4e6,        // upper limit on pixels in the flock buffer
+    phones: false,        // false: phones and tablets get the plain page (the effect is GPU heavy)
+    seed: 20261           // another number draws another ground
+  }, window.FLOCK || {});
+  var hash = location.hash, pick = function (k) { var m = new RegExp('[#&]' + k + '=([a-z]+)').exec(hash); return m && m[1]; };
+  C.world = pick('world') || C.world; C.shape = pick('shape') || C.shape; C.start = pick('start') || C.start;
+
+  var SHAPES = ['ribbon', 'orbit', 'vortex', 'wave', 'globe', 'helix', 'infinity', 'heart', 'rangoli'];
+  // day / night: five sky colours, top to horizon. water: where the waterline is (1 = no water). ink: ground tones, far to near.
+  var NIGHT = [[.040, .040, .115], [.058, .074, .190], [.080, .135, .270], [.150, .275, .410], [.330, .450, .520]];
+  var WORLDS = {
+    dusk:    { day: [[.430, .530, .680], [.610, .685, .785], [.820, .790, .815], [.965, .815, .700], [.975, .640, .500]], night: NIGHT, glow: [1, .70, .40], shade: [[.60, .55, .68], [.70, .47, .50]], cloud: 1, light: 1, stars: 1, water: .905, ground: 'reeds', ink: ['rgba(74,70,110,.36)', 'rgba(38,40,68,.62)', '#2a2c46', '#23253b', '#1a1c2c', '#10131a'] },
+    village: { day: [[.550, .700, .860], [.720, .820, .880], [.900, .870, .780], [.980, .850, .620], [.990, .740, .460]], night: NIGHT, glow: [1, .74, .38], shade: [[.72, .66, .68], [.80, .58, .46]], cloud: .7, light: 1, stars: 1, water: .935, ground: 'village', ink: ['rgba(120,110,96,.45)', 'rgba(82,78,58,.75)', '#3d3a2a', '#33301f', '#28261a', '#1a1a12'] },
+    city:    { day: [[.500, .560, .700], [.660, .680, .780], [.840, .760, .780], [.970, .760, .660], [.980, .620, .480]], night: NIGHT, glow: [1, .62, .42], shade: [[.58, .54, .66], [.70, .46, .50]], cloud: .8, light: 1, stars: .5, water: .925, ground: 'city', ink: ['rgba(92,84,120,.45)', 'rgba(56,54,84,.78)', '#2c2c46', '#24253a', '#1b1c2c', '#12141c'] },
+    desert:  { day: [[.450, .660, .820], [.660, .780, .820], [.900, .840, .720], [.980, .800, .560], [.970, .660, .400]], night: NIGHT, glow: [1, .72, .36], shade: [[.78, .70, .66], [.84, .60, .44]], cloud: .35, light: 1, stars: 1, water: 1, ground: 'dunes', ink: ['#d79a62', '#b9743f', '#8f5230', '#6d3d27', '#4d2b1f', '#341e18'] },
+    ocean:   { day: [[.400, .640, .810], [.560, .760, .870], [.770, .875, .905], [.930, .920, .860], [.990, .860, .720]], night: NIGHT, glow: [1, .80, .52], shade: [[.70, .76, .84], [.84, .74, .72]], cloud: .9, light: 1, stars: 1, water: .80, ground: 'none', ink: ['#446', '#335', '#224', '#223', '#112', '#112'] },
+    meadow:  { day: [[.500, .740, .900], [.680, .840, .930], [.840, .920, .920], [.950, .950, .840], [.900, .930, .700]], night: NIGHT, glow: [1, .88, .55], shade: [[.78, .84, .90], [.86, .86, .84]], cloud: .8, light: .8, stars: 1, water: 1, ground: 'hills', ink: ['#a3c08c', '#7ba36a', '#54824f', '#3a653e', '#274a30', '#183222'] },
+    space:   { day: [[.620, .600, .800], [.720, .680, .840], [.840, .760, .880], [.920, .820, .880], [.960, .860, .840]], night: [[.015, .015, .050], [.030, .030, .100], [.060, .050, .170], [.110, .070, .240], [.180, .100, .280]], glow: [.95, .70, .85], shade: [[.66, .58, .80], [.80, .62, .80]], cloud: .45, light: .7, stars: 1, water: 1, ground: 'none', ink: ['#446', '#335', '#224', '#223', '#112', '#112'] },
+    paper:   { day: [[.965, .955, .920], [.962, .950, .912], [.958, .945, .905], [.952, .938, .895], [.945, .930, .885]], night: [[.055, .140, .120], [.055, .145, .122], [.058, .150, .126], [.060, .155, .130], [.062, .160, .134]], glow: [1, .9, .7], shade: [[.9, .9, .9], [.9, .9, .9]], cloud: 0, light: 0, stars: 0, water: 1, ground: 'none', ink: ['#446', '#335', '#224', '#223', '#112', '#112'] }
+  };
+  if (!WORLDS[C.world]) C.world = 'dusk';
+  if (SHAPES.indexOf(C.shape) < 0) C.shape = 'ribbon';
+  var world = WORLDS[C.world], shape = SHAPES.indexOf(C.shape);
+
+  var canvas = document.getElementById('stage'), page = document.getElementById('page'), groundSvg = document.getElementById('ground');
+  var all = function (s, r) { return [].slice.call((r || page).querySelectorAll(s)); };
+  var headline = page.querySelector('[data-flock-headline]') || page.querySelector('h1');
+  var flyBtns = all('[data-flock-fly]'), landBtns = all('[data-flock-land]');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TEST = window.__FLOCK_TEST || {};
+  var listeners = {}, plainMode = false;
+  function emit(name, v) { (listeners[name] || []).forEach(function (f) { f(v); }); }
+
+  // ------------------------------------------------------------------ works with or without the GPU: sorting, plain page
+
+  var moveHook = null;                       // set by the GPU part: turns a layout change into flying blocks
+  function move(change, sel) {               // run change(); every element matched by sel flies from where it was to where it is
+    if (!moveHook) { change(); return; }
+    moveHook(change, sel || '[data-flock-move]');
+  }
+  all('table[data-flock-sort]').forEach(function (table) {
+    table.addEventListener('click', function (e) {
+      var b = e.target.closest('th button'); if (!b) return;
+      var th = b.closest('th'), col = th.cellIndex, body = table.tBodies[0], rows = [].slice.call(body.rows);
+      var was = th.getAttribute('aria-sort'), txt = function (r) { return r.cells[col].textContent.trim(); };
+      var num = function (s) { return parseFloat(s.replace(/[^\d.\-]/g, '')); };
+      var numeric = rows.every(function (r) { return /^[^A-Za-z\u0900-\u097F]*\d/.test(txt(r)); });
+      var dir = was === 'descending' ? 'ascending' : was === 'ascending' ? 'descending' : numeric ? 'descending' : 'ascending';
+      var sorted = rows.slice().sort(function (a, c) { return (numeric ? num(txt(a)) - num(txt(c)) : txt(a).localeCompare(txt(c))) * (dir === 'ascending' ? 1 : -1); });
+      move(function () {
+        [].forEach.call(th.parentNode.cells, function (c) { if (c.hasAttribute('aria-sort')) c.setAttribute('aria-sort', 'none'); });
+        th.setAttribute('aria-sort', dir);
+        sorted.forEach(function (r) { body.appendChild(r); });
+      }, rows);
+    });
+  });
+  function css(c) { return 'rgb(' + c.map(function (v) { return Math.round(v * 255); }).join(',') + ')'; }
+  function backdrop() { document.body.style.background = 'linear-gradient(' + world.day.map(css).join(',') + ') fixed'; }
+  backdrop();
+  function plain(why) {                      // the same page as ordinary HTML: nothing is lost but the flight
+    if (plainMode) return; plainMode = true; moveHook = null;
+    if (groundSvg) groundSvg.remove();
+    page.removeAttribute('data-air'); page.style.width = page.style.height = '';
+    document.body.appendChild(page); canvas.remove();
+    document.body.classList.add('plain'); document.body.setAttribute('data-plain', why);
+    Object.assign(api, plainApi); emit('plain', why);
+  }
+  var noop = function () {};
+  var plainApi = {                           // what the controls do when there is no flight
+    fly: noop, land: noop, toggle: noop, write: noop, strike: noop, light: noop, shape: noop, refresh: noop,
+    turn: function (change) { change(); },
+    world: function (name) { if (WORLDS[name]) { world = WORLDS[name]; C.world = name; backdrop(); } },
+    info: function () { return { mode: 'plain', why: document.body.getAttribute('data-plain') }; }
+  };
+  var api = window.Flock = Object.assign({
+    worlds: Object.keys(WORLDS), shapes: SHAPES.slice(), config: C, move: move,
+    on: function (name, f) { (listeners[name] = listeners[name] || []).push(f); return api; }
+  }, plainApi);
+
+  var handheld = /Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  if (handheld && !C.phones) return plain('phone');
+  var gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+  // Two generations of the API exist. Use whichever this browser has; never look at its version.
+  var HAS_SUB = !!(gl && gl.texElementSubImage2D), HAS_OLD = !!(gl && gl.texElementImage2D);
+  if (!gl || !(HAS_SUB || HAS_OLD) || !canvas.requestPaint) return plain('no HTML-in-Canvas');
+  var F32 = gl.getExtension('EXT_color_buffer_float'), F16 = gl.getExtension('EXT_color_buffer_half_float');
+  if (!F32 && !F16) return plain('no float buffers');
+  canvas.addEventListener('webglcontextlost', function () { plain('context lost'); });
+
+  // ------------------------------------------------------------------ shaders
+
+  var VS_QUAD = '#version 300 es\nvoid main(){vec2 p=vec2(float(gl_VertexID&1),float(gl_VertexID>>1))*2.;gl_Position=vec4(p*2.-1.,0.,1.);}';
+  var COMMON = `#version 300 es
+precision highp float; precision highp sampler2D; precision highp int;
+uvec3 pcg3(uvec3 v){v=v*1664525u+1013904223u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;v^=v>>16u;v.x+=v.y*v.z;v.y+=v.z*v.x;v.z+=v.x*v.y;return v;}
+vec3 h3(ivec2 p,int s){return vec3(pcg3(uvec3(uint(p.x),uint(p.y),uint(s))))/4294967295.0;}`;
+
+  // One step of every grain. State: offset from home and velocity, in CSS pixels. Two springs, home and flock, mixed by f.
+  var FS_SIM = COMMON + `
+uniform sampler2D uPos,uVel;
+uniform vec2 uSize,uOrigin;
+uniform float uCell,uD,uTime,uDt,uFlyT,uLandT;
+uniform vec4 uHold[6]; uniform float uHoldW[6];
+uniform vec4 uPtr,uWrite; uniform vec2 uWriteTo; uniform float uScatter; uniform int uShape;
+layout(location=0) out vec4 oPos; layout(location=1) out vec4 oVel;
+vec3 path(float t){
+  return vec3(uSize.x*(0.52+0.25*sin(t*0.61+0.3)+0.08*sin(t*1.37+1.7)),
+              uSize.y*(0.40+0.20*sin(t*0.83+2.1)+0.08*sin(t*1.91+0.4)),
+              uD*(-0.10+0.20*sin(t*0.47+4.0)+0.08*sin(t*1.13+1.0)));}
+// Where this grain wants to be in the flock: a long, thin, twisting sheet along a wandering path.
+vec3 gR;
+vec3 ribbon(vec3 q,float br,float time){
+  float t=time*0.80;
+  float L=0.96+0.22*sin(time*0.23+1.0);
+  float part=br*(0.5+0.5*sin(time*0.29+0.6));
+  float tt=t-q.x*L+part*0.55;
+  vec3 C=path(tt);
+  vec3 T=normalize(path(tt+0.06)-C);
+  vec3 N=normalize(cross(T,vec3(0.,0.,1.))+vec3(1e-4,0.,0.));
+  vec3 B=cross(T,N);
+  float ph=1.5*sin(tt*0.8+0.5)+q.x*1.5+time*0.17+part*1.9;
+  vec3 N2=cos(ph)*N+sin(ph)*B, B2=cos(ph)*B-sin(ph)*N;
+  float m=min(uSize.x,uSize.y);
+  float taper=1.0-0.6*q.x*q.x;
+  float wd=m*0.60*(0.78+0.22*sin(tt*1.6+1.0))*taper*(1.-0.35*part);
+  float th=m*0.06*taper;
+  float wave=m*0.12*sin(q.y*3.2+q.x*2.8-time*2.1)*taper;
+  return C+N2*(q.y*wd+part*m*0.16)+B2*(q.z*th+wave);}
+// The other shapes. gR holds three uniform random numbers per grain, q the same numbers bell-shaped.
+const float PI=3.14159265;
+vec3 flock(vec3 q,float br,float time){
+  if(uShape==0) return ribbon(q,br,time);
+  float m=min(uSize.x,uSize.y), t=time;
+  vec3 C=vec3(uSize.x*(0.50+0.025*sin(t*0.23+0.6)),uSize.y*(0.43+0.03*sin(t*0.31)),0.);
+  float u=gR.x*2.-1., a; vec3 p;
+  if(uShape==1){                                   // orbit: a tilted ring with a small core
+    bool core=gR.y<0.16; a=gR.x*2.*PI+t*0.40; float R=m*(0.44+0.13*q.y);
+    p=core?m*0.11*normalize(q+1e-3)*pow(gR.z,0.33):vec3(cos(a)*R*1.35,q.z*m*0.025,sin(a)*R);
+    float c=cos(0.45),s=sin(0.45); p=vec3(p.x*c-p.y*s,p.x*s*0.35+p.y*c+p.z*0.34,p.z);
+  }else if(uShape==2){                             // vortex: a leaning funnel
+    float h=gR.x; a=gR.y*2.*PI+t*0.9+h*5.; float R=m*(0.035+0.33*h*h)*(0.86+0.14*gR.z);
+    p=vec3(cos(a)*R+m*0.07*sin(h*4.+t*0.8),m*(0.37-0.76*h)+sin(a)*R*0.22,sin(a)*R);
+  }else if(uShape==3){                             // wave: a cloth across the whole sky
+    p=vec3(u*uSize.x*0.52,(gR.y-0.5)*m*0.42+m*0.10*sin(u*4.2-t*1.2)+m*0.04*sin(u*9.+gR.y*4.+t*1.7),m*0.22*sin(u*3.1+gR.y*2.4-t*0.9));
+  }else if(uShape==4){                             // globe: a turning sphere, land and sea in bands
+    a=gR.y*2.*PI+t*0.35; float R=m*0.34*(1.+0.015*q.z); float s=sqrt(max(0.,1.-u*u));
+    p=R*vec3(cos(a)*s,u,sin(a)*s); p=vec3(p.x*0.92-p.y*0.39,p.x*0.39+p.y*0.92,p.z);
+  }else if(uShape==5){                             // helix: two strands and the rungs between them
+    float x=u; a=x*7.+t*0.7; float side=gR.z<0.5?0.:PI; bool rung=gR.y<0.16;
+    float R=m*0.19; if(rung){x=(floor((x*0.5+0.5)*22.)+0.5)/22.*2.-1.; a=x*7.+t*0.7; side=0.; R*=gR.z*2.-1.;}
+    p=vec3(x*uSize.x*0.38,sin(a+side)*R,cos(a+side)*R)+q.yzx*m*(rung?0.008:0.035);
+  }else if(uShape==6){                             // infinity: one endless loop
+    a=gR.x*2.*PI+t*0.45; float d=1.+sin(a)*sin(a);
+    p=vec3(cos(a)/d*m*0.72,sin(a)*cos(a)/d*m*0.80,m*0.16*sin(a))+q.yzy*m*0.055;
+  }else if(uShape==7){                             // heart: filled, beating
+    a=gR.x*2.*PI; a+=0.30*sin(2.*a); float beat=1.+0.05*pow(max(0.,sin(t*3.2)),6.)+0.02*sin(t*1.1); float fill=gR.y<0.45?1.:sqrt(gR.z);
+    vec2 h=vec2(16.*pow(sin(a),3.),-(13.*cos(a)-5.*cos(2.*a)-2.*cos(3.*a)-cos(4.*a)));
+    h.x+=(1.-fill)*9.*(fract(gR.z*91.)-0.5);
+    p=vec3(h*m*0.0235*fill*beat,m*0.10*(1.-fill)*(fract(gR.y*57.)>0.5?1.:-1.)*2.)+q.yzy*m*0.012;
+  }else{                                           // rangoli: rings of petals, alternate rings turning opposite ways
+    float ring=floor(gR.y*3.); float n=ring<1.?6.:ring<2.?10.:16.; float dir=ring==1.?-1.:1.;
+    a=gR.x*2.*PI; float lobe=pow(abs(cos(a*n*0.5)),0.7); float r0=ring*0.135+0.02, r1=r0+0.125;
+    float edge=gR.z<0.6?1.:gR.z; float R=m*(r0+(r1-r0)*lobe*edge);
+    a+=dir*t*0.16; p=vec3(cos(a)*R,sin(a)*R,m*0.03*sin(t*0.9+ring*2.))+q.yzy*m*0.004;
+  }
+  return C+p;}
+void main(){
+  ivec2 tc=ivec2(gl_FragCoord.xy);
+  vec3 o=texelFetch(uPos,tc,0).xyz; vec4 v4=texelFetch(uVel,tc,0); vec3 v=v4.xyz; float wait=v4.w;
+  vec2 home=(vec2(tc)+0.5)*uCell;
+  vec3 r=h3(tc,1), r2=h3(tc,2);
+  vec3 q=vec3(r.x*2.-1., r.y+r2.y-1., r.z+r2.z-1.);
+  q.x=sign(q.x)*pow(abs(q.x),1.2);
+  if(r2.x<0.025) q*=1.0+0.9*(1.-r2.x/0.025);           // 2.5% stragglers
+  gR=r;
+  vec3 tgt=flock(q,step(0.66,h3(tc,4).x),uTime);       // a third of grains ride a second ribbon
+  float hold=0., wr=0., in3=0.;
+  for(int i=0;i<6;i++){vec4 h=uHold[i];vec2 dd=max(h.xy-home,home-(h.xy+h.zw));
+    float w=(1.-smoothstep(0.,5.,max(dd.x,dd.y)))*uHoldW[i];
+    if(i==3){in3=1.-smoothstep(0.,5.,max(dd.x,dd.y));
+      wr=in3*smoothstep(0.,0.25,uHoldW[i]*1.6-0.7*clamp((home.x-h.x)/h.z,0.,1.)-0.35*r.y);}
+    else hold=max(hold,w);}
+  if(uWrite.w<0.5){hold=max(hold,wr);wr=0.;}
+  float f=0.;
+  if(uFlyT>=0.){float d=length(home-uOrigin)/2100.+r.x*r.x*0.9; f=smoothstep(0.,0.5,uFlyT-d);}
+  if(uLandT>=0.){float d=0.85*home.y/uSize.y+r.x*0.5; f=1.-smoothstep(0.,0.3,uLandT-d);}
+  f*=1.-hold;
+  vec3 P=vec3(home,0.)+o;
+  // typed words are written in the sky: grains line up, enlarged, in front of the flock
+  float zs=uD/(uD-uWrite.z);
+  vec3 tw=vec3(uSize*0.5+(home-uWrite.xy)+(uWriteTo-uSize*0.5)/zs,uWrite.z);
+  tgt=mix(tgt,tw,wr);
+  float k=mix(uShape==0?mix(9.,24.,r.y):mix(22.,34.,r.y),70.,wr);
+  vec3 aF=k*(tgt-P)-2.*sqrt(k)*mix(0.82,1.,wr)*v;       // critically-damped-ish spring
+  aF+=vec3(sin(P.y*0.013+uTime*1.3+r.z*6.),sin(P.x*0.011-uTime*1.1+r.x*6.),sin((P.x+P.y)*0.009+uTime*0.9))*(uShape==0?240.:70.)*(1.-0.85*wr);
+  aF+=(r2-0.5)*vec3(7000.,7000.,4000.)*uScatter*in3*(1.-wr);
+  float s=uD/(uD-P.z); vec2 scr=uSize*0.5+(P.xy-uSize*0.5)*s; vec2 dp=scr-uPtr.xy; float dl=length(dp);
+  if(uPtr.z>0.&&dl<uPtr.w){float w=1.-dl/uPtr.w; aF.xy+=dp/max(dl,1.)*w*w*uPtr.z; aF.z+=(r.z-0.5)*w*uPtr.z;}
+  float dist=length(o);
+  vec3 des=dist>1e-4?-o/dist*min(1500.,dist*9.+60.):vec3(0.);
+  vec3 aH=(des-v)*14.;                                   // go home
+  float arc=min(dist,160.)*smoothstep(3.,30.,dist);
+  aH+=vec3(0.,0.,arc*9.);                                // arc over the page on the way back
+  if(wait>0.){aH=-v*20.; wait=max(wait-uDt,0.);}
+  vec3 a=mix(aH,aF,f);
+  float lift=f*(1.-f)*4.;                                // burst while transitioning
+  a+=lift*((r2-0.5)*vec3(2400.,2000.,3200.)+vec3(0.,-1300.,900.));
+  v+=a*uDt; float sp=length(v); if(sp>2600.) v*=2600./sp;
+  o+=v*uDt;
+  if(f<0.002&&length(o)<1.1&&wait<=0.){o=vec3(0.);v=vec3(0.);}   // snap to rest
+  oPos=vec4(o,f+wr); oVel=vec4(v,f>0.5?0.:wait);
+}`;
+
+  // Grains whose page pixels just changed are thrown off and fall back into place.
+  var FS_DIFF = COMMON + `
+uniform sampler2D uPos,uVel,uPage,uPrev; uniform vec2 uSize; uniform float uCell; uniform int uSeed;
+layout(location=0) out vec4 oPos; layout(location=1) out vec4 oVel;
+float changed(vec2 uv){vec4 a=texture(uPage,uv),b=texture(uPrev,uv);return smoothstep(0.06,0.2,length(a-b));}
+void main(){
+  ivec2 tc=ivec2(gl_FragCoord.xy); vec4 o=texelFetch(uPos,tc,0); vec4 v=texelFetch(uVel,tc,0);
+  vec2 home=(vec2(tc)+0.5)*uCell; vec2 uv=home/uSize;
+  float ch=changed(uv);
+  for(int i=0;i<16;i++){float fi=float(i)+0.5; float rr=sqrt(fi/16.)*26.; float an=fi*2.39996;
+    ch=max(ch,changed((home+vec2(cos(an),sin(an))*rr)/uSize)*(1.-rr/30.));}   // golden-angle neighbourhood
+  if(ch>0.05&&texture(uPage,uv).a>0.05&&o.w<0.5&&length(o.xyz)<5.){
+    vec3 r=h3(tc,uSeed); float ang=r.x*6.2832; float rad=(4.+26.*r.y*r.y)*ch;
+    o.xyz=vec3(cos(ang)*rad,sin(ang)*rad*0.6-rad*0.7,(8.+40.*r.z)*ch); v=vec4(0.,0.,0.,0.10*r.y*(1.-ch));
+  }
+  oPos=o; oVel=v;
+}`;
+
+  // Blocks of the page that moved start where they were and fly across.
+  var FS_RECT = COMMON + `
+uniform sampler2D uPos,uVel; uniform float uCell; uniform vec4 uRect[8]; uniform vec3 uDelta[8]; uniform int uCount;
+layout(location=0) out vec4 oPos; layout(location=1) out vec4 oVel;
+void main(){
+  ivec2 tc=ivec2(gl_FragCoord.xy); vec4 o=texelFetch(uPos,tc,0); vec4 v=texelFetch(uVel,tc,0);
+  vec2 home=(vec2(tc)+0.5)*uCell;
+  for(int i=0;i<8;i++){ if(i>=uCount) break; vec4 q=uRect[i];
+    if(o.w<0.5&&home.x>=q.x&&home.y>=q.y&&home.x<q.x+q.z&&home.y<q.y+q.w){
+      o.xyz+=vec3(uDelta[i].xy,0.); v=vec4(0.,0.,0.,0.02+uDelta[i].z);
+    } }
+  oPos=o; oVel=v;
+}`;
+
+  // Each grain is a point of the page's own ink, with perspective and a slow-shutter streak.
+  var VS_GRAIN = COMMON + `
+uniform sampler2D uPos,uVel,uPage; uniform vec2 uSize; uniform ivec2 uGrid;
+uniform float uCell,uD,uPx,uStride,uNight; uniform sampler2D uGround; uniform vec3 uHaze,uPale;
+out vec4 vInk; out float vSoft; flat out vec2 vDir; flat out vec3 vGeo;
+vec3 inkAt(vec3 s3,float n,float bird){float L=dot(s3,vec3(0.3,0.59,0.11));
+  vec3 pale=mix(mix(uPale,vec3(0.80,0.86,0.98),bird),vec3(0.05,0.07,0.14),L);
+  return mix(s3,pale,mix(smoothstep(0.30,0.72,n),smoothstep(0.44,0.54,n),bird));}
+void main(){
+  int id=gl_VertexID*int(uStride);
+  ivec2 tc=ivec2(id%uGrid.x,id/uGrid.x);
+  vec4 o=texelFetch(uPos,tc,0);
+  float d=length(o.xyz);
+  float away=smoothstep(1.0,4.0,d);                       // only grains that left home are drawn as points
+  vec2 home=(vec2(tc)+0.5)*uCell;
+  vec4 ink=texture(uPage,home/uSize);
+  float air=smoothstep(1.0,6.0,d);
+  if(home.y>textureLod(uGround,vec2(home.x/uSize.x,0.5),0.).r*uSize.y){away*=air*step(0.6,ink.a);}
+  if(away<=0.||ink.a<0.03){gl_Position=vec4(2.,2.,2.,1.);gl_PointSize=1.;vInk=vec4(0.);vSoft=0.;vDir=vec2(1.,0.);vGeo=vec3(0.);return;}
+  vec3 P=vec3(home,0.)+o.xyz;
+  float s=uD/(uD-P.z);                                    // perspective
+  vec2 scr=uSize*0.5+(P.xy-uSize*0.5)*s;
+  gl_Position=vec4(scr.x/uSize.x*2.-1.,1.-scr.y/uSize.y*2.,0.,1.);
+  vec3 r=h3(tc,3);
+  float wr=clamp(o.w-1.,0.,1.); float fl=smoothstep(0.02,0.5,o.w);
+  float size=uCell*uPx*mix(1.0,mix(1.0,mix(0.42+0.75*r.x*r.x,1.38+0.3*r.x,wr)*pow(s,1.6),fl),air)*sqrt(uStride);
+  float al=away*mix(1.0,mix(1.0,0.82,fl),air);
+  ink.rgb=inkAt(ink.rgb/max(ink.a,1e-3),uNight,air*fl*(1.-wr))*ink.a;
+  size*=1.+(0.5*r.y-0.25)*air*(1.-wr);
+  if(size<1.5){al*=size*size/2.25;size=1.5;}
+  vec3 v=texelFetch(uVel,tc,0).xyz;                       // slow-shutter streak along travel
+  vec2 sv=v.xy*s+(P.xy-uSize*0.5)*s*s*v.z/uD; float sp=length(sv);
+  float hl=min(sp*0.0045,2.0)*air*uPx*s*(1.-0.6*wr)*step(0.5,o.w);
+  float rad=size*0.5;
+  al*=1./(1.+1.27*hl/rad);
+  gl_PointSize=size+2.*hl;
+  vDir=sp>1.?sv/sp:vec2(1.,0.); vGeo=vec3(rad,hl,size+2.*hl);
+  float far=clamp(-P.z/uD,0.,1.)*air;
+  ink.rgb=mix(ink.rgb,uHaze*ink.a,far*0.22);              // atmospheric haze
+  vInk=ink*al*(1.-0.2*far); vSoft=air*fl;
+}`;
+
+  var FS_GRAIN = `#version 300 es
+precision highp float;in vec4 vInk;in float vSoft;flat in vec2 vDir;flat in vec3 vGeo;out vec4 o;
+void main(){vec2 p=(gl_PointCoord-0.5)*vGeo.z;float t=clamp(dot(p,vDir),-vGeo.y,vGeo.y);float d=length(p-vDir*t);
+float w=mix(1.,smoothstep(vGeo.x+0.35,max(vGeo.x-0.9,0.),d),vSoft);o=vInk*w;}`;
+
+  // The sky, painted once per resize: uN 0 is day, 1 is night. Alpha holds how much cloud covers the stars.
+  var FS_SKY = COMMON + `
+uniform vec2 uRes; uniform float uN,uCloud,uLight; uniform vec3 uDay[5],uNite[5],uGlow,uShade[2]; out vec4 o;
+float vn(vec2 p){ivec2 i=ivec2(floor(p))+ivec2(4096);vec2 f=fract(p);f=f*f*(3.-2.*f);
+  float a=h3(i,11).x,b=h3(i+ivec2(1,0),11).x,c=h3(i+ivec2(0,1),11).x,d=h3(i+ivec2(1,1),11).x;
+  return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=0.5;for(int i=0;i<6;i++){s+=a*vn(p);p=mat2(1.6,1.2,-1.2,1.6)*p+17.3;a*=0.5;}return s;}
+vec3 ramp(float y){
+  vec3 k[5]; for(int i=0;i<5;i++) k[i]=mix(uDay[i],uNite[i],uN);
+  vec3 c=mix(k[0],k[1],smoothstep(0.0,0.36,y));c=mix(c,k[2],smoothstep(0.30,0.62,y));c=mix(c,k[3],smoothstep(0.56,0.84,y));c=mix(c,k[4],smoothstep(0.82,1.0,y));return c;}
+float bars(vec2 p,float y){
+  vec2 b=vec2(p.x*0.75,y*8.5); b.x+=0.7*fbm(b*0.6+5.0); float n1=smoothstep(0.50,0.62,fbm(b));
+  vec2 e=vec2(p.x*1.9+3.0,y*19.0+1.0); e.x+=0.5*fbm(e*0.5+9.0); float n2=smoothstep(0.55,0.66,fbm(e));
+  return max(n1,0.6*n2);}
+void main(){
+  vec2 uv=gl_FragCoord.xy/uRes; float y=uv.y; float asp=uRes.x/uRes.y;
+  vec2 p=vec2(uv.x*asp,y);
+  vec3 c=ramp(clamp(y+0.06*(uv.x-0.5),0.,1.));
+  vec2 sun=vec2(0.76*asp,1.05); float ds=length((p-sun)*vec2(0.62,1.25));
+  vec3 core=mix(uGlow,vec3(1.),vec3(0.,0.6,0.467));
+  c+=uLight*mix(uGlow*0.30*exp(-ds*3.2)+core*0.24*exp(-ds*8.5), vec3(0.55,0.36,0.34)*0.22*exp(-ds*3.6), uN);
+  vec2 moon=vec2(0.915*asp,0.205); float dm=length(p-moon);
+  float disc=smoothstep(0.0262,0.0246,dm)*step(0.01,uLight);
+  float mare=(0.74+0.26*smoothstep(0.38,0.62,fbm((p-moon)*46.0+3.0)))*(1.-0.22*smoothstep(0.012,0.026,dm));
+  c+=uLight*uN*(vec3(0.50,0.58,0.78)*0.16*exp(-dm*5.0)+vec3(0.70,0.78,0.95)*0.20*exp(-dm*22.0));
+  // high cirrus: combed wisps
+  vec2 q=vec2(p.x*1.3-y*0.8,y*4.6); q+=0.9*vec2(fbm(q*0.6+3.0),fbm(q*0.6+11.0));
+  float ci=uCloud*smoothstep(0.50,0.82,fbm(q))*smoothstep(0.0,0.10,y)*smoothstep(0.58,0.22,y);
+  c=mix(c,mix(vec3(0.88,0.90,0.96),vec3(0.20,0.26,0.42)+vec3(0.25,0.28,0.36)*exp(-dm*4.0),uN),ci*mix(0.20,0.34,uN));
+  // long bars of cloud low over the horizon, shadowed on top and lit from underneath
+  float gate=uCloud*smoothstep(0.50,0.68,y)*smoothstep(0.90,0.80,y);
+  float band=bars(p,y)*gate;
+  float below=bars(p,y+0.022);
+  vec3 shade=mix(mix(uShade[0],uShade[1],smoothstep(0.6,0.95,y)),vec3(0.045,0.065,0.140),uN);
+  c=mix(c,shade,band*mix(0.50,0.72,uN));
+  c+=mix(uGlow*vec3(1.,0.886,0.9)*0.20,vec3(0.40,0.36,0.44)*0.10,uN)*band*(1.-below)*(0.4+0.6*exp(-ds*2.0));
+  c=mix(c,vec3(0.93,0.92,0.86)*mare,disc*uN*(1.-0.6*ci));
+  float vg=length((uv-0.5)*vec2(1.0,0.8)); c*=1.0-0.22*smoothstep(0.35,0.95,vg);
+  o=vec4(c,clamp(band*1.4+ci*1.2+disc*2.0+exp(-dm*14.0),0.,1.));
+}`;
+
+  // Sky, then the flock, then the page where its grains are at home; below the waterline a rippled mirror of all three.
+  var FS_COMP = COMMON + `
+uniform sampler2D uSky,uSkyN,uPage,uAcc,uPos,uGround; uniform vec2 uRes,uSize; uniform float uCell,uIdle,uNight,uTime,uWater,uAir,uStars,uLight; uniform vec3 uPale; uniform ivec2 uGrid;
+out vec4 o;
+vec3 inkAt(vec3 s3,float n,float bird){float L=dot(s3,vec3(0.3,0.59,0.11));
+  vec3 pale=mix(mix(uPale,vec3(0.80,0.86,0.98),bird),vec3(0.05,0.07,0.14),L);
+  return mix(s3,pale,mix(smoothstep(0.30,0.72,n),smoothstep(0.44,0.54,n),bird));}
+// the ground darkens at night, but warm lamps (windows, doors) stay lit
+vec3 groundAt(vec3 s3){float lamp=smoothstep(0.90,0.95,s3.r)*step(s3.b,0.7); return mix(s3,s3*vec3(0.30,0.36,0.55),uNight*(1.-lamp));}
+vec3 skyAt(vec2 tv){
+  vec3 c=texture(uSky,tv).rgb;
+  if(uNight>0.003){
+    vec4 n=texture(uSkyN,tv); c=mix(c,n.rgb,uNight);
+    vec2 g=tv*uSize/2.6; ivec2 ci=ivec2(floor(g)); vec3 h=h3(ci,9);
+    if(h.x>0.9972){vec2 d=fract(g)-0.5-(h.yz-0.5)*0.6; float big=h.z*h.z;
+      float tw=0.72+0.28*sin(uTime*(1.2+h.y*2.6)+h.z*40.);
+      c+=uStars*vec3(0.86,0.90,1.0)*uNight*uNight*smoothstep(0.16+0.22*big,0.0,length(d))*(0.22+0.78*big)*tw*smoothstep(0.86,0.45,tv.y)*(1.-n.a);}
+  }
+  return c;}
+vec3 shade(vec2 tv,bool mirror){
+  vec3 c=skyAt(tv);
+  bool ground=tv.y>texture(uGround,vec2(tv.x,0.5)).r;
+  float m=1.;
+  if(uIdle<0.5){
+    vec4 ac=texture(uAcc,vec2(tv.x,1.-tv.y)); float cov=1.-exp(-3.6*ac.a); vec3 fc=ac.rgb/max(ac.a,1e-4);
+    // at night a dense fold glows but never burns out to a flat patch
+    float nb=smoothstep(0.44,0.54,uNight);
+    fc=mix(fc,fc*vec3(0.42,0.50,0.70),nb*0.62*smoothstep(1.7,6.0,ac.a));
+    cov*=mix(1.,0.94,nb); if(mirror) cov*=uAir;
+    c=mix(c,fc,cov);
+    if(!ground){vec3 off=texelFetch(uPos,min(ivec2(tv*uSize/uCell),uGrid-1),0).xyz; m=1.-smoothstep(1.0,4.0,length(off));}
+  }
+  vec4 pg=texture(uPage,tv);
+  vec3 s3=pg.rgb/max(pg.a,1e-3);
+  vec3 col=ground?groundAt(s3):inkAt(s3,uNight,0.);
+  if(mirror&&!ground) m=0.;
+  return mix(c,col,pg.a*m);}
+void main(){
+  vec2 uv=gl_FragCoord.xy/uRes; vec2 tv=vec2(uv.x,1.-uv.y);
+  vec3 c;
+  if(tv.y<=uWater){c=shade(tv,false);}
+  else{
+    // still water: a squeezed, rippled mirror of what stands above it
+    float d=(tv.y-uWater)/(1.-uWater); float px=tv.x*uSize.x, py=(tv.y-uWater)*uSize.y;
+    float ph=py/(0.35+d*1.9);
+    float r1=sin(ph*1.15+uTime*1.25+sin(px*0.019+uTime*0.35)*2.2);
+    float r2=sin(ph*2.7-uTime*1.8+sin(px*0.043-uTime*0.5)*1.7+1.7);
+    float rip=r1*0.62+r2*0.38;
+    vec2 mv=vec2(tv.x+rip*0.0022*(0.4+d*2.2),uWater-(tv.y-uWater)*3.6-rip*0.007*(0.25+d*1.6));
+    mv.y=clamp(mv.y,0.002,uWater);
+    vec3 refl=shade(mv,true);
+    vec3 deep=mix(vec3(0.22,0.23,0.36),vec3(0.02,0.035,0.085),uNight);
+    c=mix(deep,refl,0.84-0.30*d);
+    c+=pow(max(rip,0.),8.)*0.05*(0.3+d)*mix(vec3(1.0,0.86,0.72),vec3(0.55,0.62,0.80),uNight);
+    // a broken path of light on the water, under the moon at night and under the afterglow by day
+    float gl=pow(max(rip*0.5+0.5,0.),5.)*smoothstep(0.02,0.25,d);
+    float gm=exp(-pow((tv.x-0.915)/(0.016+0.075*d),2.));
+    float gs=exp(-pow((tv.x-0.76)/(0.05+0.16*d),2.));
+    c+=uLight*gl*(gm*uNight*uNight*vec3(0.70,0.76,0.88)*1.25+gs*(1.-uNight)*vec3(1.0,0.74,0.50)*0.16);
+    c*=1.-0.10*smoothstep(0.0,0.05,d)*0.5;
+    vec4 pg=texture(uPage,tv); vec3 s3=pg.rgb/max(pg.a,1e-3);
+    c=mix(c,groundAt(s3),pg.a);
+  }
+  vec3 n=h3(ivec2(gl_FragCoord.xy),5); c+=(n.x+n.y-1.)*0.012;
+  o=vec4(c,1.);
+}`;
+
+  function compile(type, src) {
+    var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) + '\n' + src.split('\n').map(function (l, i) { return (i + 1) + ': ' + l; }).join('\n'));
+    return s;
+  }
+  function program(vs, fs) {
+    var p = gl.createProgram();
+    gl.attachShader(p, compile(gl.VERTEX_SHADER, vs)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    var u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (var i = 0; i < n; i++) { var name = gl.getActiveUniform(p, i).name.replace(/\[0\]$/, ''); u[name] = gl.getUniformLocation(p, name); }
+    return { p: p, u: u };
+  }
+  var pSim, pDiff, pRect, pGrain, pSky, pComp;
+  try {
+    pSim = program(VS_QUAD, FS_SIM); pDiff = program(VS_QUAD, FS_DIFF); pRect = program(VS_QUAD, FS_RECT);
+    pGrain = program(VS_GRAIN, FS_GRAIN); pSky = program(VS_QUAD, FS_SKY); pComp = program(VS_QUAD, FS_COMP);
+  } catch (e) { console.error(e); return plain('shader error'); }
+  gl.bindVertexArray(gl.createVertexArray());
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+
+  // ------------------------------------------------------------------ buffers
+
+  function params(filter) {
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+  function tex(w, h, internal, filter) { var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, internal, w, h); params(filter); return t; }
+  function fbo(textures) {
+    var f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+    textures.forEach(function (t, i) { gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, t, 0); });
+    gl.drawBuffers(textures.map(function (_, i) { return gl.COLOR_ATTACHMENT0 + i; }));
+    return f;
+  }
+  function bind(unit, t) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); }
+
+  var W = 0, H = 0, PW = 0, PH = 0, dpr = 1;      // CSS size, device size
+  var cell = 1, GW = 0, GH = 0, D = 1000, groundTex = null;
+  var pageTex = [null, null], pageCur = 0, pageReady = false;
+  var state = [null, null], cur = 0;              // {pos, vel, fb}
+  var acc = null, accW = 0, accH = 0, stride = 1, level = 0;
+  var sky = [null, null], skyFb = [null, null], skyW = 2, skyH = 2, PALE = [0.93, 0.91, 0.84];
+  var garbage = [];
+  function free() { garbage.forEach(function (g) { g[0] === 't' ? gl.deleteTexture(g[1]) : gl.deleteFramebuffer(g[1]); }); garbage = []; }
+  function own(kind, x) { garbage.push([kind, x]); return x; }
+
+  function allocAcc() {
+    if (acc) { gl.deleteTexture(acc.t); gl.deleteFramebuffer(acc.fb); }
+    var scale = Math.min(1, Math.sqrt(C.pixels / (PW * PH))) * [1, 0.8, 0.64, 0.64, 0.5][level];
+    stride = level >= 3 ? 2 : 1;
+    accW = Math.max(2, Math.round(PW * scale)); accH = Math.max(2, Math.round(PH * scale));
+    var t = tex(accW, accH, gl.RGBA16F, gl.LINEAR);
+    acc = { t: t, fb: fbo([t]) };
+  }
+  function allocate() {
+    free();
+    cell = Math.max(1, Math.sqrt(W * H / C.grains));
+    GW = Math.ceil(W / cell); GH = Math.ceil(H / cell); D = H * 1.35;
+    for (var i = 0; i < 2; i++) {
+      var pos = own('t', tex(GW, GH, gl.RGBA16F, gl.NEAREST)), vel = own('t', tex(GW, GH, gl.RGBA16F, gl.NEAREST));
+      state[i] = { pos: pos, vel: vel, fb: own('f', fbo([pos, vel])) };
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    }
+    allocAcc();
+    skyW = Math.max(2, PW >> 1); skyH = Math.max(2, PH >> 1);      // half resolution: no fine detail, film grain is added later
+    for (i = 0; i < 2; i++) { sky[i] = own('t', tex(skyW, skyH, gl.RGBA16F, gl.LINEAR)); skyFb[i] = own('f', fbo([sky[i]])); }
+    paintSky();
+  }
+  function flat(a) { return [].concat.apply([], a); }
+  function paintSky() {
+    var u = pSky.u; gl.useProgram(pSky.p); gl.disable(gl.BLEND); gl.viewport(0, 0, skyW, skyH);
+    gl.uniform2f(u.uRes, skyW, skyH); gl.uniform1f(u.uCloud, world.cloud); gl.uniform1f(u.uLight, world.light);
+    gl.uniform3fv(u.uDay, flat(world.day)); gl.uniform3fv(u.uNite, flat(world.night)); gl.uniform3fv(u.uGlow, world.glow); gl.uniform3fv(u.uShade, flat(world.shade));
+    for (var n = 0; n < 2; n++) { gl.bindFramebuffer(gl.FRAMEBUFFER, skyFb[n]); gl.uniform1f(u.uN, n); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  }
+
+  // ------------------------------------------------------------------ the ground (drawn as SVG, so it is page content too)
+
+  function rectOf(el) { var r = el.getBoundingClientRect(), c = canvas.getBoundingClientRect(); return [r.left - c.left, r.top - c.top, r.width, r.height]; }
+  function contentBottom() {
+    var b = 0; all('h1,h2,h3,p,button,a,table,li,img,input,label,small,[data-flock-clear]').forEach(function (el) { var r = rectOf(el); if (r[3]) b = Math.max(b, r[1] + r[3]); });
+    return b;
+  }
+  function drawGround() {
+    var seed = C.seed, rnd = function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    var gauss = function () { return (rnd() + rnd() + rnd()) / 1.5 - 1; };
+    var w = W, h = H, yW = h * world.water, out = [], T = world.ink, kind = world.ground;
+    var f = function (n) { return n.toFixed(1); };
+    var NB = 256, tops = new Float32Array(NB).fill(world.water < 1 ? yW : h * 1.01);
+    var mark = function (x, y) { var i = Math.max(0, Math.min(NB - 1, Math.floor(x / w * NB))); if (y < tops[i]) tops[i] = y; };
+    var span = function (x0, x1, y) { for (var x = x0; x <= x1 + w / NB; x += w / NB / 2) mark(Math.min(x, x1), y); };
+    // the page's own content ends here; nothing of the ground may stand taller than this
+    var floor = Math.min(Math.max(h * 0.6, contentBottom() + 10), yW - h * 0.05);
+    var lat = []; for (var q = 0; q < 512; q++) lat.push(rnd());
+    var vn = function (x) { var i = Math.floor(x), t = x - i; t = t * t * (3 - 2 * t); return lat[i & 511] * (1 - t) + lat[(i + 1) & 511] * t; };
+
+    // a band of land: woods here, open country there
+    var shore = function (height, freq, bias, fill) {
+      var d = 'M0 ' + f(yW + 1);
+      for (var x = 0; x <= w + 4; x += 4) {
+        var t = x / w, mass = Math.max(0, vn(t * freq + bias) - 0.28) * 1.5;
+        var crown = 0.55 * vn(t * freq * 9 + bias * 3) + 0.3 * vn(t * freq * 23 + 7) + 0.15 * vn(t * freq * 61 + 1);
+        var yy = Math.max(floor, yW - h * (0.004 + height * mass * (0.45 + 0.75 * crown)));
+        mark(x, yy - 3); d += ' L' + f(x) + ' ' + f(yy);
+      }
+      out.push('<path fill="' + fill + '" d="' + d + ' L' + f(w) + ' ' + f(yW + 1) + ' Z"/>');
+    };
+    // a smooth ridge: hills and dunes. Returns its height at x so things can stand on it
+    var ridge = function (base, height, freq, bias, fill, sharp) {
+      var at = function (x) {
+        var t = x / w * freq + bias, v = sharp ? 1 - Math.abs(2 * (t - Math.floor(t + 0.5))) : 0.5 + 0.5 * Math.sin(t * 6.283);
+        v = v * 0.6 + 0.4 * vn(t * 1.7 + 3); return Math.max(floor, h * base - h * height * v);
+      };
+      var d = 'M0 ' + f(h + 2);
+      for (var x = 0; x <= w + 6; x += 6) { var y = at(x); mark(x, y - 2); d += ' L' + f(x) + ' ' + f(y); }
+      out.push('<path fill="' + fill + '" d="' + d + ' L' + f(w + 6) + ' ' + f(h + 2) + ' Z"/>'); return at;
+    };
+    var tree = function (x, y, s, fill) {             // a round-crowned tree
+      s = Math.min(s, (y - floor) * 0.95); if (s < 6) return;
+      var d = ''; for (var i = 0; i < 7; i++) { var a = i * 0.9, r = s * (0.19 + 0.06 * rnd()), cx = x + Math.cos(a) * s * 0.20, cy = y - s * 0.66 + Math.sin(a) * s * 0.12; d += '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(r) + '"/>'; }
+      out.push('<g fill="' + fill + '">' + d + '<path d="M' + f(x - s * 0.03) + ' ' + f(y + 3) + ' L' + f(x - s * 0.015) + ' ' + f(y - s * 0.6) + ' h' + f(s * 0.04) + ' L' + f(x + s * 0.045) + ' ' + f(y + 3) + 'Z"/></g>');
+      span(x - s * 0.46, x + s * 0.46, y - s - 2);
+    };
+    var palm = function (x, y, s, fill) {
+      s = Math.min(s, (y - floor) * 0.84); if (s < 10) return;
+      var lean = (rnd() - 0.5) * s * 0.3, tx = x + lean, ty = y - s, d = '';
+      for (var i = 0; i < 9; i++) { var a = -3.5 + i * 0.49, l = s * (0.30 + 0.08 * rnd()), ex = tx + Math.cos(a) * l, ey = ty + Math.sin(a) * l * 0.45 + l * 0.28, mx = tx + Math.cos(a) * l * 0.6, my = ty + Math.sin(a) * l * 0.62 - l * 0.12; d += 'M' + f(tx) + ' ' + f(ty) + ' Q' + f(mx) + ' ' + f(my) + ' ' + f(ex) + ' ' + f(ey) + ' Q' + f(mx) + ' ' + f(my + l * 0.2) + ' ' + f(tx) + ' ' + f(ty) + 'Z'; }
+      out.push('<path fill="none" stroke="' + fill + '" stroke-width="' + f(Math.max(1.5, s * 0.035)) + '" d="M' + f(x) + ' ' + f(y + 3) + ' Q' + f(x + lean * 0.1) + ' ' + f(y - s * 0.6) + ' ' + f(tx) + ' ' + f(ty) + '"/><path fill="' + fill + '" d="' + d + '"/>');
+      span(tx - s * 0.42, tx + s * 0.42, ty - s * 0.22); span(Math.min(x, tx) - 3, Math.max(x, tx) + 3, ty);
+    };
+    var hut = function (x, y, s, fill) {
+      s = Math.min(s, (y - floor) / 0.86); if (s < 8) return;
+      out.push('<path fill="' + fill + '" d="M' + f(x - s * 0.5) + ' ' + f(y + 4) + ' V' + f(y - s * 0.36) + ' H' + f(x - s * 0.68) + ' L' + f(x - s * 0.30) + ' ' + f(y - s * 0.80) + ' H' + f(x + s * 0.30) + ' L' + f(x + s * 0.68) + ' ' + f(y - s * 0.36) + ' H' + f(x + s * 0.5) + ' V' + f(y + 4) + 'Z"/><path fill="#f3b765" d="M' + f(x - s * 0.10) + ' ' + f(y + 2) + ' v' + f(-s * 0.26) + ' h' + f(s * 0.18) + ' v' + f(s * 0.26) + 'Z"/>');
+      span(x - s * 0.7, x + s * 0.7, y - s * 0.84);
+    };
+    var i, x, at;
+
+    if (kind === 'reeds') {
+      shore(0.060, 3.1, 0.4, T[0]); shore(0.040, 5.3, 4.2, T[1]);
+      var stems = [], fine = [], shapes = [];
+      var nf = Math.round(w / 3.2);                       // a fringe of small reeds along the far edge of the water
+      for (i = 0; i < nf; i++) {
+        var u = (i + rnd()) / nf, dn = vn(u * 19 + 2.3); dn = dn * 0.65 + 0.35 * vn(u * 67 + 9.1);
+        if (dn < 0.44 || rnd() < 0.25) continue;
+        var tl = h * (0.006 + 0.058 * (dn - 0.44) * (0.25 + 0.75 * rnd() * rnd()) * 2.6), fx = u * w, ln = (rnd() - 0.4) * 0.6, fy = yW + h * 0.004 * rnd();
+        fine.push('M' + f(fx) + ' ' + f(fy) + ' Q' + f(fx + ln * tl * 0.2) + ' ' + f(fy - tl * 0.6) + ' ' + f(fx + ln * tl) + ' ' + f(fy - tl));
+        mark(fx + ln * tl, fy - tl - 4);
+      }
+      out.push('<path fill="none" stroke="rgba(40,42,66,.85)" stroke-width="1" stroke-linecap="round" d="' + fine.join('') + '"/>');
+      // the near reed bed: a few stands of different size, the tallest in the left corner
+      var stand = function (cx, spread, count, hmax, tone) {
+        var st0 = stems.length, sh0 = shapes.length;
+        for (var k = 0; k < count; k++) {
+          var g = gauss(), bx = (cx + g * spread) * w, tall = h * hmax * (0.35 + 0.65 * rnd()) * Math.exp(-g * g * 1.6);
+          if (tall < h * 0.02) continue;
+          var by = h * (0.925 + 0.085 * rnd()), lean = (rnd() - 0.36) * 0.40 + g * 0.10;
+          tall = Math.min(tall, (by - floor - 20) / 1.26);
+          var tx = bx + lean * tall, ty = by - tall, cxx = bx + lean * tall * 0.15, cyy = by - tall * 0.60, sw = 1.1 + 2.1 * rnd() * Math.min(1, tall / (h * 0.22));
+          stems.push('<path stroke-width="' + f(sw) + '" d="M' + f(bx) + ' ' + f(by) + ' Q' + f(cxx) + ' ' + f(cyy) + ' ' + f(tx) + ' ' + f(ty) + '"/>');
+          mark(tx, ty - tall * 0.22 - 12); mark(bx, ty - 12); mark((tx + bx) / 2, ty - 12);
+          var dx = tx - cxx, dy = ty - cyy, dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl; var nx = -dy, ny = dx, what = rnd();
+          if (what < 0.44 && tall > h * 0.06) {          // a plume, nodding off the tip
+            var len = tall * (0.10 + 0.11 * rnd()), wd = 2.4 + 3.8 * rnd(), nod = (rnd() - 0.3) * 0.55;
+            var ex = tx + (dx + nod) * len, ey = ty + (dy + Math.abs(nod) * 0.5) * len, mx = tx + dx * len * 0.45, my = ty + dy * len * 0.45;
+            shapes.push('M' + f(tx) + ' ' + f(ty) + ' Q' + f(mx + nx * wd) + ' ' + f(my + ny * wd) + ' ' + f(ex) + ' ' + f(ey) + ' Q' + f(mx - nx * wd) + ' ' + f(my - ny * wd) + ' ' + f(tx) + ' ' + f(ty) + 'Z');
+          } else if (what < 0.60 && tall > h * 0.09) {   // a bulrush head: a dark club below a bare spike
+            var a0 = 0.80 + 0.06 * rnd(), a1 = a0 + 0.10 + 0.04 * rnd();
+            stems.push('<path stroke-width="' + f(4.6 + 2.6 * rnd()) + '" d="M' + f(bx + (tx - bx) * a0) + ' ' + f(by + (ty - by) * a0) + ' L' + f(bx + (tx - bx) * a1) + ' ' + f(by + (ty - by) * a1) + '"/>');
+          }
+          var blades = rnd() < 0.75 ? (rnd() < 0.4 ? 2 : 1) : 0;
+          for (var b = 0; b < blades; b++) {             // long blades peeling away and bending over
+            var up = 0.18 + 0.5 * rnd(), side = rnd() < 0.5 ? -1 : 1, px = bx + (cxx - bx) * up * 1.4, py = by - tall * up, ll = tall * (0.24 + 0.30 * rnd());
+            var lx = px + side * ll * (0.40 + 0.5 * rnd()), ly = py - ll * (0.20 + 0.6 * rnd()), kx = px + side * ll * 0.10, ky = py - ll * 0.70, lw = 1.3 + 1.9 * rnd();
+            shapes.push('M' + f(px) + ' ' + f(py) + ' Q' + f(kx) + ' ' + f(ky) + ' ' + f(lx) + ' ' + f(ly) + ' Q' + f(kx + side * lw * 2) + ' ' + f(ky + lw) + ' ' + f(px + side * lw) + ' ' + f(py) + 'Z');
+            mark(lx, ly - 8); mark(kx, ky - 8);
+          }
+        }
+        out.push('<g fill="none" stroke="' + tone + '" stroke-linecap="round">' + stems.slice(st0).join('') + '</g><path fill="' + tone + '" d="' + shapes.slice(sh0).join('') + '"/>');
+      };
+      var dens = Math.max(0.6, w / 1440);
+      [[.300, .050, 30, .070, 2], [.560, .070, 34, .055, 2], [.700, .030, 22, .085, 3], [.175, .040, 46, .150, 4], [.820, .045, 40, .100, 4], [.045, .060, 150, .255, 5], [.990, .045, 110, .185, 5]]
+        .forEach(function (s) { stand(s[0], s[1], Math.round(s[2] * dens), s[3], T[s[4]]); });
+    } else if (kind === 'village') {
+      shore(0.075, 2.6, 1.4, T[0]); shore(0.050, 4.7, 6.2, T[1]);
+      [.60, .66, .735, .47].forEach(function (k, n) { hut(w * k, yW + 1, h * (0.075 + 0.02 * rnd()), T[n % 2 + 2]); });
+      [.625, .70, .80, .43, .52].forEach(function (k) { (rnd() < 0.6 ? palm : tree)(w * k, yW + 1, h * (0.11 + 0.05 * rnd()), T[3]); });
+      at = ridge(0.985, 0.028, 1.3, 0.2, T[5]);
+      tree(w * 0.055, at(w * 0.055) + 3, h * 0.30, T[5]); hut(w * 0.15, at(w * 0.15) + 3, h * 0.12, T[5]);
+      palm(w * 0.945, at(w * 0.945) + 3, h * 0.26, T[5]); palm(w * 0.975, at(w * 0.975) + 3, h * 0.19, T[5]);
+    } else if (kind === 'city') {
+      [[T[0], .20, 0], [T[1], .14, 1], [T[4], .095, 2]].forEach(function (L) {
+        var d = '', lit = ''; x = -8;
+        while (x < w) {
+          var bw = h * (0.022 + 0.045 * rnd()), bh = h * L[1] * (0.25 + 0.75 * rnd()) * (0.45 + 0.8 * vn(x / w * 5 + L[2] * 9)), top = Math.max(floor, yW - bh);
+          d += 'M' + f(x) + ' ' + f(yW + 1) + ' V' + f(top) + ' h' + f(bw) + ' V' + f(yW + 1) + 'Z'; span(Math.max(0, x), Math.min(w, x + bw), top - 2);
+          if (rnd() < 0.16 && top - h * 0.03 > floor) { d += 'M' + f(x + bw / 2 - 1) + ' ' + f(top) + ' v' + f(-h * 0.03) + ' h2 v' + f(h * 0.03) + 'Z'; mark(x + bw / 2, top - h * 0.032); }
+          if (L[2]) for (var wy = top + 5; wy < yW - 5; wy += 7) for (var wx = x + 4; wx < x + bw - 4; wx += 6) if (rnd() < 0.20) lit += 'M' + f(wx) + ' ' + f(wy) + 'h2.4v3h-2.4Z';
+          x += bw + (rnd() < 0.25 ? h * 0.012 * rnd() : 0);
+        }
+        out.push('<path fill="' + L[0] + '" d="' + d + '"/>' + (lit ? '<path fill="#ffcf87" d="' + lit + '"/>' : ''));
+      });
+    } else if (kind === 'hills') {
+      ridge(0.90, 0.13, 1.2, 0.15, T[0]); ridge(0.93, 0.10, 1.7, 0.55, T[1]); at = ridge(0.955, 0.075, 1.4, 0.9, T[2]);
+      for (i = 0; i < 12; i++) { x = w * (0.04 + 0.92 * rnd()); tree(x, at(x) + 2, h * (0.05 + 0.04 * rnd()), T[3]); }
+      at = ridge(1.0, 0.055, 0.9, 0.3, T[4]); tree(w * 0.07, at(w * 0.07) + 3, h * 0.27, T[5]); tree(w * 0.95, at(w * 0.95) + 3, h * 0.19, T[5]);
+    } else if (kind === 'dunes') {
+      ridge(0.90, 0.11, 1.3, 0.2, T[0], true); ridge(0.935, 0.09, 1.9, 0.7, T[1], true); at = ridge(0.97, 0.07, 1.1, 0.45, T[2], true);
+      palm(w * 0.82, at(w * 0.82) + 2, h * 0.16, T[4]); palm(w * 0.845, at(w * 0.845) + 2, h * 0.12, T[4]); ridge(1.02, 0.07, 0.8, 0.05, T[3], true);
+    }
+    groundSvg.setAttribute('viewBox', '0 0 ' + w + ' ' + h); groundSvg.innerHTML = out.join('');
+
+    var data = new Uint8Array(NB * 4);                    // the skyline as a texture: below it, page pixels are ground
+    for (var k2 = 0; k2 < NB; k2++) {
+      var m = Math.min(tops[Math.max(0, k2 - 2)], tops[Math.max(0, k2 - 1)], tops[k2], tops[Math.min(NB - 1, k2 + 1)], tops[Math.min(NB - 1, k2 + 2)]);
+      data[k2 * 4] = Math.max(0, Math.min(255, Math.floor(Math.max(floor, m) / h * 255)));
+    }
+    if (kind === 'none' && world.water >= 1) for (k2 = 0; k2 < NB; k2++) data[k2 * 4] = 255;
+    if (!groundTex) groundTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, groundTex);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, NB, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); params(gl.LINEAR);
+  }
+
+  // ------------------------------------------------------------------ state
+
+  var mode = 'rest';              // rest | fly | land
+  var clock = 0, modeT = 0, simNow = 0;           // flock time, seconds since the mode began, total simulated seconds
+  var activeUntil = 0;            // sim runs while performance.now() < activeUntil (rest mode)
+  var idle = true;                // true: state is all zero and the page is one plain quad
+  var origin = [0, 0], pendingDiff = false, pendingRects = null, seed = 1;
+  var ptr = { x: -1e4, y: -1e4, t: 0, strike: 0 };
+  var typing = { el: null, until: 0, w: 0 }, nextSpell = 6.2;
+  var night = C.start === 'night' ? 1 : 0, nightGoal = night, nightFrom = night, nightT0 = 0;
+  var intro = false, touched = false, turning = null;
+  var needUpload = true, lastNow = 0, scheduled = false, needGeom = true, geomN = 0, manual = !!TEST.manual;
+  var frameTimes = [], SHOW_FPS = /fps/.test(hash), fpsN = 0, fpsT = 0;
+
+  function wake(ms) { activeUntil = Math.max(activeUntil, performance.now() + ms); idle = false; request(); }
+  function request() {
+    if (scheduled || manual || plainMode) return; scheduled = true;
+    requestAnimationFrame(function () { scheduled = false; if (!plainMode) canvas.requestPaint(); });
+  }
+  function light(v) { nightFrom = night; nightGoal = v === 'night' || v === 1 ? 1 : 0; nightT0 = simNow; request(); }
+  // keepLight: the opening flight leaves the light as it is; every flight after it turns day to night or night to day
+  function fly(from, keepLight) {
+    if (mode === 'fly') return;
+    mode = 'fly'; modeT = 0; idle = false; clock = 2.5; nextSpell = C.spell ? 6.2 : 1e9;
+    var r = rectOf(from && from.getBoundingClientRect ? from : flyBtns[0] || headline || page); origin = [r[0] + r[2] / 2, r[1] + r[3] / 2];
+    page.setAttribute('data-air', '');
+    if (!keepLight && C.flipLight) { nightFrom = night; nightGoal = nightGoal > 0.5 ? 0 : 1; nightT0 = simNow + 1.6; }
+    emit('mode', mode); request();
+  }
+  function land() {
+    if (mode !== 'fly') return;
+    mode = 'land'; modeT = 0; intro = false; page.removeAttribute('data-air');
+    if (turning) { var t = turning; turning = null; t(); }
+    emit('mode', mode); request();
+  }
+
+  // ------------------------------------------------------------------ passes
+
+  function quad() { gl.drawArrays(gl.TRIANGLES, 0, 3); }
+  function simTarget() { gl.bindFramebuffer(gl.FRAMEBUFFER, state[1 - cur].fb); gl.viewport(0, 0, GW, GH); gl.disable(gl.BLEND); }
+  function bindState(p) { bind(0, state[cur].pos); bind(1, state[cur].vel); gl.uniform1i(p.u.uPos, 0); gl.uniform1i(p.u.uVel, 1); }
+
+  var HOLD = [0, 1, 2, 4, 5];                // slot 3 is the text being written in the sky
+  var holdRects = new Float32Array(24), holdW = new Float32Array(6), write = { x: 0, y: 0, z: 0, tx: 0, ty: 0 };
+  function updateHolds(dt) {
+    var els = all('[data-flock-hold]').filter(function (e) { return e.offsetWidth; });
+    HOLD.forEach(function (slot, i) {
+      if (!els[i]) { holdW[slot] = 0; return; }
+      var r = rectOf(els[i]); holdRects.set([r[0] - 6, r[1] - 6, r[2] + 12, r[3] + 12], slot * 4); holdW[slot] = 1;
+    });
+    var want = typing.el && simNow < typing.until ? 1 : 0;
+    typing.w = want ? Math.min(1, typing.w + dt * 1.5) : typing.w + (0 - typing.w) * Math.min(1, dt * 2.2);
+    if (typing.el) {
+      var t = rectOf(typing.el); holdRects.set([t[0] - 8, t[1] - 4, t[2] + 16, t[3] + 8], 12);
+      // how far to lift the words towards the viewer so they fill the sky without leaving it
+      var sc = Math.max(1, Math.min(1.5, 0.84 * W / t[2], 0.46 * H / t[3]));
+      write.x = t[0] + t[2] / 2; write.y = t[1] + t[3] / 2; write.z = D * (1 - 1 / sc); write.tx = W / 2; write.ty = H * 0.40;
+    }
+    holdW[3] = typing.w < 0.003 ? 0 : typing.w;
+  }
+  function step(dt) {
+    clock += dt; modeT += dt; simNow += dt;
+    if (night !== nightGoal && simNow > nightT0) {
+      var nt = Math.min(1, (simNow - nightT0) / 6.5), e = nt * nt * (3 - 2 * nt);
+      night = nt >= 1 ? nightGoal : nightFrom + (nightGoal - nightFrom) * e;
+    }
+    updateHolds(dt); simTarget(); gl.useProgram(pSim.p); bindState(pSim);
+    var u = pSim.u;
+    gl.uniform2f(u.uSize, W, H); gl.uniform2f(u.uOrigin, origin[0], origin[1]); gl.uniform1i(u.uShape, shape);
+    gl.uniform1f(u.uCell, cell); gl.uniform1f(u.uD, D); gl.uniform1f(u.uTime, clock); gl.uniform1f(u.uDt, dt);
+    gl.uniform1f(u.uFlyT, mode === 'fly' ? modeT : -1); gl.uniform1f(u.uLandT, mode === 'land' ? modeT : -1);
+    gl.uniform4fv(u.uHold, holdRects); gl.uniform1fv(u.uHoldW, holdW);
+    var age = (performance.now() - ptr.t) / 1000;
+    var strength = (manual ? ptr.force || 0 : Math.max(0, 1 - age / 1.6)) * 9000 + ptr.strike * 60000;
+    ptr.strike *= Math.pow(0.02, dt);
+    gl.uniform4f(u.uPtr, ptr.x, ptr.y, strength, 120 + 160 * Math.min(1, ptr.strike * 3 + 0.25));
+    gl.uniform4f(u.uWrite, write.x, write.y, write.z, mode === 'fly' ? 1 : 0); gl.uniform2f(u.uWriteTo, write.tx, write.ty);
+    gl.uniform1f(u.uScatter, typing.el && mode === 'fly' && simNow > typing.until ? Math.max(0, 1 - (simNow - typing.until) / 0.9) : 0);
+    quad(); cur = 1 - cur;
+    if (mode === 'land' && modeT > 4.2) { mode = 'rest'; activeUntil = performance.now() + 600; emit('mode', mode); }
+    if (mode === 'fly' && turning && modeT > 2.6) { var t = turning; turning = null; t(); needUpload = true; }
+    if (mode === 'fly' && !intro && headline && simNow > typing.until + 3 && modeT > nextSpell) { typing.el = headline; typing.until = simNow + 2.6; nextSpell = modeT + C.spell; }
+  }
+  function clearState() {
+    for (var i = 0; i < 2; i++) { gl.bindFramebuffer(gl.FRAMEBUFFER, state[i].fb); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
+    idle = true;
+  }
+  function diffKick() {
+    simTarget(); gl.useProgram(pDiff.p); bindState(pDiff);
+    bind(2, pageTex[pageCur]); bind(3, pageTex[1 - pageCur]);
+    gl.uniform1i(pDiff.u.uPage, 2); gl.uniform1i(pDiff.u.uPrev, 3);
+    gl.uniform2f(pDiff.u.uSize, W, H); gl.uniform1f(pDiff.u.uCell, cell); gl.uniform1i(pDiff.u.uSeed, 20 + (seed++ % 1000));
+    quad(); cur = 1 - cur;
+  }
+  function rectKick(list) {
+    for (var i = 0; i < list.length; i += 8) {
+      var part = list.slice(i, i + 8), rects = new Float32Array(32), deltas = new Float32Array(24);
+      part.forEach(function (o, j) { rects.set(o.rect, j * 4); deltas.set(o.delta, j * 3); });
+      simTarget(); gl.useProgram(pRect.p); bindState(pRect);
+      gl.uniform1f(pRect.u.uCell, cell); gl.uniform4fv(pRect.u.uRect, rects); gl.uniform3fv(pRect.u.uDelta, deltas); gl.uniform1i(pRect.u.uCount, part.length);
+      quad(); cur = 1 - cur;
+    }
+  }
+
+  var TW = 0, TH = 0;
+  function looseTex() { var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); params(gl.LINEAR); return t; }   // the earlier call sizes the texture itself
+  function copyPage() {
+    gl.bindTexture(gl.TEXTURE_2D, pageTex[pageCur]);
+    if (HAS_SUB) gl.texElementSubImage2D(gl.TEXTURE_2D, 0, 0, 0, page); else gl.texElementImage2D(gl.TEXTURE_2D, gl.RGBA8, page);
+  }
+  function upload() {
+    gl.activeTexture(gl.TEXTURE0);
+    // the picture of the page can briefly differ in size from the canvas (zoom, a new monitor): follow it
+    var tw = PW, th = PH;
+    if (HAS_SUB && canvas.getElementImageDefaultSize) { var sz = canvas.getElementImageDefaultSize(page); tw = Math.max(1, Math.round(sz.width)); th = Math.max(1, Math.round(sz.height)); }
+    if (tw !== TW || th !== TH) {
+      if (pageTex[0]) { gl.deleteTexture(pageTex[0]); gl.deleteTexture(pageTex[1]); }
+      TW = tw; TH = th; pageReady = false;
+      pageTex = HAS_SUB ? [tex(TW, TH, gl.RGBA8, gl.LINEAR), tex(TW, TH, gl.RGBA8, gl.LINEAR)] : [looseTex(), looseTex()];
+    }
+    pageCur = 1 - pageCur; copyPage();
+    if (!pageReady) { pageReady = true; pageCur = 1 - pageCur; copyPage(); }   // first picture: both copies the same, so nothing counts as changed
+  }
+  function draw() {
+    if (!idle) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, acc.fb); gl.viewport(0, 0, accW, accH);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+      gl.useProgram(pGrain.p); bindState(pGrain); bind(2, pageTex[pageCur]); bind(6, groundTex);
+      var g = pGrain.u;
+      gl.uniform1i(g.uPage, 2); gl.uniform1i(g.uGround, 6); gl.uniform2f(g.uSize, W, H); gl.uniform2i(g.uGrid, GW, GH);
+      gl.uniform1f(g.uCell, cell); gl.uniform1f(g.uD, D); gl.uniform1f(g.uPx, accW / W); gl.uniform1f(g.uStride, stride);
+      gl.uniform3f(g.uHaze, 0.72 - 0.62 * night, 0.74 - 0.60 * night, 0.82 - 0.56 * night);
+      gl.uniform3fv(g.uPale, PALE); gl.uniform1f(g.uNight, night);
+      gl.drawArrays(gl.POINTS, 0, Math.floor(GW * GH / stride)); gl.disable(gl.BLEND);
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, PW, PH); gl.useProgram(pComp.p);
+    bind(0, state[cur].pos); bind(2, pageTex[pageCur]); bind(4, sky[0]); bind(5, acc.t); bind(6, groundTex); bind(7, sky[1]);
+    var c = pComp.u;
+    gl.uniform1i(c.uPos, 0); gl.uniform1i(c.uPage, 2); gl.uniform1i(c.uSky, 4); gl.uniform1i(c.uAcc, 5); gl.uniform1i(c.uGround, 6); gl.uniform1i(c.uSkyN, 7);
+    gl.uniform1f(c.uNight, night); gl.uniform1f(c.uAir, mode === 'rest' ? 0 : 1); gl.uniform1f(c.uTime, clock); gl.uniform1f(c.uWater, world.water); gl.uniform3fv(c.uPale, PALE); gl.uniform2i(c.uGrid, GW, GH);
+    gl.uniform1f(c.uStars, world.stars); gl.uniform1f(c.uLight, world.light);
+    gl.uniform2f(c.uRes, PW, PH); gl.uniform2f(c.uSize, W, H); gl.uniform1f(c.uCell, cell); gl.uniform1f(c.uIdle, idle ? 1 : 0);
+    quad();
+  }
+  function adapt(ms) {                       // slow machine: draw the flock smaller, then with half the grains
+    if (manual || TEST.lock) return;
+    frameTimes.push(ms); if (frameTimes.length < 45) return;
+    var s = frameTimes.slice().sort(function (a, b) { return a - b; }), med = s[s.length >> 1]; frameTimes = [];
+    if (med > 21 && level < 4) { level++; allocAcc(); }
+  }
+
+  canvas.onpaint = function (e) {
+    if (!W || plainMode) return;
+    var now = performance.now();
+    if (!pageReady || needUpload || (e && e.changedElements && e.changedElements.length > 0)) {
+      var was = pageReady; upload(); needUpload = false;
+      if (!was) { pendingDiff = false; pendingRects = null; }
+      // the page never moves, so its place is stated once per size; a marker outside the canvas makes Chrome drop cached hit tests
+      if (canvas.updateElementGeometry && needGeom) { canvas.updateElementGeometry(page, { canvasTransform: new DOMMatrix() }); document.body.setAttribute('data-g', String(++geomN)); needGeom = false; }
+      if (pendingRects) { rectKick(pendingRects); wake(3600); }
+      else if (pendingDiff && mode !== 'fly') { diffKick(); wake(1900); }
+      pendingRects = null; pendingDiff = false;
+    }
+    var animating = mode !== 'rest' || now < activeUntil || night !== nightGoal;
+    if (night !== nightGoal) idle = false;
+    if (animating && !manual) {
+      var dt = Math.min(1 / 30, Math.max(1 / 240, (now - lastNow) / 1000));
+      if (now - lastNow < 250 && mode === 'fly') adapt(now - lastNow);
+      step(dt);
+    } else if (!animating && !idle && !manual) clearState();
+    lastNow = now; draw();
+    if (SHOW_FPS && (fpsN++, now - fpsT > 1000)) { document.title = Math.round(fpsN * 1000 / (now - fpsT)) + ' fps, ' + (GW * GH / 1e6).toFixed(2) + 'M grains, level ' + level; fpsN = 0; fpsT = now; }
+    if (animating) request();
+  };
+
+  // ------------------------------------------------------------------ input
+
+  flyBtns.concat(landBtns).forEach(function (b) { b.addEventListener('mousedown', function (e) { e.preventDefault(); }); });   // keep the caret where it is
+  flyBtns.forEach(function (b) { b.addEventListener('click', function () { fly(b); }); });
+  landBtns.forEach(function (b) { b.addEventListener('click', land); });
+  addEventListener('pointerdown', function () { touched = true; }, true);
+  addEventListener('keydown', function (e) { touched = true; if (mode === 'fly') intro = false; if (e.key === 'Escape') land(); }, true);
+
+  function fit() {                           // shrink the headline to its box, then the body text to the screen
+    if (headline) {
+      var max = headline.parentNode.clientHeight + 2, k = 1; headline.style.fontSize = '';
+      while (headline.scrollHeight > max && k > 0.3) { k *= 0.95; headline.style.fontSize = k.toFixed(3) + 'em'; }
+    }
+    var z = 1; page.style.setProperty('--fit', 1);
+    while (contentBottom() > H * 0.95 && z > 0.6) { z *= 0.95; page.style.setProperty('--fit', z.toFixed(3)); }
+    if (contentBottom() > H) console.warn('Flock: this page is taller than one screen. Split it into two pages, or shorten it.');
+  }
+  page.addEventListener('input', function (e) {
+    var el = e.target.closest('[contenteditable]') || e.target;
+    if (headline && headline.contains(e.target)) fit();
+    pendingDiff = true;
+    if (mode === 'fly') { typing.el = el; typing.until = simNow + 2.6; request(); }
+  });
+  page.addEventListener('beforeinput', function (e) { if (headline && headline.contains(e.target) && /insertParagraph|insertLineBreak/.test(e.inputType)) e.preventDefault(); });
+  function track(e) { var c = canvas.getBoundingClientRect(); ptr.x = e.clientX - c.left; ptr.y = e.clientY - c.top; ptr.t = performance.now(); }
+  canvas.addEventListener('pointermove', track);
+  canvas.addEventListener('pointerdown', function (e) { track(e); if (mode === 'fly' && !e.target.closest('button,a,input,select')) ptr.strike = 1; });
+  canvas.addEventListener('pointerleave', function () { ptr.t = 0; });
+
+  moveHook = function (change, sel) {
+    var els = typeof sel === 'string' ? all(sel) : [].slice.call(sel), before = els.map(rectOf);
+    change();
+    if (mode === 'rest') {
+      var ops = [], order = 0;
+      els.map(function (el, i) { return { a: rectOf(el), b: before[i] }; }).sort(function (p, q) { return p.a[1] - q.a[1] || p.a[0] - q.a[0]; }).forEach(function (o) {
+        var dx = o.b[0] - o.a[0], dy = o.b[1] - o.a[1];
+        if (o.a[2] && o.b[2] && Math.abs(dx) + Math.abs(dy) > 0.5) ops.push({ rect: [o.a[0], o.a[1] + 1, o.a[2], o.a[3] - 3.5], delta: [dx, dy, Math.min(1.2, 0.17 * order)] });
+        order++;
+      });
+      if (ops.length) pendingRects = ops; else pendingDiff = true;
+    }
+    needUpload = true; request();
+  };
+
+  // ------------------------------------------------------------------ size and opening
+
+  var first = true;
+  function resize(pw, ph) {
+    var r = canvas.getBoundingClientRect(); if (!r.width || !r.height || plainMode) return;
+    W = r.width; H = r.height; dpr = pw / W; PW = canvas.width = pw; PH = canvas.height = ph;
+    page.style.width = W + 'px'; page.style.height = H + 'px';
+    fit(); drawGround(); allocate();
+    needUpload = needGeom = true;
+    if (mode !== 'rest') { if (turning) { var t = turning; turning = null; t(); } mode = 'rest'; page.removeAttribute('data-air'); emit('mode', mode); }
+    night = nightGoal; idle = true; activeUntil = 0;
+    if (first) { first = false; start(); }
+    canvas.requestPaint();
+  }
+  new ResizeObserver(function (entries) { var b = entries[0].devicePixelContentBoxSize[0]; resize(b.inlineSize, b.blockSize); }).observe(canvas, { box: 'device-pixel-content-box' });
+
+  var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  function start() {
+    if (C.caret && headline && headline.isContentEditable) {
+      headline.focus({ preventScroll: true });
+      var s = getSelection(), r = document.createRange(); r.selectNodeContents(headline); r.collapse(false); s.removeAllRanges(); s.addRange(r);
+    }
+    if (calm || !C.intro || manual) return;
+    // the opening: the page stands for a moment, then its headline is torn off into the flock, which comes back by itself
+    var go = function () {
+      if (touched || mode !== 'rest') return;
+      if (document.hidden) { document.addEventListener('visibilitychange', function once() { document.removeEventListener('visibilitychange', once); setTimeout(go, 500); }); return; }
+      intro = true; fly(headline, true);
+      setTimeout(function () { if (intro && mode === 'fly') land(); }, C.introSec * 1000);
+    };
+    fonts.then(function () { setTimeout(go, 120); });
+  }
+  fonts.then(function () { if (W && !plainMode) { fit(); drawGround(); needUpload = true; canvas.requestPaint(); } });
+
+  // ------------------------------------------------------------------ public controls
+
+  function find(x) { return typeof x === 'string' ? page.querySelector(x) : x; }
+  Object.assign(api, {
+    fly: function (el, keepLight) { fly(find(el), keepLight); }, land: land, light: light,
+    toggle: function () { mode === 'fly' ? land() : fly(); },
+    shape: function (name) { var i = SHAPES.indexOf(name); if (i >= 0) { shape = i; C.shape = name; request(); } },
+    world: function (name) { if (!WORLDS[name]) return; world = WORLDS[name]; C.world = name; backdrop(); if (W) { drawGround(); paintSky(); needUpload = true; request(); } },
+    write: function (el, sec) { el = find(el) || headline; if (mode !== 'fly' || !el) return; typing.el = el; typing.until = simNow + (sec || 2.6); request(); },
+    turn: function (change, sec) {           // page turn: fly, swap the content in mid-air, land as the new page
+      var swap = function () { change(); fit(); drawGround(); needUpload = true; };
+      if (calm) { swap(); request(); return; }
+      if (mode !== 'rest') return; turning = swap; fly(null, true); setTimeout(land, (sec || 4.2) * 1000);
+    },
+    strike: function (x, y) { ptr.x = x; ptr.y = y; ptr.strike = 1; ptr.t = performance.now(); request(); },
+    refresh: function () { fit(); drawGround(); needUpload = true; request(); },
+    info: function () { return { mode: mode, idle: idle, world: C.world, shape: C.shape, W: W, H: H, dpr: dpr, grains: GW * GH, cell: cell, level: level, night: night, writing: typing.w, err: gl.getError() }; },
+    test: {                                  // frame-by-frame control for screenshots: set test.manual = true first
+      advance: function (sec, dt) { dt = dt || 1 / 60; for (var t = 0; t < sec - 1e-6; t += dt) step(dt); draw(); },
+      settle: function () { mode = 'rest'; clearState(); draw(); },
+      night: function (v) { night = nightGoal = v; },
+      pointer: function (x, y, force) { ptr.x = x; ptr.y = y; ptr.force = force; },
+      get manual() { return manual; }, set manual(v) { manual = v; if (!v) request(); }
+    }
+  });
+  if (/mixer/.test(hash)) {                  // add #mixer to the address to try every world and shape
+    var bar = document.createElement('form'); bar.style.cssText = 'position:fixed;z-index:9;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;padding:8px 12px;background:#10131a;color:#fff;font:14px system-ui';
+    [['world', api.worlds], ['shape', api.shapes], ['light', ['day', 'night']]].forEach(function (d) {
+      var l = document.createElement('label'), s = document.createElement('select'); l.textContent = d[0] + ' '; s.style.font = 'inherit';
+      d[1].forEach(function (n) { s.add(new Option(n, n)); }); s.value = d[0] === 'light' ? C.start : C[d[0]];
+      s.onchange = function () { api[d[0]](s.value); }; l.appendChild(s); bar.appendChild(l);
+    });
+    document.body.appendChild(bar);
+  }
+})();
+</script>
+<!-- EDIT 3 (optional): your own behaviour through window.Flock -->
+</body>
+</html>
+```
+
+# Part 3. Optional helper: `gate.js`
+
+```js
+/* gate.js : optional full-screen "open this in Chrome" page for browsers without HTML-in-Canvas.
+ * Condensed from the helper in the source artifact: same options, same test hook, less code.
+ * Use it BEFORE flock-engine.js when you want a poster or video instead of the plain page:
+ *   if (Unsupported.gate({ title, video, poster, url, needs: ['webgl'], computerOnly: true, mode: 'full' })) { skip the engine }
+ * Test: add #unsupported=iphone|ipad|android|safari|firefox|oldchrome|oldedge|claude|chrome to the address; =off skips it. */
+(function (root) {
+  'use strict';
+  var MIN = 157, MIN_CLAUDE = '5.11492';     // numbers quoted by the source artifact; used in wording only
+  function proto(n) { return root[n] && root[n].prototype; }
+  function firstIn(ps, ns) { for (var i = 0; i < ps.length; i++) for (var j = 0; ps[i] && j < ns.length; j++) if (ns[j] in ps[i]) return ns[j]; return null; }
+  // Support is decided only by probing for the feature, never by browser name or version.
+  function features() {
+    var cp = proto('HTMLCanvasElement'), c = document.createElement('canvas'); c.setAttribute('content', 'drawable');
+    return {
+      markup: c.content === 'drawable' ? 'drawable' : cp && 'layoutSubtree' in cp ? 'layoutsubtree' : null,
+      paint: !!cp && ('requestPaint' in cp || 'onpaint' in cp), geometry: !!cp && 'updateElementGeometry' in cp,
+      canvas2d: firstIn([proto('CanvasRenderingContext2D')], ['drawElementImage', 'drawElement']),
+      webgl: firstIn([proto('WebGL2RenderingContext'), proto('WebGLRenderingContext')], ['texElementSubImage2D', 'texElementImage2D']),
+      webgpu: firstIn([proto('GPUQueue')], ['drawElementImageToTexture', 'copyElementImageToTexture'])
+    };
+  }
+  function supported(needs) {
+    var f = features(); if (!(f.canvas2d || f.webgl || f.webgpu) || !(f.markup || f.paint)) return false;
+    return [].concat(needs || []).every(function (n) { return f[n]; });
+  }
+  function environment() {                   // which instructions to show; never decides support
+    var ua = navigator.userAgent, pad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1, m;
+    var device = /iPad/.test(ua) || pad ? 'ipad' : /iPhone|iPod/.test(ua) ? 'iphone' : /Android/.test(ua) ? 'android' : 'computer';
+    if (/\bClaude\/[\d.]+/.test(ua) && /Electron\//.test(ua)) return { device: device, browser: 'claude', version: 0 };
+    var list = [['firefox', /(?:Firefox|FxiOS)\/(\d+)/], ['edge', /Edg(?:e|A|iOS)?\/(\d+)/], ['chrome', /(?:Chrome|CriOS)\/(\d+)/], ['safari', /Version\/(\d+).*Safari\//]];
+    for (var i = 0; i < list.length; i++) if ((m = list[i][1].exec(ua))) return { device: device, browser: list[i][0], version: +m[1] };
+    return { device: device, browser: 'other', version: 0 };
+  }
+  var FAKE = { iphone: ['iphone', 'safari', 26], ipad: ['ipad', 'safari', 26], android: ['android', 'chrome', 150], safari: ['computer', 'safari', 26], firefox: ['computer', 'firefox', 150], oldchrome: ['computer', 'chrome', 150], oldedge: ['computer', 'edge', 150], claude: ['computer', 'claude', 0], chrome: ['computer', 'chrome', MIN] };
+  function forced() { var m = /[#&]unsupported=([a-z]+)/.exec(location.hash); return m ? m[1] : ''; }
+  var RANGE = 'Chrome or Edge ' + MIN + ' or newer', APP = 'the Claude desktop app, version ' + MIN_CLAUDE + ' or newer';
+  function steps(e) {
+    var chromium = e.browser === 'chrome' || e.browser === 'edge';
+    if (e.device !== 'computer') return { lead: 'This ' + ({ iphone: 'iPhone', ipad: 'iPad' }[e.device] || 'phone') + ' cannot show it yet. It takes a minute on a computer.', list: ['Send yourself this link. {copy}', 'Open it on a computer in ' + RANGE + '.', 'Or open it in ' + APP + '.'] };
+    if (e.browser === 'claude') return { lead: 'Your Claude desktop app is one update away.', list: ['Open the Claude menu and choose Check for Updates.', 'Restart the app when it asks. You need version ' + MIN_CLAUDE + ' or newer.', 'Open this page again.'] };
+    if (chromium && e.version && e.version < MIN) return { lead: 'Your browser is one update away. You have version ' + e.version + ' and this needs ' + MIN + '.', list: [e.browser === 'edge' ? 'Open the Edge menu, then Help and feedback, then About Microsoft Edge.' : 'Open the Chrome menu, then Help, then About Google Chrome.', 'Wait for the update, then press Relaunch.', 'Come back to this page.'] };
+    return { lead: chromium ? 'This browser has HTML-in-Canvas turned off.' : ({ safari: 'Safari', firefox: 'Firefox' }[e.browser] || 'This browser') + ' cannot show it yet. Chrome and Edge can.', list: ['Copy this link. {copy}', 'Open it in ' + RANGE + '.', 'Or open it in ' + APP + '.'] };
+  }
+  function line(e) {
+    if (e.device !== 'computer') return 'Open this on a computer, in ' + RANGE + ' or in the Claude desktop app.';
+    return steps(e).lead;
+  }
+  var CSS = ':host{all:initial;position:fixed;inset:0;z-index:2147483647;display:block;color-scheme:light dark;--bg:#f6f5f2;--fg:#15140f;--mut:#5f5c53;--line:rgba(20,18,10,.2);--acc:#15140f;--on:#fff;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,"Nirmala UI",sans-serif}' +
+    '@media(prefers-color-scheme:dark){:host(:not([data-theme=light])){--bg:#0e0e10;--fg:#f3f2ee;--mut:#a3a199;--line:rgba(255,255,255,.2);--acc:#f3f2ee;--on:#0e0e10}}:host([data-theme=dark]){--bg:#0e0e10;--fg:#f3f2ee;--mut:#a3a199;--line:rgba(255,255,255,.2);--acc:#f3f2ee;--on:#0e0e10}' +
+    '*{box-sizing:border-box}.scroll{position:absolute;inset:0;overflow:auto;display:flex}main{margin:auto;width:100%;max-width:760px;display:grid;gap:22px;justify-items:center;padding:32px 20px}h1{margin:0;font-size:clamp(28px,5.2vw,46px);line-height:1.1;text-align:center;text-wrap:balance}' +
+    'figure{width:100%;margin:0;overflow:hidden;border:1px solid var(--line);aspect-ratio:var(--ar,16/9)}video,img{display:block;width:100%;height:100%;object-fit:cover}.line{margin:0;color:var(--mut);text-align:center}.copy,.how{width:100%;max-width:36em}.copy p{margin:0 0 .8em}.lead{margin:0 0 10px;font-weight:600}ol{margin:0;padding-left:1.4em}li{padding:6px 0}' +
+    'button,.what{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border:1px solid var(--line);background:none;color:var(--fg);cursor:pointer}.what{display:inline-flex;align-items:center;background:var(--acc);color:var(--on);text-decoration:none}:focus-visible{outline:2px solid var(--fg);outline-offset:3px}';
+  function el(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
+  // Safari will not play a data: video, and sandboxed pages refuse fetch() of data: addresses, so decode it by hand into a blob.
+  function blobUrl(u) {
+    var k = u.indexOf(','), h = u.slice(5, k), s = /;base64$/i.test(h) ? atob(u.slice(k + 1).replace(/\s+/g, '')) : decodeURIComponent(u.slice(k + 1)), b = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 255;
+    return URL.createObjectURL(new Blob([b], { type: h.split(';')[0] || 'video/mp4' }));
+  }
+  function media(o) {
+    if (!o.video && !o.poster) return null;
+    var box = el('figure'), label = o.videoLabel || 'A recording of ' + (o.title || 'the demo'); if (o.aspect) box.style.setProperty('--ar', o.aspect);
+    function still() { box.textContent = ''; if (!o.poster) { box.remove(); return; } var i = el('img'); i.alt = label; i.src = o.poster; box.appendChild(i); }
+    if (!o.video) { still(); return box; }
+    var v = el('video'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    v.muted = v.loop = v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', label); v.preload = 'auto';
+    if (o.poster) v.poster = o.poster; if (calm) v.controls = true; else v.autoplay = true;
+    v.addEventListener('error', still);
+    try { v.src = /^data:/i.test(o.video) ? blobUrl(o.video) : o.video; } catch (e) { v.src = o.video; }
+    if (!calm) { var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); }
+    box.appendChild(v); return box;
+  }
+  function copyButton() {
+    var b = el('button', null, 'Copy link'); b.type = 'button';
+    b.onclick = function () {
+      var href = location.href.replace(/[#&]unsupported=[a-z]+/, '').replace(/#$/, '');
+      var done = function (ok) { b.textContent = ok ? 'Copied' : 'Copy failed'; setTimeout(function () { b.textContent = 'Copy link'; }, 1800); };
+      var old = function () { var t = el('textarea'), ok = false; t.value = href; t.style.cssText = 'position:fixed;opacity:0'; b.parentNode.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch (e) {} t.remove(); done(ok); };
+      navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(href).then(function () { done(true); }, old) : old();
+    };
+    return b;
+  }
+  var host = null;
+  function hide() {
+    if (!host) return; host.remove(); host = null; document.body.style.overflow = '';
+    document.querySelectorAll('[data-gate-inert]').forEach(function (c) { c.removeAttribute('inert'); c.removeAttribute('data-gate-inert'); });
+  }
+  function show(o) {
+    o = o || {}; hide();
+    var k = FAKE[forced()], env = o.env || (k ? { device: k[0], browser: k[1], version: k[2] } : environment()), full = o.mode === 'full';
+    host = el('unsupported-page'); if (o.theme) host.setAttribute('data-theme', o.theme);
+    [['bg', '--bg'], ['fg', '--fg'], ['accent', '--acc'], ['onAccent', '--on']].forEach(function (p) { if (o[p[0]]) host.style.setProperty(p[1], o[p[0]]); });
+    var sh = host.attachShadow({ mode: 'open' }), main = el('main'), scroll = el('div', 'scroll');
+    sh.appendChild(el('style', null, CSS)); scroll.appendChild(main); sh.appendChild(scroll);
+    main.appendChild(el('h1', null, o.title || document.title));
+    if (full && o.copy) { var c = el('div', 'copy'); [].concat(o.copy).forEach(function (p) { c.appendChild(p.nodeType ? p : el('p', null, p)); }); main.appendChild(c); }
+    var m = media(o); if (m) main.appendChild(m);
+    if (full) {
+      var s = steps(env), how = el('section', 'how'), ol = el('ol'); how.appendChild(el('p', 'lead', s.lead));
+      s.list.forEach(function (t) { var li = el('li'), q = t.split('{copy}'); li.append(q[0]); if (q.length > 1) li.append(copyButton(), q[1]); ol.appendChild(li); });
+      how.appendChild(ol); main.appendChild(how);
+    } else main.appendChild(el('p', 'line', o.line || line(env)));
+    if (o.url) { var a = el('a', 'what', o.linkText || 'What is this?'); a.href = o.url; a.target = '_blank'; a.rel = 'noopener'; main.appendChild(a); }
+    if (full && o.gallery) { var g = el('slot'); g.name = 'gallery'; main.appendChild(g); o.gallery.slot = 'gallery'; host.appendChild(o.gallery); }
+    var mount = function () {
+      [].forEach.call(document.body.children, function (c) { if (c !== host && !c.hasAttribute('inert')) { c.setAttribute('inert', ''); c.setAttribute('data-gate-inert', ''); } });
+      document.body.appendChild(host); document.body.style.overflow = 'hidden';
+    };
+    if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
+    return host;
+  }
+  function gate(o) {
+    o = o || {}; var f = forced(); if (f === 'off') return false;
+    var need = !!FAKE[f] || !supported(o.needs) || (o.computerOnly && environment().device !== 'computer');
+    if (need) show(o); return need;
+  }
+  root.Unsupported = { supported: supported, features: features, environment: environment, line: line, steps: steps, gate: gate, show: show, hide: hide };
+})(window);
+```
+
+# Part 4. Recipes
+
+## 60 ready recipes (60 तैयार नुस्खे)
+
+Each needs only the starter, this config and the hook named. Example for recipe 11: `window.FLOCK = { world: 'paper', shape: 'helix', start: 'night' }`.
+
+Hooks: **fly** = the Fly button or `Flock.fly()`. **turn** = `Flock.turn()`. **sort** = `data-flock-sort` table. **move** = `Flock.move()`. **write** = `Flock.write()` in flight. **type** = editable text.
+
+### TEACH (शिक्षण)
+
+| # | Use (उपयोग) | world | shape | start | hook | What happens |
+|---|---|---|---|---|---|---|
+| 1 | Chapter opener (अध्याय आरंभ) | dusk | ribbon | day | fly | Title and three questions lift off, land before teaching starts |
+| 2 | Blackboard lesson (श्यामपट पाठ) | paper | wave | night | turn | Each turn is the next board |
+| 3 | Formula of the day (आज का सूत्र) | paper | infinity | day | write | The flock writes the formula in the sky |
+| 4 | Quiz reward (प्रश्नोत्तरी इनाम) | meadow | heart | day | fly | Right answer takes off as a heart |
+| 5 | Vocabulary ten (दस शब्द) | village | ribbon | day | turn | One word, meaning and sentence per landing |
+| 6 | Sort to learn (छाँटकर सीखें) | paper | ribbon | day | sort | Pupils sort a table and explain the new order |
+| 7 | Put in order (क्रम लगाओ) | paper | wave | day | move | Shuffled steps fly into the right sequence |
+| 8 | Exit question (निकास प्रश्न) | dusk | ribbon | day | type | Pupils type one line and see it written above |
+| 9 | Revision cards (दोहराव पत्ते) | space | orbit | night | turn | Question page, flight, answer page |
+| 10 | Assembly thought (प्रार्थना सभा विचार) | village | rangoli | day | fly | The day's thought opens as a rangoli |
+
+### SCIENCE AND MATHS (विज्ञान, गणित)
+
+| # | Use (उपयोग) | world | shape | start | hook | What happens |
+|---|---|---|---|---|---|---|
+| 11 | DNA page (डीएनए पृष्ठ) | paper | helix | night | fly | The definition itself becomes the double strand |
+| 12 | Solar system facts (सौर मंडल) | space | orbit | night | sort | Planets table sorts, then flies as a ring |
+| 13 | Our Earth (हमारी पृथ्वी) | space | globe | night | fly | Facts gather into a turning globe |
+| 14 | Cyclone explainer (चक्रवात) | ocean | vortex | day | turn | Cause, funnel, safety page |
+| 15 | Waves (तरंगें) | ocean | wave | day | fly | Amplitude and wavelength notes ripple as cloth |
+| 16 | Desert adaptation (मरुस्थल अनुकूलन) | desert | ribbon | day | sort | Plants and animals table by feature |
+| 17 | Forest layers (वन परतें) | meadow | ribbon | day | move | Layer cards fly into height order |
+| 18 | Infinity and limits (अनंत) | paper | infinity | day | fly | The idea and its symbol together |
+| 19 | Water cycle (जल चक्र) | ocean | orbit | day | turn | Four stages, four landings |
+| 20 | Periodic facts (आवर्त तथ्य) | paper | globe | day | sort | Sort elements by mass, number, name |
+
+### COMMERCE (वाणिज्य)
+
+| # | Use (उपयोग) | world | shape | start | hook | What happens |
+|---|---|---|---|---|---|---|
+| 21 | Trial balance sort (तलपट छँटाई) | city | ribbon | day | sort | Largest balances fly to the top |
+| 22 | Journal to ledger (जर्नल से खाता) | paper | wave | day | move | Entry cards fly to their accounts |
+| 23 | Marketing mix (विपणन मिश्रण) | city | orbit | day | turn | Product, price, place, promotion |
+| 24 | Business cycle (व्यापार चक्र) | city | infinity | day | fly | The cycle drawn by its own definitions |
+| 25 | Start-up pitch (स्टार्ट-अप प्रस्तुति) | city | vortex | day | turn | Problem, idea, numbers, ask |
+| 26 | Budget at a glance (बजट एक नज़र) | city | ribbon | day | sort | Sort heads by amount |
+| 27 | Ratio revision (अनुपात दोहराव) | paper | infinity | night | write | Each ratio written above the board |
+| 28 | Village enterprise (ग्राम उद्यम) | village | rangoli | day | turn | A local case told in five pages |
+| 29 | Price list (मूल्य सूची) | paper | wave | day | sort | Customers sort by price or name |
+| 30 | Break-even story (सम-विच्छेद कथा) | city | wave | night | turn | Loss page at night, profit page by day |
+
+### SCHOOL (विद्यालय)
+
+| # | Use (उपयोग) | world | shape | start | hook | What happens |
+|---|---|---|---|---|---|---|
+| 31 | Welcome screen (स्वागत पट) | village | rangoli | day | fly | Visitors see the name of the event lift and land |
+| 32 | Annual day programme (वार्षिकोत्सव) | dusk | ribbon | day | turn | Each item lands when it is announced |
+| 33 | Result day (परिणाम दिवस) | meadow | heart | day | fly | Class totals only, no pupil names |
+| 34 | House points (सदन अंक) | meadow | ribbon | day | sort | Houses fly to their new rank |
+| 35 | Duty roster (कर्तव्य सूची) | paper | wave | day | move | Reassign and watch the change |
+| 36 | Sports day (खेल दिवस) | meadow | vortex | day | sort | Events by time or ground |
+| 37 | Farewell (विदाई) | dusk | heart | day | turn | Messages land one by one |
+| 38 | Library list (पुस्तकालय सूची) | paper | ribbon | day | sort | By author, title, pages |
+| 39 | Training opener (प्रशिक्षण आरंभ) | city | globe | day | fly | Agenda for a teacher workshop |
+| 40 | Festival wish (त्योहार शुभकामना) | village | rangoli | night | fly | Huts lit, greeting in petals |
+
+### STORY AND ART (कथा, कला)
+
+| # | Use (उपयोग) | world | shape | start | hook | What happens |
+|---|---|---|---|---|---|---|
+| 41 | Folk tale pages (लोककथा) | village | ribbon | night | turn | Night village, one scene per landing |
+| 42 | Your own poem (अपनी कविता) | dusk | ribbon | day | type | Write it live into the sky |
+| 43 | Photo essay text (चित्र निबंध) | desert | wave | day | turn | Short captions between landings |
+| 44 | Book cover (पुस्तक आवरण) | space | orbit | night | fly | Title, author, one line |
+| 45 | Song release (गीत विमोचन) | ocean | wave | night | fly | Your own title and date |
+| 46 | Screen recording for a reel (रील) | city | heart | night | fly | Record one flight of one sentence |
+| 47 | Desktop wallpaper still (वॉलपेपर) | meadow | rangoli | day | fly | Pause and take a screenshot |
+| 48 | Word art (शब्द कला) | paper | rangoli | day | type | Any word becomes petals |
+| 49 | Travel diary (यात्रा डायरी) | ocean | ribbon | day | turn | One place per page |
+| 50 | Night sky facts (रात्रि आकाश) | space | infinity | night | turn | Constellation notes |
+
+### WORK AND LIFE (काम, जीवन)
+
+| # | Use (उपयोग) | world | shape | start | hook | What happens |
+|---|---|---|---|---|---|---|
+| 51 | Launch countdown (लोकार्पण) | city | vortex | night | fly | Fly at zero, land on the link |
+| 52 | Product page hero (उत्पाद पृष्ठ) | ocean | globe | day | fly | One promise, one button |
+| 53 | Team update (टीम अद्यतन) | city | ribbon | day | sort | Open tasks by age |
+| 54 | Event invitation (निमंत्रण) | dusk | heart | day | fly | Names, date, place |
+| 55 | Break timer (विश्राम घड़ी) | meadow | ribbon | day | fly | Page flies for the break, lands at the bell |
+| 56 | Breathing pause (श्वास विराम) | ocean | heart | day | fly | A slow beat and one calm line |
+| 57 | Thank-you card (धन्यवाद पत्र) | meadow | heart | day | fly | A name and a true reason |
+| 58 | Portfolio front (पोर्टफोलियो) | space | globe | night | turn | One project per landing |
+| 59 | Reading list (पठन सूची) | paper | ribbon | day | sort | By length when time is short |
+| 60 | New year page (नव वर्ष) | city | rangoli | night | turn | Last year's page flies, this year's lands |
+
+# Part 5. Ideas
+
+## 150 Ideas (150 विचार) for the Flock Engine — by Paras Pranav
+
+15 fields (क्षेत्र) x 10 ideas. Each line: number. title (हिंदी) — what the swarm does — engine knob.
+Knobs: `flock()` shape, `FS_SKY` world, `uHold` pinned HTML, `FS_RECT` row moves, `FS_DIFF` edit shake,
+`inkAt` colour map, `uPtr` pointer, `uWrite` words in the sky, `path()` route.
+
+### A. Education / Classroom (शिक्षा)
+1. Lesson Lift-off (पाठ उड़ान) — a chapter page lifts into a flock; tapping a key term calls its grains back first — `uHold` on the term.
+2. Concept Constellation (अवधारणा तारामंडल) — headings fly out as stars joined by a path of the lesson order — `path()` through heading positions.
+3. Quiz Scatter (प्रश्नोत्तर बिखराव) — wrong options scatter, the right one stays pinned — `uScatter` per option block.
+4. Revision Murmuration (दोहराव झुंड) — notes fly for 30 s as a timer, land to show what to recall — `fly()` + `land()` timer.
+5. Mind-map Migration (मनचित्र प्रवास) — branches of a mind map fly to a new topic center — `FS_RECT` deltas between layouts.
+6. Spelling Rain (वर्तनी वर्षा) — a misspelt word's grains fall and re-form after correction — `FS_DIFF` on the edited span.
+7. Timetable Shuffle (समय-सारणी फेरबदल) — a class timetable re-sorts and rows fly across — `FS_RECT` sort.
+8. Homework Dispatch (गृहकार्य प्रेषण) — a worksheet breaks into birds that each land on a student's name — `path()` per row.
+9. Black-board Dust (श्यामपट धूल) — text erased by the pointer turns to chalk dust grains — `uPtr` radius plus `inkAt` to white.
+10. Lesson-plan Skyline (पाठ-योजना क्षितिज) — a plan's sections form a sunrise-to-sunset sky showing pacing — `FS_SKY` ramp tied to minutes.
+
+### B. Commerce and Accounts (वाणिज्य)
+11. Balance-sheet Balance (तुलन-पत्र संतुलन) — assets and liabilities fly as two flocks that must equal in count before landing — grain count per side.
+12. Trial-balance Hunt (तलपट खोज) — a difference makes one grain stay red until the error row is found — `uHold` pinned red cell.
+13. Journal to Ledger (जर्नल से खाता) — entries lift and land in matching ledger accounts — `FS_RECT` rows to new table.
+14. Cash-flow River (नकदी प्रवाह नदी) — inflows and outflows stream as water bands under the reeds — `uWater` mirror coloured by sign.
+15. Depreciation Fade (मूल्यह्रास क्षय) — an asset's text loses grains year by year — alpha per grain by age.
+16. GST Split (जीएसटी विभाजन) — a bill's total splits into base and tax flocks — two ribbons via `step(0.66,...)`.
+17. Market Mood Sky (बाज़ार मिज़ाज आकाश) — the sky warms or cools with an index; flock tightens on volatility — `FS_SKY` uN mapped to index.
+18. Supply-chain Flight (आपूर्ति शृंखला उड़ान) — raw material grains fly through stages to a product page — `path()` with waypoints.
+19. Break-even Dawn (सम-विच्छेद सवेरा) — costs and revenue lines rise like sun; the page glows at break-even — `FS_SKY` sun position.
+20. Audit Trail (अंकेक्षण पथ) — click a figure and its source rows light as a thread of grains — `uPtr` strike plus `uHold`.
+
+### C. Language and Culture (भाषा)
+21. Script Bridge (लिपि सेतु) — Devanagari letters morph their grains into Ol Chiki and back — target positions from a second page render.
+22. Word Flight (शब्द उड़ान) — each word of a poem lifts on its own beat — per-word delay in `d`.
+23. Proverb Parliament (कहावत संसद) — proverbs from many languages share one flock, each in its own colour — `inkAt` tint per language.
+24. Translation Tide (अनुवाद ज्वार) — source text flies out, translated text lands in its place — `fly()` then `land()` after content swap.
+25. Folk-song Lines (लोकगीत पंक्तियाँ) — lyric lines you own float like fireflies in a village dusk — `FS_SKY` village night.
+26. Dictionary Dive (शब्दकोश गोता) — pointer on a word pulls related words closer — `uPtr` attraction instead of push.
+27. Calligraphy Trails (सुलेख पथ) — grains leave ink streaks matching stroke order — streak `hl` length from stroke speed.
+28. Oral-history Murmur (मौखिक इतिहास गूँज) — an elder's story page hums as a slow flock while audio plays — `clock` rate linked to audio level.
+29. Idiom Cards (मुहावरा पत्ते) — a card flips: literal grains fly out, meaning grains fly in — two-phase `f`.
+30. Grammar Tree (व्याकरण वृक्ष) — a sentence lifts and re-lands as a parse tree — `FS_RECT` to tree layout.
+
+### D. Science and Nature (विज्ञान)
+31. Photosynthesis Light (प्रकाश संश्लेषण) — grains of light stream into leaves, sugar grains stream out — `path()` as light rays.
+32. Water Cycle Lift (जल चक्र) — pond text evaporates up, rains back down — vertical flock with return arc.
+33. Cell Division (कोशिका विभाजन) — a cell page splits into two flocks, each re-forms a page — two ribbons, `part` branch.
+34. Planetary Dance (ग्रह नृत्य) — planet names orbit; flock follows Kepler path — `path()` elliptical.
+35. Wave Page (तरंग पृष्ठ) — the page ripples like a string; amplitude from slider — `wave` term in `flock()`.
+36. Periodic Migration (आवर्त प्रवास) — elements fly to their group on selection — `FS_RECT` to group columns.
+37. Gravity Drop (गुरुत्व पतन) — grains obey gravity vs. drag with a slider — add `a.y` term and `k` change.
+38. Magnet Lines (चुंबकीय रेखाएँ) — pointer is a magnet; grains align along field lines — `uPtr` dipole force.
+39. Bird-count Field Notes (पक्षी गणना) — the original reed-bed table, but each row's count equals real grains — grains per row.
+40. Weather Wall (मौसम दीवार) — sky changes with live forecast; clouds are bars of text — `FS_SKY` from forecast data.
+
+### E. Data and Dashboards (डेटा)
+41. Chart Murmur (चार्ट झुंड) — bars lift into a flock and re-land as a different chart type — `FS_RECT` to new bars.
+42. Sorted Flight (क्रमबद्ध उड़ान) — any table sort makes rows fly, with slow-motion option — `FS_RECT` delay scale.
+43. Outlier Escape (विचलन पलायन) — outlier rows break away from the page — per-row `hold` off, `f` on.
+44. Filter Fog (छन्नी कोहरा) — filtered-out rows turn to fog, stay in sky — alpha floor, `inkAt` pale.
+45. Time-series Ribbon (समय श्रृंखला फीता) — the flock ribbon is the series; thickness is variance — `th` from data.
+46. Correlation Pairing (सहसंबंध जोड़ी) — two columns' grains fly closer as r rises — target blend by r.
+47. Pivot Shuffle (पिवट फेरबदल) — pivot a table and cells fly to new coordinates — `FS_RECT` many rects.
+48. Live Ticker Swarm (जीवंत टिकर झुंड) — each new number enters from the edge as a grain cluster — edge origin in `uOrigin`.
+49. Heatmap Breath (ऊष्मा-मानचित्र श्वास) — cell colours drive grain speed — `k` from value.
+50. KPI Sunrise (केपीआई सूर्योदय) — KPI at target makes dawn; below makes dusk — `FS_SKY` uN from KPI.
+
+### F. Story and Media (कथा)
+51. Chapter Flight (अध्याय उड़ान) — each chapter lifts to reveal the next as it lands — staged `uLandT`.
+52. Scene Weather (दृश्य मौसम) — sky matches mood: dusk calm, night suspense — `FS_SKY` uN by scene.
+53. Dialogue Birds (संवाद पक्षी) — each character's lines fly in their own colour — `inkAt` per speaker.
+54. Comic Panels Scatter (कॉमिक खंड) — panels fly to a new reading order — `FS_RECT`.
+55. News Fade (समाचार लोप) — retracted lines dissolve; corrections land — `FS_DIFF` on edit.
+56. Epigraph Reveal (उद्धरण प्रकटन) — a quote assembles from the flock, then the page lands under it — `uWrite` text.
+57. Photo-caption Link (चित्र-शीर्षक कड़ी) — caption grains fly to the object in a photo — target from region.
+58. Podcast Transcript Flow (पॉडकास्ट प्रतिलेख) — words lift as spoken, land after — timing from timestamps.
+59. Interactive Fiction Fork (कथा द्विपथ) — choices split the flock into two ribbons — `br` threshold per choice.
+60. Memoir Page Turn (संस्मरण पृष्ठ पलट) — page lifts as flock, returns as the next page — content swap at mid-flight.
+
+### G. Music and Sound (संगीत)
+61. Beat Murmur (ताल झुंड) — flock tightens on beat with kick envelope — `k` pulse.
+62. Lyric Sky (गीत आकाश) — lines you wrote appear in the sky on cue — `uWrite` per line.
+63. Raga Hours (राग प्रहर) — sky follows the raga's time of day — `FS_SKY` ramp by prahar.
+64. Spectrum Ribbon (स्पेक्ट्रम फीता) — ribbon width follows FFT bins — `wd` from audio.
+65. Tabla Taps (तबला थाप) — pointer taps strike with a pitch per zone — `ptr.strike` pitch mapping.
+66. Karaoke Lift (कराओके उड़ान) — the sung word lifts, the rest stay — per-word `hold`.
+67. Mixer Faders (मिक्सर फेडर) — sliders on the page are pinned; their tracks are coloured flocks — `uHold` plus tint.
+68. Silence Landing (मौन अवतरण) — silence lands the flock; first note lifts it — audio gate to `fly()`/`land()`.
+69. Album Sleeve Swarm (एल्बम आवरण) — original cover art made of grains, never a copy of a real one — own artwork only.
+70. Studio Log (स्टूडियो डायरी) — session notes lift on export, land as final mix list — `FS_RECT`.
+
+### H. Games and Play (खेल)
+71. Word Hunt (शब्द खोज) — flock paths through letters; found words land — `path()` through letter cells.
+72. Lagori Stack (लगोरी ढेर) — stacked blocks fall as grains, rebuilt by pointer throw — `uPtr` strike.
+73. Maze Murmur (भूलभुलैया झुंड) — flock solves a maze path shown by text walls — path from maze solution.
+74. Memory Cards (स्मृति पत्ते) — matched pairs fly together; misses scatter — `uScatter` on mismatch.
+75. Typing Race (टंकण दौड़) — each correct key sends a grain forward — `FS_DIFF` per keystroke.
+76. Boids Teacher (बॉइड्स शिक्षक) — sliders for separation/alignment/cohesion show flock rules — extra forces in `aF`.
+77. Dice Storm (पासा तूफ़ान) — a roll scatters, then lands in the result — scatter then spring to digits.
+78. Scoreboard Rise (अंक तालिका उदय) — leaders lift higher in the sky — `z` offset from rank.
+79. Chess Migration (शतरंज प्रवास) — move notation flies to board squares — `FS_RECT`.
+80. Treasure Trail (खज़ाना पथ) — a hint trail of grains leads to a hidden element — `path()` waypoints.
+
+### I. Accessibility and Inclusion (सुलभता)
+81. Reduced-motion Mode (कम गति) — instant land, no streaks, same content — branch on `prefers-reduced-motion`.
+82. High-contrast Flock (उच्च कंट्रास्ट) — ink-only palette, no sky — swap `inkAt` and sky.
+83. Dyslexia-friendly Rest (डिस्लेक्सिया सुलभ) — flock never moves text the person is reading — `uHold` on focused paragraph.
+84. Screen-reader Truth (स्क्रीन रीडर सत्य) — the DOM stays real and ordered during flight — keep `#page` semantic.
+85. Switch-control Fly (स्विच नियंत्रण) — one key toggles fly and land — `keydown` map to `fly()`/`land()`.
+86. Large-type Sky (बड़े अक्षर आकाश) — typed words enlarged more in the sky — raise `sc` cap in `updateHolds`.
+87. Colour-blind Palettes (रंग-अंध पैलेट) — flock colours chosen from safe pairs — `inkAt` palette.
+88. Voice-driven Page (आवाज़ संचालित पृष्ठ) — speak a word and it lifts — speech result to `typing.el`.
+89. Low-end Mode (कम शक्ति) — fixed `level 3` with fewer grains for old phones — `TEST.lock` plus `MAX_GRAINS`.
+90. Plain-page Promise (सरल पृष्ठ वचन) — graceful fallback page always shows the same content — the gate and `canvas.remove()` path.
+
+### J. Wellbeing (कल्याण)
+91. Breath Pacer (श्वास गति) — the flock swells and contracts at a set pace — `L` and `wd` driven by a sine.
+92. Evening Wind-down (संध्या विश्राम) — dusk deepens to night while text softens — `uN` ramp over minutes.
+93. Gratitude List (कृतज्ञता सूची) — items rise into the sky as stars, one per entry — star hash grid per item.
+94. Focus Timer (एकाग्रता घड़ी) — work text stays; flock calm until break — `hold` on active block.
+95. Stretch Break (विश्राम अंतराल) — break prompts lift the page, then land when time ends — `fly()` on timer.
+96. Journal Release (डायरी विसर्जन) — a line you choose to let go lifts and fades away — alpha to 0 in flight.
+97. Walk Route Sky (पदयात्रा आकाश) — a walking-route page whose sky matches the real time — `uN` from clock.
+98. Sleep Story Mode (नींद कथा) — very slow flock, no sudden bursts — scale `lift` and `uDt`.
+99. Mood Colour Pass (मनोदशा रंग) — the person picks a colour; flock takes it — `inkAt` tint choice.
+100. Quiet Corner (शांत कोना) — pointer pushes grains gently away, so reading is never disturbed — `uPtr` low strength.
+
+### K. Governance and Administration (प्रशासन)
+101. Register Flight (उपस्थिति पंजिका) — a daily register lifts and lands in a clean sorted list — `FS_RECT` plus sort.
+102. Circular Dispatch (परिपत्र प्रेषण) — a circular breaks into birds that land on each recipient row — `path()` per row.
+103. Notice Board Rise (सूचना पट्ट) — new notices lift in from the edge and settle at top — `uOrigin` at edge.
+104. Adjustment Engine (समायोजन तंत्र) — a substitution table re-sorts as periods change — `FS_RECT`.
+105. Budget Murmur (बजट झुंड) — categories as flocks, size by amount — grains per category.
+106. Scheme Tracker (योजना निगरानी) — milestones as stars that light on completion — star list from status.
+107. Meeting Minutes Landing (बैठक कार्यवृत्त) — action items land as a table at the end — final `FS_RECT`.
+108. Result Sheet Reveal (परिणाम पत्रक) — marks lift and land with pass/fail colour — `inkAt` by result rule.
+109. Roster Fairness (कर्तव्य सूची) — duty roster shuffles visibly so everyone sees fairness — random `FS_RECT` rounds.
+110. Records Archive Dusk (अभिलेख संध्या) — closed files fade into a dusk shore — alpha plus shore band.
+
+### L. Art and Design (कला)
+111. Poster Breath (पोस्टर श्वास) — a poster gently lifts and settles in loops — rest-mode idle `f` pulse.
+112. Logo Assembly (प्रतीक निर्माण) — your own logo assembles from the flock — `uWrite` target from logo render.
+113. Palette Weather (रंग मौसम) — palette drives the sky ramp — `FS_SKY` stops from brand colours.
+114. Typographic Storm (अक्षर तूफ़ान) — variable-font axes animate as the flock passes — font-variation via page, grains copy it.
+115. Paper Craft Flock (कागज़ शिल्प झुंड) — grains rendered as folded-paper shards — `FS_GRAIN` shape.
+116. Watercolour Wash (जल-रंग धुलाई) — soft edges, bleed — set `vSoft` high.
+117. Gallery Walk (दीर्घा भ्रमण) — art cards fly to a grid on hover — `FS_RECT`.
+118. Night Garden (रात्रि उद्यान) — fireflies carry the text in a garden scene — `FS_SKY` garden, small points.
+119. Folk Pattern Weave (लोक अलंकरण) — flock tracks a woven pattern path — `path()` from a pattern curve.
+120. Line-art Drawing (रेखाचित्र) — pointer strokes leave grains that stay as drawing — persistent offset on strokes.
+
+### M. Business and Product (व्यवसाय)
+121. Hero Lift (मुख्य पृष्ठ उड़ान) — landing page takes off on CTA click, lands on the form — `fly()` then scroll.
+122. Pricing Table Flight (मूल्य तालिका) — plans re-sort by feature and fly — `FS_RECT`.
+123. Testimonial Murmur (प्रशंसा झुंड) — real reviews only, floating as a slow flock — own, true quotes.
+124. Feature Tour Path (सुविधा भ्रमण) — flock leads the eye to each feature in turn — `path()` through feature rects.
+125. Launch Countdown (लोकार्पण उल्टी गिनती) — page lifts at zero — `fly()` on timer.
+126. Cart Whoosh (कार्ट झंकार) — added item grains fly to the cart icon — `uOrigin` at item, target at cart.
+127. Onboarding Steps (प्रारंभ चरण) — completed steps land and lock — per-step `hold`.
+128. Roadmap Sky (मार्गचित्र आकाश) — shipped items are stars, planned items are clouds — star hash and bars.
+129. Support Queue (सहायता कतार) — tickets fly in, sorted by age — `FS_RECT` sort.
+130. Brand Dawn (ब्रांड भोर) — sky colours from brand palette at load — `FS_SKY` stops.
+
+### N. Agriculture and Environment (कृषि)
+131. Crop Calendar Flight (फसल पंचांग) — months lift to show sowing and harvest bands — month rects as `FS_RECT`.
+132. Monsoon Wall (मानसून दीवार) — clouds build with rainfall data — cloud bars from mm.
+133. Soil Layers (मृदा परतें) — layers fly apart to explain, land together — vertical delta by layer.
+134. Seed to Market (बीज से बाज़ार) — a path from field to mandi page — `path()` waypoints.
+135. Pollinator Flock (परागणकर्ता झुंड) — flock visits flower words in sequence — `path()` targets.
+136. River Mirror (नदी दर्पण) — water reflection shows tomorrow's forecast — mirror shows a second page.
+137. Forest Canopy (वन छत्र) — tree band rises with real cover data — `shore()` height from data.
+138. Bird Count Citizen Science (पक्षी गणना विज्ञान) — count entries add grains to the flock — grains per entry.
+139. Water Table (भूजल तालिका) — water line `uWater` moves with measured level — `WATER` from data.
+140. Compost Cycle (खाद चक्र) — waste text decomposes into new-growth text — `FS_DIFF` swap.
+
+### O. Time, Memory and Emotion (समय, स्मृति, भावना)
+141. Day Cycle Page (दिन चक्र) — dawn to night over a real day — `uN` from time.
+142. Memory Fade (स्मृति धुँधलापन) — old entries lose contrast — alpha by age.
+143. Anniversary Sky (वर्षगाँठ आकाश) — stars for every year of a date — star hash from dates.
+144. Family Tree Flight (वंश वृक्ष उड़ान) — names fly to new generations on selection — `FS_RECT`.
+145. Goodbye Landing (विदाई अवतरण) — farewell text lands last, others first — staged `uLandT`.
+146. Joy Burst (आनंद विस्फोट) — a short, bright lift on a happy event — high `lift`, short `fly()`.
+147. Grief-safe Rest (संवेदनशील शांति) — no bursts, only a slow dusk when the person asks — low `lift`, no strike.
+148. Time Capsule (समय संदूक) — a page sealed into the flock to be revealed on a set date — gate by date.
+149. Seasons Loop (ऋतु चक्र) — six Indian seasons change sky and ground — `FS_SKY` six ramps.
+150. Legacy Page (विरासत पृष्ठ) — a page for the next generation; gentle, readable, always lands — `land()` default, stored copy of content.
+
+# Part 6. Ledger
+
+## Gold ledger (खनन बही): what was mined, and where it lives now
+
+Source: the "Swarm" page. Every working part was read in full. "Same" means the formula is unchanged.
+
+### A. Kept (रखा गया)
+
+| # | Nugget | Why it matters | In this engine |
+|---|---|---|---|
+| 1 | Live page as a GL texture, two copies swapped each change | the flock is made of the page's own ink, and changes can be compared | `upload`, `copyPage`, same |
+| 2 | Both API generations probed, never sniffed | works on current and earlier builds | `HAS_SUB`, `HAS_OLD`, same |
+| 3 | Upload only inside `onpaint`, driven by `changedElements` | the only legal and cheap moment | `canvas.onpaint`, same |
+| 4 | State as offset from home, not position | rest is all zeros, so an idle page costs one quad | `pos`, `vel` textures, `clearState` |
+| 5 | pcg hash instead of a noise texture | stable random numbers per grain | `h3`, same |
+| 6 | Two springs, home and flock, mixed by `f` | take-off and landing need no keyframes | `FS_SIM`: `aH`, `aF` |
+| 7 | Take-off wave: distance from the button / 2100 + random squared | the page peels away from where you pressed | `uFlyT`, same |
+| 8 | Landing wave: top rows first (`0.85 * y`) | headline returns before the body | `uLandT`, same |
+| 9 | Ribbon flock: frame along a wandering path, twist, taper, wave | reads as birds, not as dust | `ribbon()`, same |
+| 10 | 2.5% stragglers; a third of grains on a second ribbon | natural edges and splits | `r2.x<0.025`, `step(0.66, ...)` |
+| 11 | Lift burst `4f(1-f)` | energy only during the change | `lift`, same |
+| 12 | Arc over the page on the way home | grains land from above, not sliding | `arc`, same |
+| 13 | Snap to rest under 1.1 px | text is sharp again, sim can stop | same |
+| 14 | Typing throws off only changed pixels, with 16 golden-angle samples | letters shake loose while neighbours stay | `FS_DIFF`, same |
+| 15 | Moved rectangles start at their old place, staggered by row | sorting you can follow | `FS_RECT`; now sideways too, any block, `Flock.move` |
+| 16 | Words written in the sky: enlarged up to 1.5x, left to right, then scattered | typing in flight still shows | `uWrite`, `updateHolds`, `uScatter`, same |
+| 17 | The flock writes the headline at 6.2 s, then every 13 s | a reason to keep watching | `spell` |
+| 18 | Held rectangles stay plain HTML | the Land button always works | `data-flock-hold`, 5 slots |
+| 19 | Pointer push that fades in 1.6 s; click strike 60000 | play without controls | `uPtr`, same |
+| 20 | Perspective, size, slow-shutter streaks, haze | depth from flat points | `VS_GRAIN`, same |
+| 21 | Grains added in half-float, then `1 - exp(-3.6a)` | dense folds look like cloud, not white | `FS_COMP`, same |
+| 22 | Night folds toned down so they never burn out | detail at night | `nb`, same |
+| 23 | Ink turns pale at night in the shader | no second stylesheet | `inkAt`, same |
+| 24 | Sky painted once per resize, day and night, half size | fbm clouds for free per frame | `paintSky`; colours now come from `WORLDS` |
+| 25 | Cloud cover stored in alpha | stars hide behind clouds | same |
+| 26 | Combed cirrus, low cloud bars lit from below, moon with maria, twinkling stars | a believable sky | same formulas, with amount controls |
+| 27 | Water: squeezed rippled mirror, moon path, afterglow path | grounds the scene | same; waterline per world |
+| 28 | Film grain 0.012 | hides banding | same |
+| 29 | Reeds as SVG inside the page: stems, plumes, bulrush, blades, shores | vector ground that is page content | `ground: 'reeds'`, same numbers |
+| 30 | 256-step skyline texture | ground never takes off | `groundTex`, same |
+| 31 | Ground never taller than the content's end | text stays readable | `floor`; now found automatically |
+| 32 | Median of 45 frames over 21 ms lowers quality, 5 levels | smooth on weak GPUs | `adapt`, same |
+| 33 | Grain cap 1.15 M, buffer cap 4.4 MP | safe on 4K | `grains`, `pixels` |
+| 34 | `devicePixelContentBoxSize` | one texel per screen pixel | `ResizeObserver`, same |
+| 35 | Texture follows `getElementImageDefaultSize` | survives zoom and monitor change | `upload`, same |
+| 36 | Geometry stated once per size, plus a body marker | clicks land on the right word | `updateElementGeometry`, `data-g` |
+| 37 | `mousedown` prevented on buttons | caret stays in the headline | same |
+| 38 | Opening flight that cancels on touch, waits while hidden | never fights the reader | `start()`, same |
+| 39 | Reduced motion skips the opening | comfort | same, and page turns are instant |
+| 40 | Headline shrinks to fit, Enter blocked | layout never breaks | `fit()`; body text now fits too |
+| 41 | Step-by-step test hooks | screenshots without a fast GPU | `Flock.test` |
+| 42 | Tight variable type, one ink, no boxes | silhouettes on a sky | starter CSS |
+| 43 | Unsupported page: probes, wording per browser, copy link, video decoded by hand for Safari, `inert` background | a calm dead end | `assets/gate.js`, condensed |
+
+### B. Added (जोड़ा गया)
+
+8 shapes, 7 worlds, 4 grounds, `#mixer`, `Flock.turn`, `Flock.move`, `Flock.write`, live world and shape change, text-column sort, lamps that stay lit at night, plain-page fallback with working sort, context-loss and shader-error recovery.
+
+### C. Left out on purpose (छोड़ा गया)
+
+- Base64 fonts (about 230 KB): loaded from jsDelivr instead; both are open-licence fonts from Fontsource.
+- The demo's recorded video and poster (about 2 MB): make your own for `gate.js`.
+- The demo's own copy, bird table and its "What is this?" link: they belong to that page.
+
+### D. Knob names used in `ideas-150.md`
+
+| Idea says | Here |
+|---|---|
+| `flock()`, `path()` | a new branch in `flock()`; `path()` drives `ribbon()` |
+| `FS_SKY`, `uN` | a `WORLDS` row; `Flock.light()` |
+| `uHold` | `data-flock-hold` |
+| `FS_RECT` | `Flock.move()` or `data-flock-sort` |
+| `FS_DIFF` | any edit to page text |
+| `uWrite` | `Flock.write()` |
+| `inkAt` | colour the HTML itself: grains take the page's colours by day |
+| `uPtr`, `ptr.strike` | pointer, `Flock.strike()` |
+| `WATER`, `uWater` | `water` in the world |
+| `shore()`, `drawReeds` | `drawGround()` helpers |
+| content swap in mid-air | `Flock.turn()` |

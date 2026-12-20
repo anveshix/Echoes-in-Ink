@@ -23,7 +23,7 @@ import ExportStudioModal from "./components/ExportStudioModal";
 import FlipbookCornerCurl from "./components/FlipbookCornerCurl";
 import FlipbookTurningLeaf from "./components/FlipbookTurningLeaf";
 import { EchoesInInkMark } from "./components/EchoesInInkMark";
-import { StirCoverPage } from "./components/StirCoverPage";
+import { FlockCoverPage } from "./components/FlockCoverPage";
 import { FutureBookshelf } from "./components/FutureBookshelf";
 import {
   type AddShelfBookInput,
@@ -170,7 +170,8 @@ export default function App() {
   // "cover" = Open-Book Title & Commission Folio Spread (Home Page)
   // "crafting" = Open-Book Illuminator's Progress Spread while Managed Agent crafts the edition
   // "reader" = Open-Book Literary & Plate Spread (matches classic_novels_opening_chapters.mp4)
-  const [viewMode, setViewMode] = useState<"cover" | "crafting" | "reader">("cover");
+  const [viewMode, setViewMode] = useState<"cover" | "commission" | "crafting" | "reader">("cover");
+  const [coverSettleSignal, setCoverSettleSignal] = useState<number>(0);
   const [isPageTurning, setIsPageTurning] = useState<boolean>(false);
   const [isRightFolioFading, setIsRightFolioFading] = useState<boolean>(false);
   const [isDioramaUnfolding, setIsDioramaUnfolding] = useState<boolean>(false);
@@ -220,11 +221,22 @@ export default function App() {
     return ordered;
   });
   const [addBookModalOpen, setAddBookModalOpen] = useState<boolean>(false);
+  const [isScrolledPastHero, setIsScrolledPastHero] = useState<boolean>(false);
   const [currentPageIdx, setCurrentPageIdx] = useState<number>(0);
 
   useEffect(() => {
     savePersistedShelfState(shelfBooks);
   }, [shelfBooks]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onScroll = () => {
+      setIsScrolledPastHero(window.scrollY > 220);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   // activeLineIdx: -1 = pre-speech (all turns on folio in state-future 38% ink),
   // 0..N-1 = currently spoken turn in state-active 100% ink,
   // 999 = post-speech on folio (all turns on folio settled into state-past 50% ink)
@@ -790,10 +802,40 @@ export default function App() {
     }, 650);
   };
 
-  const scrollToCoverSection = (sectionId: string) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+  const handleOpenCommission = () => {
+    setAddBookModalOpen(false);
+    setShowExportModal(false);
+    stopAllPlayback();
+    setIsPageTurning(true);
+    setViewMode("commission");
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    setTimeout(() => {
+      setIsPageTurning(false);
+    }, 650);
+  };
+
+  const handleReturnHome = () => {
+    if (isRunningAgent) {
+      abortControllerRef.current?.abort();
+    }
+    setShowExportModal(false);
+    setShowTitleCardModal(false);
+    setShowAgentSpecModal(false);
+    setAddBookModalOpen(false);
+    clearFlipState();
+    stopAllPlayback();
+    setShowOpeningTitleCard(false);
+    if (viewMode !== "cover") {
+      setIsPageTurning(true);
+      setViewMode("cover");
+      setTimeout(() => {
+        setIsPageTurning(false);
+      }, 650);
+    }
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
@@ -1089,42 +1131,137 @@ export default function App() {
 
   const latestLogs = agentLogs.slice(-6);
 
+  const showGlobalHomeButton =
+    viewMode !== "cover" ||
+    isScrolledPastHero ||
+    showExportModal ||
+    showTitleCardModal ||
+    showAgentSpecModal ||
+    addBookModalOpen;
+
   return (
     <div style={paletteCssVars} className="archival-paper-surface">
+      {showGlobalHomeButton && (
+        <button
+          type="button"
+          onClick={handleReturnHome}
+          aria-label="Back to Home"
+          title="Return to Echoes in Ink Home"
+          className={`echoes-home-fab ${
+            viewMode !== "cover" ? "is-folio-mode" : "is-cover-scroll"
+          }`}
+        >
+          <EchoesInInkMark
+            size={18}
+            inkColor="currentColor"
+            accentColor="#e9aa00"
+          />
+          <span>← Home</span>
+        </button>
+      )}
+
       {/* ====================================================================
           STATE 1: OPEN-BOOK TITLE & COMMISSION FOLIO SPREAD (HOME PAGE)
           Uses the exact #F6F2EA cream paper, #D5CBB8 1px rules, and 52.917%
           spine geometry as the finished agent output (zero pills or boxes)
           ==================================================================== */}
       {viewMode === "cover" && (
-        <div className="echoes-home-wrapper">
-          <StirCoverPage
-            bookCount={shelfBooks.length}
-            onBrowseShelf={() => scrollToCoverSection("bookshelf")}
-            onOpenReader={() =>
-              handleOpenExistingBook(INITIAL_SHOWCASE_STORYBOOK, true)
-            }
-            onOpenCommission={() => scrollToCoverSection("commission")}
-            onOpenAddBook={() => setAddBookModalOpen(true)}
-          />
+        <div className="echoes-split-shell">
+          <header className="echoes-split-topbar">
+            <button
+              type="button"
+              onClick={() => {
+                setCoverSettleSignal((n) => n + 1);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              className="stir-brand echoes-split-brand-btn"
+              title="Settle ink and center Echoes in Ink"
+            >
+              <EchoesInInkMark
+                size={26}
+                inkColor="#0f2463"
+                accentColor="#e9aa00"
+              />
+              <span className="stir-brand-name">Echoes in Ink</span>
+            </button>
 
-          <FutureBookshelf
-            books={shelfBooks}
-            addModalOpen={addBookModalOpen}
-            onOpenAddModal={() => setAddBookModalOpen(true)}
-            onCloseAddModal={() => setAddBookModalOpen(false)}
-            onAddBook={handleAddShelfBook}
-            onUpdateBook={handleUpdateShelfBook}
-            onMoveBook={handleMoveShelfBook}
-            onRemoveBook={handleRemoveShelfBook}
-            onOpenBookInReader={handleOpenShelfBook}
-          />
+            <nav className="stir-nav" aria-label="Primary navigation">
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                className="stir-nav-link is-current"
+              >
+                Home
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  handleOpenExistingBook(INITIAL_SHOWCASE_STORYBOOK, true)
+                }
+                className="stir-nav-link"
+              >
+                Reader
+              </button>
+              <button
+                type="button"
+                onClick={handleOpenCommission}
+                className="stir-nav-link"
+              >
+                Commission
+              </button>
+            </nav>
 
+            <div className="stir-topbar-actions">
+              <button
+                type="button"
+                onClick={() => setAddBookModalOpen(true)}
+                className="stir-add-btn"
+              >
+                + Add book
+              </button>
+            </div>
+          </header>
+
+          <main className="echoes-split-home">
+            <div className="echoes-split-left">
+              <FlockCoverPage
+                bookCount={shelfBooks.length}
+                settleSignal={coverSettleSignal}
+                onOpenReader={() =>
+                  handleOpenExistingBook(INITIAL_SHOWCASE_STORYBOOK, true)
+                }
+              />
+            </div>
+
+            <div className="echoes-split-right">
+              <FutureBookshelf
+                compact
+                books={shelfBooks}
+                addModalOpen={addBookModalOpen}
+                onOpenAddModal={() => setAddBookModalOpen(true)}
+                onCloseAddModal={() => setAddBookModalOpen(false)}
+                onAddBook={handleAddShelfBook}
+                onUpdateBook={handleUpdateShelfBook}
+                onMoveBook={handleMoveShelfBook}
+                onRemoveBook={handleRemoveShelfBook}
+                onOpenBookInReader={handleOpenShelfBook}
+                onOpenCommission={handleOpenCommission}
+                onOpenExport={() => setShowExportModal(true)}
+              />
+            </div>
+          </main>
+        </div>
+      )}
+
+      {/* ====================================================================
+          STATE 1B: DEDICATED COMMISSION FOLIO SPREAD (BOOK VI + CONTENTS)
+          ==================================================================== */}
+      {viewMode === "commission" && (
+        <div
+          id="commission"
+          className="austen-spread-viewport has-home-bar folio-commission-anchor"
+        >
           <div
-            id="commission"
-            className="austen-spread-viewport folio-commission-anchor"
-          >
-            <div
               className={`austen-open-book is-flipbook stack-left-1 stack-right-4 ${
                 isPageTurning ? "folio-page-turning" : ""
               }`}
@@ -1432,10 +1569,10 @@ export default function App() {
               <span>·</span>
               <button
                 type="button"
-                onClick={() => scrollToCoverSection("bookshelf")}
+                onClick={handleReturnHome}
                 className="austen-margin-link"
               >
-                &uarr; BACK TO BOOKSHELF
+                &larr; BACK TO HOME
               </button>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
@@ -1448,7 +1585,6 @@ export default function App() {
               </button>
             </div>
           </div>
-          </div>
         </div>
       )}
 
@@ -1457,7 +1593,7 @@ export default function App() {
           Uses the exact same two-page spread and 3-state paragraph ink
           ==================================================================== */}
       {viewMode === "crafting" && (
-        <div className="austen-spread-viewport">
+        <div className="austen-spread-viewport has-home-bar">
           <div
             className={`austen-open-book ${
               isPageTurning ? "folio-page-turning" : ""
@@ -1686,7 +1822,7 @@ export default function App() {
           - 5.4s .. end: Real-Time Synchronized 3-State Paragraph Highlighting & Automatic Folio Crossfades
           ==================================================================== */}
       {viewMode === "reader" && (
-        <div className="austen-spread-viewport">
+        <div className="austen-spread-viewport has-home-bar">
           {showOpeningTitleCard ? (
             /* ================================================================
                STAGE A (0.0s .. 2.2s): FULL-FRAME CHAPTER TITLE CARD
@@ -2660,7 +2796,11 @@ export default function App() {
         isOpen={showExportModal}
         onClose={() => setShowExportModal(false)}
         storybook={storybook}
-        availableBooks={viewMode === "cover" ? library : undefined}
+        availableBooks={
+          viewMode === "cover" || viewMode === "commission"
+            ? library
+            : undefined
+        }
         onSelectBook={(book) => setStorybook(ensureBookTimeline(book))}
       />
     </div>
