@@ -132,7 +132,8 @@ export function createWikisourceClient({ site, fetchImpl = globalThis.fetch, del
   }
 
   /** Map(file -> { thumbUrl, descriptionUrl, license, licenseUrl, artist }) from Commons/local. */
-  async function imageInfo(files, width = 1600) {
+  // 1280 is a standard Wikimedia thumbnail width: served from cache, so it is throttled less.
+  async function imageInfo(files, width = 1280) {
     const out = new Map();
     const list = [...new Set(files)];
     for (let i = 0; i < list.length; i += BATCH) {

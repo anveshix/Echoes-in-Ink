@@ -11,16 +11,21 @@ function writeJson(file, data) {
   fs.writeFileSync(file, JSON.stringify(data, null, 2) + "\n");
 }
 
-export function readBookDir(dir) {
-  const files = [];
+function readTree(dir) {
+  const out = [];
   const walk = (d) => {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
       const full = path.join(d, e.name);
       if (e.isDirectory()) walk(full);
-      else files.push({ path: path.relative(dir, full).split(path.sep).join("/"), bytes: fs.statSync(full).size });
+      else out.push(path.relative(dir, full).split(path.sep).join("/"));
     }
   };
-  walk(dir);
+  if (fs.existsSync(dir)) walk(dir);
+  return out;
+}
+
+export function readBookDir(dir) {
+  const files = readTree(dir).map((p) => ({ path: p, bytes: fs.statSync(path.join(dir, p)).size }));
   const read = (p) => JSON.parse(fs.readFileSync(path.join(dir, p), "utf8"));
   const book = read("book.json");
   const chapters = book.chapters.map((c) => read(c.file));
@@ -69,13 +74,19 @@ export async function runBuild({ source, client, outDir, fetchImpl = globalThis.
   const imageInfo = files.length ? await client.imageInfo(files) : new Map();
   const { book, chapterFiles, credits, downloads } = buildBook({ source, plan, pageCount, pages, imageInfo, scanUrl });
 
-  fs.rmSync(outDir, { recursive: true, force: true });
+  // Fresh JSON every run; keep already-downloaded images so a re-run resumes
+  // (Wikimedia paces downloads; a run that stops early is continued by the next one).
+  const keep = new Set(downloads.map((d) => d.path));
   fs.mkdirSync(outDir, { recursive: true });
+  for (const f of readTree(outDir)) if (!keep.has(f)) fs.rmSync(path.join(outDir, f));
   writeJson(path.join(outDir, "book.json"), book);
   for (const [p, data] of Object.entries(chapterFiles)) writeJson(path.join(outDir, p), data);
   writeJson(path.join(outDir, "credits.json"), credits);
 
+  let fetchedCount = 0;
   for (const d of downloads) {
+    if (fs.existsSync(path.join(outDir, d.path))) continue;
+    fetchedCount++;
     const res = await politeGet(fetchImpl, d.url, download);
     if (!res.ok) throw new Error(`Image download failed (${res.status}): ${d.url}`);
     const target = path.join(outDir, d.path);
@@ -83,6 +94,7 @@ export async function runBuild({ source, client, outDir, fetchImpl = globalThis.
     fs.writeFileSync(target, Buffer.from(await res.arrayBuffer()));
   }
 
+  log(`Images: ${downloads.length} total, ${fetchedCount} downloaded this run`);
   const { book: b2, chapters, credits: c2, files: onDisk } = readBookDir(outDir);
   const result = verifyBook({ book: b2, chapters, credits: c2, files: onDisk, sourceSha });
   fs.writeFileSync(path.join(outDir, "coverage-report.md"), coverageReport(b2, result));

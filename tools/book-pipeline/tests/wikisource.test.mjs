@@ -251,3 +251,21 @@ test("politeGet with default pacing returns the first good answer", async () => 
   const res = await politeGet(async () => ({ ok: true, status: 200 }), "u");
   assert.equal(res.status, 200);
 });
+
+test("runBuild resumes: keeps downloaded images, removes stale files, fetches only what is missing", async () => {
+  const { fetchImpl } = fakeApi();
+  const client = createWikisourceClient({ site: "en.wikisource.org", fetchImpl, delayMs: 0 });
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "book-"));
+  fs.mkdirSync(path.join(outDir, "img"), { recursive: true });
+  fs.writeFileSync(path.join(outDir, "img/p0002-1.png"), "kept");
+  fs.writeFileSync(path.join(outDir, "img/old.png"), "stale");
+  const imageGets = [];
+  const spy = async (url, opts) => { if (url.startsWith("https://upload")) imageGets.push(url); return fetchImpl(url, opts); };
+  const logs = [];
+  const result = await runBuild({ source, client, outDir, fetchImpl: spy, download: { delayMs: 0, baseMs: 0 }, log: (m) => logs.push(m) });
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(imageGets, [], "image already on disk is not downloaded again");
+  assert.equal(fs.readFileSync(path.join(outDir, "img/p0002-1.png"), "utf8"), "kept");
+  assert.equal(fs.existsSync(path.join(outDir, "img/old.png")), false);
+  assert.ok(logs.some((l) => /Images: 1 total, 0 downloaded this run/.test(l)));
+});
