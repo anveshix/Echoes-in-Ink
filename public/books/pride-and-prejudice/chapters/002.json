@@ -1,0 +1,185 @@
+{
+  "id": "chapter-002",
+  "title": "II",
+  "pages": [
+    {
+      "id": "pride-and-prejudice-c002-p001",
+      "pageNumber": 1,
+      "paragraphs": [
+        {
+          "id": "c002-p00001",
+          "text": "Mr. Bennet was among the earliest of those who waited on Mr. Bingley. He had always intended to visit him, though to the last always assuring his wife that he should not go; and till the evening after the visit was paid, she had no knowledge of it. It was then disclosed in the following manner. Observing his second daughter employed in trimming a hat, he suddenly addressed her with:",
+          "sha256": "28c069d8b1a903ee4fdec57d0a06b66bd3200276e8f7ad8284d96336acec4e04"
+        },
+        {
+          "id": "c002-p00002",
+          "text": "“I hope Mr. Bingley will like it, Lizzy.”",
+          "sha256": "0b80531b9d02ada1f0e339f826963efd0e955b0d330f88c98905c31eeb962f39"
+        },
+        {
+          "id": "c002-p00003",
+          "text": "“We are not in a way to know what Mr. Bingley likes,” said her mother resentfully, “since we are not to visit.”",
+          "sha256": "ea864d76f0cd9d2fea1f98346c2c6970227ec78ea8a1ce7c96c6e9c4b0d5b41c"
+        },
+        {
+          "id": "c002-p00004",
+          "text": "“But you forget, mama,” said Elizabeth, “that we shall meet him at the assemblies, and that Mrs. Long has promised to introduce him.”",
+          "sha256": "2a6423ef14e78571620a630e5ad0c223e2a61e39f728deb4018c932227fed8af"
+        },
+        {
+          "id": "c002-p00005",
+          "text": "“I do not believe Mrs. Long will do any such thing. She has two nieces of her own. She is a selfish, hypocritical woman, and I have no opinion of her.”",
+          "sha256": "ee2139b51acce971084217de61518785f9cb6a99017afc3f608aa57d10f4108b"
+        },
+        {
+          "id": "c002-p00006",
+          "text": "“No more have I,” said Mr. Bennet; “and I am glad to find that you do not depend on her serving you.”",
+          "sha256": "d6f24ca30c5bb3944e5b0dd5741717bef4756bca85cc55d8b2e3604c0f26880d"
+        },
+        {
+          "id": "c002-p00007",
+          "text": "Mrs. Bennet deigned not to make any reply; but unable to contain herself, began scolding one of her daughters.",
+          "sha256": "5a54686178a0776c1f1bf7eeec6c021c24cf8935cb183dafef57cf3d2be54507"
+        },
+        {
+          "id": "c002-p00008",
+          "text": "“Don’t keep coughing so, Kitty, for heaven’s sake! Have a little compassion on my nerves. You tear them to pieces.”",
+          "sha256": "0d37750732156a5731fa4934d56591f78683939ce7f22ce24f35660e308f2870"
+        },
+        {
+          "id": "c002-p00009",
+          "text": "“Kitty has no discretion in her coughs,” said her father; “she times them ill.”",
+          "sha256": "91b13e47ee550b41394e52a2718e259a3a33dda65c4146b4a12b8d100f344417"
+        },
+        {
+          "id": "c002-p00010",
+          "text": "“I do not cough for my own amusement,” replied Kitty fretfully.",
+          "sha256": "4fa8b72f69a20d1d1941c464760b179ea934f9914d205958a5fe48b8703a7599"
+        },
+        {
+          "id": "c002-p00011",
+          "text": "“When is your next ball to be, Lizzy?”",
+          "sha256": "0a59734e160461940b1275543c15d3f28b280bb512e311452c3b16d3cdb2e1c8"
+        },
+        {
+          "id": "c002-p00012",
+          "text": "“Tomorrow fortnight.”",
+          "sha256": "28f7b82256e67b11ead512b5409d1975335398687396d5b16d6d56d1a8f66c8c"
+        },
+        {
+          "id": "c002-p00013",
+          "text": "“Aye, so it is,” cried her mother, “and Mrs. Long does not come back till the day before; so, it will be impossible for her to introduce him, for she will not know him herself.”",
+          "sha256": "9e99f391817e8c5e4c4d36b8e92e33acd5e0e71dbec3f2103c726ab3fce88db0"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP02.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP02.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP02.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 2."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c002-p002",
+      "pageNumber": 2,
+      "paragraphs": [
+        {
+          "id": "c002-p00014",
+          "text": "“Then, my dear, you may have the advantage of your friend, and introduce Mr. Bingley to her.”",
+          "sha256": "340b7ed4aab45027cf00ef07fc1dac68c0aee9e2bf52c120a4ce22a7e067df7f"
+        },
+        {
+          "id": "c002-p00015",
+          "text": "“Impossible, Mr. Bennet, impossible, when I am not acquainted with him myself; how can you be so teasing?”",
+          "sha256": "81a1b652841b41b99a6a931f39bd630e52df0f55844fe96e7fe5d3d4aae877c5"
+        },
+        {
+          "id": "c002-p00016",
+          "text": "“I honour your circumspection. A fortnight’s acquaintance is certainly very little. One cannot know what a man really is by the end of a fortnight. But if we do not venture, somebody else will; and after all, Mrs. Long and her nieces must stand their chance; and therefore, as she will think it an act of kindness, if you decline the office, I will take it on myself.”",
+          "sha256": "9f8046d84ec500c42e694467f3d32499007255146f108bd4d6f234b8d830b513"
+        },
+        {
+          "id": "c002-p00017",
+          "text": "The girls stared at their father. Mrs. Bennet said only, “Nonsense, nonsense!”",
+          "sha256": "bedbc51286f94df1ce095d9566e3b500b33606c156b0475938bb5b3c24cdbb5e"
+        },
+        {
+          "id": "c002-p00018",
+          "text": "“What can be the meaning of that emphatic exclamation?” cried he. “Do you consider the forms of introduction, and the stress that is laid on them, as nonsense? I cannot quite agree with you there. What say you, Mary? for you are a young lady of deep reflection I know, and read great books, and make extracts.”",
+          "sha256": "b2449672952bb0125b0de2170b87e0a25330c43a1eba45e7d2ad3ad63129ec77"
+        },
+        {
+          "id": "c002-p00019",
+          "text": "Mary wished to say something very sensible, but knew not how.",
+          "sha256": "198e0315aac18c5e150fdc61d039ad493acd8317295a6ce7b04d0a13384899b5"
+        },
+        {
+          "id": "c002-p00020",
+          "text": "“While Mary is adjusting her ideas,” he continued, “let us return to Mr. Bingley.”",
+          "sha256": "9f44502a8482eeb9dd2ec3405083930c27b55c7bcaacf81c2ff05f8d93e012d6"
+        },
+        {
+          "id": "c002-p00021",
+          "text": "“I am sick of Mr. Bingley,” cried his wife.",
+          "sha256": "f4a585b388f9cd4723e350c65952a15204e76b2aaec1adecdeaaef720b94a90d"
+        },
+        {
+          "id": "c002-p00022",
+          "text": "“I am sorry to hear that; but why did not you tell me so before? If I had known as much this morning, I certainly would not have called on him. It is very unlucky; but as I have actually paid the visit, we cannot escape the acquaintance now.”",
+          "sha256": "5c0e871f0f57d7fd4c2f006722df3917d530a494d1ebdba10c0391f06631a58c"
+        },
+        {
+          "id": "c002-p00023",
+          "text": "The astonishment of the ladies was just what he wished; that of Mrs. Bennet perhaps surpassing the rest; though when the first tumult of joy was over, she began to declare that it was what she had expected all the while.",
+          "sha256": "94c139a2269f83519981f5e83b6fc4d0ddf8a0f3111e236da6ba923cf8d99723"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP02.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP02.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP02.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 2."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c002-p003",
+      "pageNumber": 3,
+      "paragraphs": [
+        {
+          "id": "c002-p00024",
+          "text": "“How good it was in you, my dear Mr. Bennet! But I knew I should persuade you at last. I was sure you loved your girls too well to neglect such an acquaintance. Well, how pleased I am! and it is such a good joke, too, that you should have gone this morning, and never said a word about it till now.”",
+          "sha256": "8c49897f44641437f696e7877dbce45133b66caead975bc3b5072c1373aaf328"
+        },
+        {
+          "id": "c002-p00025",
+          "text": "“Now, Kitty, you may cough as much as you choose,” said Mr. Bennet; and, as he spoke, he left the room, fatigued with the raptures of his wife.",
+          "sha256": "1e8667702ef42d783a8e1e88411e4459da0a2cdff054ea689c790f08c986796c"
+        },
+        {
+          "id": "c002-p00026",
+          "text": "“What an excellent father you have, girls,” said she, when the door was shut. “I do not know how you will ever make him amends for his kindness; or me either, for that matter. At our time of life, it is not so pleasant, I can tell you, to be making new acquaintance every day; but for your sakes, we would do anything. Lydia, my love, though you are the youngest, I dare say Mr. Bingley will dance with you at the next ball.”",
+          "sha256": "1cfd0a28fc12212ac442bc5c85b27bfaed797c786965ffa389e4583e64c73bd6"
+        },
+        {
+          "id": "c002-p00027",
+          "text": "“Oh!” said Lydia stoutly, “I am not afraid; for though I am the youngest, I’m the tallest.”",
+          "sha256": "926f26f2e5ff707d1e02318bfdc1c284bfe2a6df0bea7f70f308b3ce13ca67f9"
+        },
+        {
+          "id": "c002-p00028",
+          "text": "The rest of the evening was spent in conjecturing how soon he would return Mr. Bennet’s visit, and determining when they should ask him to dinner.",
+          "sha256": "558b7d1cb22c1d47990e9a497e53eb8d029feee22f6cce33b31dbf82866900ac"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP02.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP02.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP02.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 2."
+      }
+    }
+  ]
+}

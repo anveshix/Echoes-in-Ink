@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://story-taller.local/schemas/book.schema.json",
+  "title": "Story Taller canonical book manifest",
+  "type": "object",
+  "required": ["schemaVersion", "slug", "title", "author", "source", "pagination", "theme", "chapters"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "title": { "type": "string", "minLength": 1 },
+    "author": { "type": "string", "minLength": 1 },
+    "year": { "type": ["integer", "null"] },
+    "source": { "type": "object", "required": ["kind", "url", "license", "textSha256"], "properties": { "kind": { "enum": ["standard-ebooks", "gutenberg", "local"] }, "url": { "type": "string" }, "license": { "type": "string" }, "textSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" } }, "additionalProperties": true },
+    "pagination": { "type": "object", "required": ["targetWords", "boundary", "pageCount", "paragraphCount"], "properties": { "targetWords": { "type": "integer", "minimum": 1 }, "boundary": { "const": "paragraph" }, "pageCount": { "type": "integer", "minimum": 1 }, "paragraphCount": { "type": "integer", "minimum": 1 } } },
+    "theme": { "type": "object", "required": ["displayFont", "fontFamily", "fontSize", "lineHeight", "paper", "text", "accent"], "properties": { "displayFont": { "type": "string" }, "fontFamily": { "type": "string" }, "fontSize": { "type": "string" }, "lineHeight": { "type": "number" }, "paper": { "type": "string" }, "text": { "type": "string" }, "accent": { "type": "string" } } },
+    "narration": { "type": "object", "properties": { "chapterAudioPattern": { "type": "string" }, "fallback": { "const": "web-speech" } } },
+    "music": { "type": "object", "properties": { "mood": { "type": "string" }, "url": { "type": "string" }, "loop": { "type": "boolean" }, "duckVolume": { "type": "number", "minimum": 0, "maximum": 1 }, "attribution": { "type": ["string", "null"] }, "sourceUrl": { "type": "string" }, "license": { "type": "string" }, "licenseUrl": { "type": "string" }, "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" } } },
+    "chapters": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["id", "title", "file", "pageCount", "paragraphCount"], "properties": { "id": { "type": "string" }, "title": { "type": "string" }, "file": { "type": "string" }, "pageCount": { "type": "integer" }, "paragraphCount": { "type": "integer" }, "audioUrl": { "type": "string" } } } }
+  },
+  "additionalProperties": true
+}

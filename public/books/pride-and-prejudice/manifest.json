@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "slug": "pride-and-prejudice",
+  "title": "Pride and Prejudice",
+  "author": "Jane Austen",
+  "year": 1813,
+  "source": {
+    "kind": "standard-ebooks",
+    "url": "https://codeload.github.com/standardebooks/jane-austen_pride-and-prejudice/zip/91ffbebc833e7e4d06730afbb81a6024dc92e7cc",
+    "license": "Source text believed public domain in the United States; contributor material dedicated under CC0 1.0; verify local status before redistribution",
+    "textSha256": "af4fc5b5f7455550e41cecf4518adc5c069ae50ec1268232e46fd6c5aed932fa"
+  },
+  "pagination": {
+    "targetWords": 300,
+    "boundary": "paragraph",
+    "pageCount": 487,
+    "paragraphCount": 2043
+  },
+  "theme": {
+    "displayFont": "Cormorant Garamond, Georgia, serif",
+    "fontFamily": "EB Garamond, Georgia, serif",
+    "fontSize": "1.125rem",
+    "lineHeight": 1.75,
+    "paper": "#f6f2ea",
+    "text": "#28231e",
+    "accent": "#6b4b36"
+  },
+  "narration": {
+    "chapterAudioPattern": "audio/chapter-{chapter}.mp3",
+    "fallback": "web-speech"
+  },
+  "music": {
+    "url": "/books/pride-and-prejudice/audio/pillow-waltz.mp3",
+    "mood": "gentle Regency chamber waltz, soft and lyric-free",
+    "loop": true,
+    "duckVolume": 0.18,
+    "attribution": "Pillow Waltz — DURU-AI, CC0 1.0; attribution not required, credited here for provenance.",
+    "sourceUrl": "https://github.com/uncle-sheepsky/duru-ai-cc0-bgm/blob/21f08fd3e3e63454e6993666ae48a45ab7db60cc/README.md#tracks",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sha256": "da85efd6ec992a341afc751895017c51273587744831361cad65157ba48d9ac8"
+  },
+  "chapters": [
+    {
+      "id": "chapter-001",
+      "title": "I",
+      "file": "chapters/001.json",
+      "pageCount": 4,
+      "paragraphCount": 34
+    },
+    {
+      "id": "chapter-002",
+      "title": "II",
+      "file": "chapters/002.json",
+      "pageCount": 3,
+      "paragraphCount": 28
+    },
+    {
+      "id": "chapter-003",
+      "title": "III",
+      "file": "chapters/003.json",
+      "pageCount": 8,
+      "paragraphCount": 20
+    },
+    {
+      "id": "chapter-004",
+      "title": "IV",
+      "file": "chapters/004.json",
+      "pageCount": 4,
+      "paragraphCount": 16
+    },
+    {
+      "id": "chapter-005",
+      "title": "V",
+      "file": "chapters/005.json",
+      "pageCount": 4,
+      "paragraphCount": 23
+    },
+    {
+      "id": "chapter-006",
+      "title": "VI",
+      "file": "chapters/006.json",
+      "pageCount": 10,
+      "paragraphCount": 54
+    },
+    {
+      "id": "chapter-007",
+      "title": "VII",
+      "file": "chapters/007.json",
+      "pageCount": 8,
+      "paragraphCount": 49
+    },
+    {
+      "id": "chapter-008",
+      "title": "VIII",
+      "file": "chapters/008.json",
+      "pageCount": 7,
+      "paragraphCount": 59
+    },
+    {
+      "id": "chapter-009",
+      "title": "IX",
+      "file": "chapters/009.json",
+      "pageCount": 7,
+      "paragraphCount": 39
+    },
+    {
+      "id": "chapter-010",
+      "title": "X",
+      "file": "chapters/010.json",
+      "pageCount": 9,
+      "paragraphCount": 66
+    },
+    {
+      "id": "chapter-011",
+      "title": "XI",
+      "file": "chapters/011.json",
+      "pageCount": 6,
+      "paragraphCount": 34
+    },
+    {
+      "id": "chapter-012",
+      "title": "XII",
+      "file": "chapters/012.json",
+      "pageCount": 3,
+      "paragraphCount": 7
+    },
+    {
+      "id": "chapter-013",
+      "title": "XIII",
+      "file": "chapters/013.json",
+      "pageCount": 6,
+      "paragraphCount": 30
+    },
+    {
+      "id": "chapter-014",
+      "title": "XIV",
+      "file": "chapters/014.json",
+      "pageCount": 5,
+      "paragraphCount": 17
+    },
+    {
+      "id": "chapter-015",
+      "title": "XV",
+      "file": "chapters/015.json",
+      "pageCount": 7,
+      "paragraphCount": 13
+    },
+    {
+      "id": "chapter-016",
+      "title": "XVI",
+      "file": "chapters/016.json",
+      "pageCount": 13,
+      "paragraphCount": 59
+    },
+    {
+      "id": "chapter-017",
+      "title": "XVII",
+      "file": "chapters/017.json",
+      "pageCount": 6,
+      "paragraphCount": 15
+    },
+    {
+      "id": "chapter-018",
+      "title": "XVIII",
+      "file": "chapters/018.json",
+      "pageCount": 22,
+      "paragraphCount": 76
+    },
+    {
+      "id": "chapter-019",
+      "title": "XIX",
+      "file": "chapters/019.json",
+      "pageCount": 7,
+      "paragraphCount": 20
+    },
+    {
+      "id": "chapter-020",
+      "title": "XX",
+      "file": "chapters/020.json",
+      "pageCount": 7,
+      "paragraphCount": 30
+    },
+    {
+      "id": "chapter-021",
+      "title": "XXI",
+      "file": "chapters/021.json",
+      "pageCount": 8,
+      "paragraphCount": 30
+    },
+    {
+      "id": "chapter-022",
+      "title": "XXII",
+      "file": "chapters/022.json",
+      "pageCount": 7,
+      "paragraphCount": 18
+    },
+    {
+      "id": "chapter-023",
+      "title": "XXIII",
+      "file": "chapters/023.json",
+      "pageCount": 7,
+      "paragraphCount": 25
+    },
+    {
+      "id": "chapter-024",
+      "title": "XXIV",
+      "file": "chapters/024.json",
+      "pageCount": 9,
+      "paragraphCount": 30
+    },
+    {
+      "id": "chapter-025",
+      "title": "XXV",
+      "file": "chapters/025.json",
+      "pageCount": 6,
+      "paragraphCount": 20
+    },
+    {
+      "id": "chapter-026",
+      "title": "XXVI",
+      "file": "chapters/026.json",
+      "pageCount": 9,
+      "paragraphCount": 30
+    },
+    {
+      "id": "chapter-027",
+      "title": "XXVII",
+      "file": "chapters/027.json",
+      "pageCount": 5,
+      "paragraphCount": 23
+    },
+    {
+      "id": "chapter-028",
+      "title": "XXVIII",
+      "file": "chapters/028.json",
+      "pageCount": 6,
+      "paragraphCount": 20
+    },
+    {
+      "id": "chapter-029",
+      "title": "XXIX",
+      "file": "chapters/029.json",
+      "pageCount": 10,
+      "paragraphCount": 41
+    },
+    {
+      "id": "chapter-030",
+      "title": "XXX",
+      "file": "chapters/030.json",
+      "pageCount": 5,
+      "paragraphCount": 12
+    },
+    {
+      "id": "chapter-031",
+      "title": "XXXI",
+      "file": "chapters/031.json",
+      "pageCount": 7,
+      "paragraphCount": 30
+    },
+    {
+      "id": "chapter-032",
+      "title": "XXXII",
+      "file": "chapters/032.json",
+      "pageCount": 7,
+      "paragraphCount": 31
+    },
+    {
+      "id": "chapter-033",
+      "title": "XXXIII",
+      "file": "chapters/033.json",
+      "pageCount": 7,
+      "paragraphCount": 41
+    },
+    {
+      "id": "chapter-034",
+      "title": "XXXIV",
+      "file": "chapters/034.json",
+      "pageCount": 8,
+      "paragraphCount": 32
+    },
+    {
+      "id": "chapter-035",
+      "title": "XXXV",
+      "file": "chapters/035.json",
+      "pageCount": 5,
+      "paragraphCount": 6
+    },
+    {
+      "id": "chapter-036",
+      "title": "XXXVI",
+      "file": "chapters/036.json",
+      "pageCount": 9,
+      "paragraphCount": 13
+    },
+    {
+      "id": "chapter-037",
+      "title": "XXXVII",
+      "file": "chapters/037.json",
+      "pageCount": 5,
+      "paragraphCount": 21
+    },
+    {
+      "id": "chapter-038",
+      "title": "XXXVIII",
+      "file": "chapters/038.json",
+      "pageCount": 4,
+      "paragraphCount": 17
+    },
+    {
+      "id": "chapter-039",
+      "title": "XXXIX",
+      "file": "chapters/039.json",
+      "pageCount": 7,
+      "paragraphCount": 26
+    },
+    {
+      "id": "chapter-040",
+      "title": "XL",
+      "file": "chapters/040.json",
+      "pageCount": 7,
+      "paragraphCount": 35
+    },
+    {
+      "id": "chapter-041",
+      "title": "XLI",
+      "file": "chapters/041.json",
+      "pageCount": 10,
+      "paragraphCount": 40
+    },
+    {
+      "id": "chapter-042",
+      "title": "XLII",
+      "file": "chapters/042.json",
+      "pageCount": 9,
+      "paragraphCount": 18
+    },
+    {
+      "id": "chapter-043",
+      "title": "XLIII",
+      "file": "chapters/043.json",
+      "pageCount": 19,
+      "paragraphCount": 77
+    },
+    {
+      "id": "chapter-044",
+      "title": "XLIV",
+      "file": "chapters/044.json",
+      "pageCount": 10,
+      "paragraphCount": 18
+    },
+    {
+      "id": "chapter-045",
+      "title": "XLV",
+      "file": "chapters/045.json",
+      "pageCount": 7,
+      "paragraphCount": 20
+    },
+    {
+      "id": "chapter-046",
+      "title": "XLVI",
+      "file": "chapters/046.json",
+      "pageCount": 13,
+      "paragraphCount": 29
+    },
+    {
+      "id": "chapter-047",
+      "title": "XLVII",
+      "file": "chapters/047.json",
+      "pageCount": 16,
+      "paragraphCount": 72
+    },
+    {
+      "id": "chapter-048",
+      "title": "XLVIII",
+      "file": "chapters/048.json",
+      "pageCount": 9,
+      "paragraphCount": 34
+    },
+    {
+      "id": "chapter-049",
+      "title": "XLIX",
+      "file": "chapters/049.json",
+      "pageCount": 9,
+      "paragraphCount": 57
+    },
+    {
+      "id": "chapter-050",
+      "title": "L",
+      "file": "chapters/050.json",
+      "pageCount": 9,
+      "paragraphCount": 23
+    },
+    {
+      "id": "chapter-051",
+      "title": "LI",
+      "file": "chapters/051.json",
+      "pageCount": 9,
+      "paragraphCount": 35
+    },
+    {
+      "id": "chapter-052",
+      "title": "LII",
+      "file": "chapters/052.json",
+      "pageCount": 7,
+      "paragraphCount": 39
+    },
+    {
+      "id": "chapter-053",
+      "title": "LIII",
+      "file": "chapters/053.json",
+      "pageCount": 11,
+      "paragraphCount": 59
+    },
+    {
+      "id": "chapter-054",
+      "title": "LIV",
+      "file": "chapters/054.json",
+      "pageCount": 7,
+      "paragraphCount": 36
+    },
+    {
+      "id": "chapter-055",
+      "title": "LV",
+      "file": "chapters/055.json",
+      "pageCount": 9,
+      "paragraphCount": 55
+    },
+    {
+      "id": "chapter-056",
+      "title": "LVI",
+      "file": "chapters/056.json",
+      "pageCount": 11,
+      "paragraphCount": 77
+    },
+    {
+      "id": "chapter-057",
+      "title": "LVII",
+      "file": "chapters/057.json",
+      "pageCount": 7,
+      "paragraphCount": 25
+    },
+    {
+      "id": "chapter-058",
+      "title": "LVIII",
+      "file": "chapters/058.json",
+      "pageCount": 10,
+      "paragraphCount": 46
+    },
+    {
+      "id": "chapter-059",
+      "title": "LIX",
+      "file": "chapters/059.json",
+      "pageCount": 9,
+      "paragraphCount": 48
+    },
+    {
+      "id": "chapter-060",
+      "title": "LX",
+      "file": "chapters/060.json",
+      "pageCount": 7,
+      "paragraphCount": 30
+    },
+    {
+      "id": "chapter-061",
+      "title": "LXI",
+      "file": "chapters/061.json",
+      "pageCount": 5,
+      "paragraphCount": 15
+    }
+  ]
+}

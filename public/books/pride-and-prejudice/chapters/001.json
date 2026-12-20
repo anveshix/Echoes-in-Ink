@@ -1,0 +1,228 @@
+{
+  "id": "chapter-001",
+  "title": "I",
+  "pages": [
+    {
+      "id": "pride-and-prejudice-c001-p001",
+      "pageNumber": 1,
+      "paragraphs": [
+        {
+          "id": "c001-p00001",
+          "text": "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.",
+          "sha256": "ff3583336f59ddbfb6b202e15e9ed7fa05f3b6da8e159cd237af89fc02e5932e"
+        },
+        {
+          "id": "c001-p00002",
+          "text": "However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he is considered as the rightful property of some one or other of their daughters.",
+          "sha256": "478e01cffb5b7e1f93a463eede3c9063637df33a65da6e04885e147615603245"
+        },
+        {
+          "id": "c001-p00003",
+          "text": "“My dear Mr. Bennet,” said his lady to him one day, “have you heard that Netherfield Park is let at last?”",
+          "sha256": "7b236bf44a10ffcb9b06bd7fe10c24dd44eebbe948d417e22f685c4e925ee4d6"
+        },
+        {
+          "id": "c001-p00004",
+          "text": "Mr. Bennet replied that he had not.",
+          "sha256": "25c8ad46795df151c54fc0b35fffa2523e1041a1033107bf1cbb59bb9d5e59b3"
+        },
+        {
+          "id": "c001-p00005",
+          "text": "“But it is,” returned she; “for Mrs. Long has just been here, and she told me all about it.”",
+          "sha256": "1485e1d307026bd680883cecc4138c8e22e532e8512a4d69854a12508d30f9ce"
+        },
+        {
+          "id": "c001-p00006",
+          "text": "Mr. Bennet made no answer.",
+          "sha256": "7538f02ba548d48d52fbb6fbc2d87caa11e50d597e00589a4a18f0451a31e656"
+        },
+        {
+          "id": "c001-p00007",
+          "text": "“Do not you want to know who has taken it?” cried his wife impatiently.",
+          "sha256": "13a193d84ef0634d77988d49707492518c0ba5875835aa3ba0d137fde264a9a4"
+        },
+        {
+          "id": "c001-p00008",
+          "text": "“You want to tell me, and I have no objection to hearing it.”",
+          "sha256": "5a2fa97133c8bfeb313ebd4c565cd344204f464e79cca3354c47f14796f9dcad"
+        },
+        {
+          "id": "c001-p00009",
+          "text": "This was invitation enough.",
+          "sha256": "4b46f78e365c4b43b61bc0a5b564fc0e32ef3b97fab6851bc92574e0991af7f9"
+        },
+        {
+          "id": "c001-p00010",
+          "text": "“Why, my dear, you must know, Mrs. Long says that Netherfield is taken by a young man of large fortune from the north of England; that he came down on Monday in a chaise and four to see the place, and was so much delighted with it that he agreed with Mr. Morris immediately; that he is to take possession before Michaelmas, and some of his servants are to be in the house by the end of next week.”",
+          "sha256": "6ee56c1d519fc1acb02a087a3673ae9709784c80b78457d35262b14fffcd2ced"
+        },
+        {
+          "id": "c001-p00011",
+          "text": "“What is his name?”",
+          "sha256": "940d2bb9a7d2417e00e5f3b0ddb6b182756942f6b73ec069bec9037d5e41960d"
+        },
+        {
+          "id": "c001-p00012",
+          "text": "“Bingley.”",
+          "sha256": "c880947afe7c1f02959b9843b7fff254fdfbaca7dea1729432ba423d27f9b927"
+        },
+        {
+          "id": "c001-p00013",
+          "text": "“Is he married or single?”",
+          "sha256": "2601d764ae833c5d4c08e11d9648c537a4a03ac96bca9735714b37098afaf2ea"
+        },
+        {
+          "id": "c001-p00014",
+          "text": "“Oh! single, my dear, to be sure! A single man of large fortune; four or five thousand a year. What a fine thing for our girls!”",
+          "sha256": "9b1974b8ea05001e245aa55c58f2f4cd5a65e35f18277a89e6bdeb00b8230a40"
+        },
+        {
+          "id": "c001-p00015",
+          "text": "“How so? how can it affect them?”",
+          "sha256": "09b2304d4740cbff810c5c9918ff16862a3a3cccdfbef8fbd6d737dfbcd80d25"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP01.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP01.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP01.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 1."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c001-p002",
+      "pageNumber": 2,
+      "paragraphs": [
+        {
+          "id": "c001-p00016",
+          "text": "“My dear Mr. Bennet,” replied his wife, “how can you be so tiresome! You must know that I am thinking of his marrying one of them.”",
+          "sha256": "ec59a1d994df341ebf3d6523923631a506f3fc3045793f69706084fb1bd93a30"
+        },
+        {
+          "id": "c001-p00017",
+          "text": "“Is that his design in settling here?”",
+          "sha256": "d8447cbd9b7c0dd8a2b1687a432031b4d1c32ee15f31f5671a80ffd41a005a9b"
+        },
+        {
+          "id": "c001-p00018",
+          "text": "“Design! nonsense, how can you talk so! But it is very likely that he may fall in love with one of them, and therefore you must visit him as soon as he comes.”",
+          "sha256": "cfd9296a8ba3d604dceee2c1729d380d38a7d21b9a39bef29b99a5e5e09c716b"
+        },
+        {
+          "id": "c001-p00019",
+          "text": "“I see no occasion for that. You and the girls may go, or you may send them by themselves, which perhaps will be still better, for as you are as handsome as any of them, Mr. Bingley might like you the best of the party.”",
+          "sha256": "9db7dc76937ce665808f26f001bbff60091a72a83c423705c1facb2a148dd2b9"
+        },
+        {
+          "id": "c001-p00020",
+          "text": "“My dear, you flatter me. I certainly have had my share of beauty, but I do not pretend to be anything extraordinary now. When a woman has five grown up daughters, she ought to give over thinking of her own beauty.”",
+          "sha256": "faafc76446f50f2945d8def371b046ff5662c676113b24172732844cdf768f65"
+        },
+        {
+          "id": "c001-p00021",
+          "text": "“In such cases, a woman has not often much beauty to think of.”",
+          "sha256": "883a8ecdb2e3bd988f6d9a462f29f589137a3efa473167e964a89ac01f075630"
+        },
+        {
+          "id": "c001-p00022",
+          "text": "“But, my dear, you must indeed go and see Mr. Bingley when he comes into the neighbourhood.”",
+          "sha256": "b7347b5bfc7238dc90ea5978581fd1ceb4720d5b03d2a098403e6edf947158af"
+        },
+        {
+          "id": "c001-p00023",
+          "text": "“It is more than I engage for, I assure you.”",
+          "sha256": "a49d007faae5566b7806c69c0ca98bb744029cc6cfd4315d025b3ac828504714"
+        },
+        {
+          "id": "c001-p00024",
+          "text": "“But consider your daughters. Only think what an establishment it would be for one of them. Sir William and Lady Lucas are determined to go, merely on that account, for in general you know they visit no newcomers. Indeed you must go, for it will be impossible for us to visit him, if you do not.”",
+          "sha256": "04fd74a336eb54af71a17c33c1d9c74d6762b8e5b187b0e92b51638c7ca96b71"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP01.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP01.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP01.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 1."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c001-p003",
+      "pageNumber": 3,
+      "paragraphs": [
+        {
+          "id": "c001-p00025",
+          "text": "“You are over scrupulous surely. I dare say Mr. Bingley will be very glad to see you; and I will send a few lines by you to assure him of my hearty consent to his marrying which ever he chooses of the girls; though I must throw in a good word for my little Lizzy.”",
+          "sha256": "18bb5fb5346461ee46c447759528881e6d61b1d8e039090fa4f61b69d20bc4c4"
+        },
+        {
+          "id": "c001-p00026",
+          "text": "“I desire you will do no such thing. Lizzy is not a bit better than the others; and I am sure she is not half so handsome as Jane, nor half so good humoured as Lydia. But you are always giving her the preference.”",
+          "sha256": "e8c4ebf129a77bf87ee7a4b4dca9a2198d0c8297b8d8bd044a0a515accca0120"
+        },
+        {
+          "id": "c001-p00027",
+          "text": "“They have none of them much to recommend them,” replied he; “they are all silly and ignorant like other girls; but Lizzy has something more of quickness than her sisters.”",
+          "sha256": "0c49f303b81d2a93bc6192f99e90dddaedbb504ddf582019d54c6630eb5e3095"
+        },
+        {
+          "id": "c001-p00028",
+          "text": "“Mr. Bennet, how can you abuse your own children in such a way? You take delight in vexing me. You have no compassion on my poor nerves.”",
+          "sha256": "a917e740ed6f4176da622628f026c98d949ff042a8224215eb1149c7cf0a69a5"
+        },
+        {
+          "id": "c001-p00029",
+          "text": "“You mistake me, my dear. I have a high respect for your nerves. They are my old friends. I have heard you mention them with consideration these twenty years at least.”",
+          "sha256": "2250ab0a5659bb6a5db9c4815fcb6a225e86b626c2ca932deb5f4f5535072150"
+        },
+        {
+          "id": "c001-p00030",
+          "text": "“Ah! you do not know what I suffer.”",
+          "sha256": "8c46ad52772a6e8c1f3f2ac2ba0b3da02b437d3c4501b75bc69d9449f38f3ff9"
+        },
+        {
+          "id": "c001-p00031",
+          "text": "“But I hope you will get over it, and live to see many young men of four thousand a year come into the neighbourhood.”",
+          "sha256": "8b34bd57ffd6dec86f9c531e1250721d44e46b0373b79f2df46393a27c0e8b83"
+        },
+        {
+          "id": "c001-p00032",
+          "text": "“It will be no use to us, if twenty such should come since you will not visit them.”",
+          "sha256": "66bade7ccdbc815732ea7a8b8d900fd5daa8726a1c3be5cabe173a5c66606e06"
+        },
+        {
+          "id": "c001-p00033",
+          "text": "“Depend upon it, my dear, that when there are twenty, I will visit them all.”",
+          "sha256": "6f52ff66cc92ae5c9f4a3c7565147d5b3a4b1a677f42a08ea77e8e6115dbed57"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP01.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP01.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP01.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 1."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c001-p004",
+      "pageNumber": 4,
+      "paragraphs": [
+        {
+          "id": "c001-p00034",
+          "text": "Mr. Bennet was so odd a mixture of quick parts, sarcastic humour, reserve, and caprice, that the experience of three and twenty years had been insufficient to make his wife understand his character. Her mind was less difficult to develop. She was a woman of mean understanding, little information, and uncertain temper. When she was discontented she fancied herself nervous. The business of her life was to get her daughters married; its solace was visiting and news.",
+          "sha256": "64e341b870b09a8554e36367c54ca6b87244ffb776532bc3385da633d4702188"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP01.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP01.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP01.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 1."
+      }
+    }
+  ]
+}

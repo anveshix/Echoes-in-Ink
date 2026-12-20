@@ -1,0 +1,408 @@
+{
+  "id": "chapter-049",
+  "title": "XLIX",
+  "pages": [
+    {
+      "id": "pride-and-prejudice-c049-p001",
+      "pageNumber": 1,
+      "paragraphs": [
+        {
+          "id": "c049-p00001",
+          "text": "Two days after Mr. Bennet’s return, as Jane and Elizabeth were walking together in the shrubbery behind the house, they saw the housekeeper coming towards them, and, concluding that she came to call them to their mother, went forward to meet her; but, instead of the expected summons, when they approached her, she said to Miss Bennet, “I beg your pardon, madam, for interrupting you, but I was in hopes you might have got some good news from town, so I took the liberty of coming to ask.”",
+          "sha256": "ad9aa6c365e4586ebc22e96fdd376333eaf0b0a7e8fce9cf34c31570ee1a938d"
+        },
+        {
+          "id": "c049-p00002",
+          "text": "“What do you mean, Hill? We have heard nothing from town.”",
+          "sha256": "cb1509bb38080c7a733da1c6568da147fd86151603e77a5e4b19b61d7f5bc2d5"
+        },
+        {
+          "id": "c049-p00003",
+          "text": "“Dear madam,” cried Mrs. Hill, in great astonishment, “don’t you know there is an express come for master from Mr. Gardiner? He has been here this half hour, and master has had a letter.”",
+          "sha256": "198397b4a49a642bf3076e3c3e9fbff0cba8635308941c227fa477907dc0a3af"
+        },
+        {
+          "id": "c049-p00004",
+          "text": "Away ran the girls, too eager to get in to have time for speech. They ran through the vestibule into the breakfast room; from thence to the library;⁠—their father was in neither; and they were on the point of seeking him upstairs with their mother, when they were met by the butler, who said⁠—",
+          "sha256": "5d7c4d5ca3d174668a715b380b5f8808f2989ecd10116fb666032e920912a5b0"
+        },
+        {
+          "id": "c049-p00005",
+          "text": "“If you are looking for my master, ma’am, he is walking towards the little copse.”",
+          "sha256": "a773fb5bd111bbd30458344955ae5ae9758a64338563e9593babad6bfedfec71"
+        },
+        {
+          "id": "c049-p00006",
+          "text": "Upon this information, they instantly passed through the hall once more, and ran across the lawn after their father, who was deliberately pursuing his way towards a small wood on one side of the paddock.",
+          "sha256": "d255e858c5fdecfe986328cdaf8feccc3bb4d5f809ba23b7d8277c0643304b9b"
+        },
+        {
+          "id": "c049-p00007",
+          "text": "Jane, who was not so light, nor so much in the habit of running as Elizabeth, soon lagged behind, while her sister, panting for breath, came up with him, and eagerly cried out⁠—",
+          "sha256": "f3e2feab4c68c9c54e3533eb1fd746a47db15f5e2c1cd09584af87119923b243"
+        },
+        {
+          "id": "c049-p00008",
+          "text": "“Oh, Papa, what news? what news? have you heard from my uncle?”",
+          "sha256": "835e1845679e495f01f144fefa1a161e92befec38a73f3f3924185062296b3da"
+        },
+        {
+          "id": "c049-p00009",
+          "text": "“Yes, I have had a letter from him by express.”",
+          "sha256": "c8b61008d10eacb82beded1cb54dbf3f55db5a778393910c37216f548132b606"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP05.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 49."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c049-p002",
+      "pageNumber": 2,
+      "paragraphs": [
+        {
+          "id": "c049-p00010",
+          "text": "“Well, and what news does it bring? good or bad?”",
+          "sha256": "a4fcaaaebd1edeb31377fa6c77dde48636fb4475fcac9cbdb7fed1b3bb3e42bd"
+        },
+        {
+          "id": "c049-p00011",
+          "text": "“What is there of good to be expected?” said he, taking the letter from his pocket; “but perhaps you would like to read it.”",
+          "sha256": "5087fe3478345a1fca289c55db51cdf6921b70985eb19aa655b268b68a6e6670"
+        },
+        {
+          "id": "c049-p00012",
+          "text": "Elizabeth impatiently caught it from his hand. Jane now came up.",
+          "sha256": "b4f544cfd6aada5010271503fc9fb98cb2618a145b23abe915bb572ae87d3e2f"
+        },
+        {
+          "id": "c049-p00013",
+          "text": "“Read it aloud,” said their father, “for I hardly know myself what it is about.”",
+          "sha256": "48b492fdcd06b1719043fb996da9a95812606d157d6bc87ad50014a40c05f3d9"
+        },
+        {
+          "id": "c049-p00014",
+          "text": "“Gracechurch-street, Monday, August 2.",
+          "sha256": "0c41436ed9d94ecaadb801f500563a80452b4e0e4f9d3bb301056847f7787451"
+        },
+        {
+          "id": "c049-p00015",
+          "text": "“My dear Brother,",
+          "sha256": "7890a65ab2141c42a0556998c48cf425b0aec267122b4e2232d17ff574bea8a1"
+        },
+        {
+          "id": "c049-p00016",
+          "text": "“At last I am able to send you some tidings of my niece, and such as, upon the whole, I hope will give you satisfaction. Soon after you left me on Saturday, I was fortunate enough to find out in what part of London they were. The particulars, I reserve till we meet. It is enough to know they are discovered, I have seen them both⁠—”",
+          "sha256": "9192a295c8a3f3c89ccdacb4e6f2cc538c03761f04313cdb9c59daa91fa341e1"
+        },
+        {
+          "id": "c049-p00017",
+          "text": "“Then it is, as I always hoped,” cried Jane; “they are married!”",
+          "sha256": "0d66d23641371b5c4bc595b4269c390657da0c2ada425495032d54bc59f2d373"
+        },
+        {
+          "id": "c049-p00018",
+          "text": "Elizabeth read on;",
+          "sha256": "704b74c376c9b94bacd0a5103d01d23306ede929a70a24be467fdaaa2b4a8129"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP05.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 49."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c049-p003",
+      "pageNumber": 3,
+      "paragraphs": [
+        {
+          "id": "c049-p00019",
+          "text": "“I have seen them both. They are not married, nor can I find there was any intention of being so; but if you are willing to perform the engagements which I have ventured to make on your side, I hope it will not be long before they are. All that is required of you is, to assure to your daughter, by settlement, her equal share of the five thousand pounds, secured among your children after the decease of yourself and my sister; and, moreover, to enter into an engagement of allowing her, during your life, one hundred pounds per annum. These are conditions, which, considering everything, I had no hesitation in complying with, as far as I thought myself privileged, for you. I shall send this by express, that no time may be lost in bringing me your answer. You will easily comprehend, from these particulars, that Mr. Wickham’s circumstances are not so hopeless as they are generally believed to be. The world has been deceived in that respect; and I am happy to say, there will be some little money, even when all his debts are discharged, to settle on my niece, in addition to her own fortune. If, as I conclude will be the case, you send me full powers to act in your name, throughout the whole of this business, I will immediately give directions to Haggerston for preparing a proper settlement. There will not be the smallest occasion for your coming to town again; therefore, stay quietly at Longbourn, and depend on my diligence and care. Send back your answer as soon as you can, and be careful to write explicitly. We have judged it best, that my niece should be married from this house, of which I hope you will approve. She comes to us today. I shall write again as soon as anything more is determined on. Yours, etc.",
+          "sha256": "8c07f54fe36efcd5cbb7460a1a0eb8f605d488ee2a178ff2713a08f2caa9d361"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP05.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 49."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c049-p004",
+      "pageNumber": 4,
+      "paragraphs": [
+        {
+          "id": "c049-p00020",
+          "text": "“Edw. Gardiner.”",
+          "sha256": "2e16dbf45cdf5c78f0e7760fcf8552bd8a673ebe59540c38807354843aab3efa"
+        },
+        {
+          "id": "c049-p00021",
+          "text": "“Is it possible!” cried Elizabeth, when she had finished. “Can it be possible that he will marry her?”",
+          "sha256": "161a98a0e8d30a85ae139906ebfc358ed224aa6b611dbbb05873621c984b94fe"
+        },
+        {
+          "id": "c049-p00022",
+          "text": "“Wickham is not so undeserving, then, as we have thought him;” said her sister. “My dear father, I congratulate you.”",
+          "sha256": "39f74fb4d3e7d30ebae5e1f9ca17226107562b5d6d2c9f08a28c19160e13316d"
+        },
+        {
+          "id": "c049-p00023",
+          "text": "“And have you answered the letter?” said Elizabeth.",
+          "sha256": "1502d70752283559c82b465e2578f3cf9f31e29dbc264d50b94c6a4e4885745a"
+        },
+        {
+          "id": "c049-p00024",
+          "text": "“No; but it must be done soon.”",
+          "sha256": "356c822fcc9f26265a992d816e1dec2c6be1def16f40b404bf1b4d5bd5ad91ea"
+        },
+        {
+          "id": "c049-p00025",
+          "text": "Most earnestly did she then entreat him to lose no more time before he wrote.",
+          "sha256": "0607c697a7e4165f9d87878607349c693d6fabe1a062ff782fd117c2f847beae"
+        },
+        {
+          "id": "c049-p00026",
+          "text": "“Oh! my dear father,” she cried, “come back, and write immediately. Consider how important every moment is, in such a case.”",
+          "sha256": "c6ea5ab6264303b9eb4f48e9ffef9ee64372d9afa4a681bd6aea5a6f3c238772"
+        },
+        {
+          "id": "c049-p00027",
+          "text": "“Let me write for you,” said Jane, “if you dislike the trouble yourself.”",
+          "sha256": "3bd5963fec13be1e5ab316173d159321fd211a4321b33a1ca9fff7b79d3bd474"
+        },
+        {
+          "id": "c049-p00028",
+          "text": "“I dislike it very much,” he replied; “but it must be done.”",
+          "sha256": "b25a4cef9ee9d3e49083d12018e36c295f2a0b221e3213e6f29d7ff62a46401f"
+        },
+        {
+          "id": "c049-p00029",
+          "text": "And so saying, he turned back with them, and walked towards the house.",
+          "sha256": "8a1a094287b6693da5c3da2e4feaec529158c1ff4340dac96e43f4388bd7d3f3"
+        },
+        {
+          "id": "c049-p00030",
+          "text": "“And may I ask?” said Elizabeth, “but the terms, I suppose, must be complied with.”",
+          "sha256": "298da45e1961e36f14e39638508c49c9b44290b64f4ef2cbe132e3795c2b175f"
+        },
+        {
+          "id": "c049-p00031",
+          "text": "“Complied with! I am only ashamed of his asking so little.”",
+          "sha256": "57780927958a8b85f93f210f9a9e4a716a012cb83cab232d1ae7424de4e89236"
+        },
+        {
+          "id": "c049-p00032",
+          "text": "“And they must marry! Yet he is such a man!”",
+          "sha256": "4e6846ea15370229d04de68876c522d105da3777dac1beb3363c758efe27c3e3"
+        },
+        {
+          "id": "c049-p00033",
+          "text": "“Yes, yes, they must marry. There is nothing else to be done. But there are two things that I want very much to know:⁠—one is, how much money your uncle has laid down, to bring it about; and the other, how I am ever to pay him.”",
+          "sha256": "bf7e1e5fd9c3b7c7f9f70537ef911690b03fb541a6db94be81bd2d7ba091ecac"
+        },
+        {
+          "id": "c049-p00034",
+          "text": "“Money! my uncle!” cried Jane, “what do you mean, Sir?”",
+          "sha256": "65804981daf431ed8e65d1707892d2c6b1e6ed1503e94a882e2668ac474879ed"
+        },
+        {
+          "id": "c049-p00035",
+          "text": "“I mean, that no man in his senses would marry Lydia on so slight a temptation as one hundred a year during my life, and fifty after I am gone.”",
+          "sha256": "960a8d89e749eaccee71bf4b3509244fb59bf27b3164277fec737e84a0760efd"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP05.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 49."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c049-p005",
+      "pageNumber": 5,
+      "paragraphs": [
+        {
+          "id": "c049-p00036",
+          "text": "“That is very true,” said Elizabeth; “though it had not occurred to me before. His debts to be discharged, and something still to remain! Oh! it must be my uncle’s doings! Generous, good man, I am afraid he has distressed himself. A small sum could not do all this.”",
+          "sha256": "1117d1e1629f7141d7f0bcfa30c149494f93e238f78b7a3d2d81dc5427e676aa"
+        },
+        {
+          "id": "c049-p00037",
+          "text": "“No,” said her father, “Wickham’s a fool, if he takes her with a farthing less than ten thousand pounds. I should be sorry to think so ill of him, in the very beginning of our relationship.”",
+          "sha256": "2386ddda7d247142212bd0dde4d55955a6ef3378c41cd0091fe74a8238828f46"
+        },
+        {
+          "id": "c049-p00038",
+          "text": "“Ten thousand pounds! Heaven forbid! How is half such a sum to be repaid?”",
+          "sha256": "a37cf5df10727223afe81243496b2bb9e285f9183b67c4f71a0c88187fa107bb"
+        },
+        {
+          "id": "c049-p00039",
+          "text": "Mr. Bennet made no answer, and each of them, deep in thought, continued silent till they reached the house. Their father then went to the library to write, and the girls walked into the breakfast-room.",
+          "sha256": "7afe3f081631483a75bcdb256d1820f4bdcea174e53ab8a72c17d75e843ac043"
+        },
+        {
+          "id": "c049-p00040",
+          "text": "“And they are really to be married!” cried Elizabeth, as soon as they were by themselves. “How strange this is! And for this we are to be thankful. That they should marry, small as is their chance of happiness, and wretched as is his character, we are forced to rejoice! Oh, Lydia!”",
+          "sha256": "062d2f18d21c05217f8871dec4b27b3f7e872414137484150f563b1ffa8e0d7e"
+        },
+        {
+          "id": "c049-p00041",
+          "text": "“I comfort myself with thinking,” replied Jane, “that he certainly would not marry Lydia, if he had not a real regard for her. Though our kind uncle has done something towards clearing him, I cannot believe that ten thousand pounds, or anything like it, has been advanced. He has children of his own, and may have more. How could he spare half ten thousand pounds?”",
+          "sha256": "2614e0fcd1367f09db9db41c2a53b11f46fc858ea70cca642595f7eba0d33538"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP05.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 49."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c049-p006",
+      "pageNumber": 6,
+      "paragraphs": [
+        {
+          "id": "c049-p00042",
+          "text": "“If we are ever able to learn what Wickham’s debts have been,” said Elizabeth, “and how much is settled on his side on our sister, we shall exactly know what Mr. Gardiner has done for them, because Wickham has not sixpence of his own. The kindness of my uncle and aunt can never be requited. Their taking her home, and affording her their personal protection and countenance, is such a sacrifice to her advantage as years of gratitude cannot enough acknowledge. By this time she is actually with them! If such goodness does not make her miserable now, she will never deserve to be happy! What a meeting for her, when she first sees my aunt!”",
+          "sha256": "e6a4eefe0e5e3345b250942389fb9f29c0e6d435fe3d51aa76edd7ab18a87e11"
+        },
+        {
+          "id": "c049-p00043",
+          "text": "“We must endeavour to forget all that has passed on either side,” said Jane: “I hope and trust they will yet be happy. His consenting to marry her is a proof, I will believe, that he is come to a right way of thinking. Their mutual affection will steady them; and I flatter myself they will settle so quietly, and live in so rational a manner, as may in time make their past imprudence forgotten.”",
+          "sha256": "7ef4cde08b6aba04003cf8a229158f062e25cee10e709505f5b4f426614ad5f6"
+        },
+        {
+          "id": "c049-p00044",
+          "text": "“Their conduct has been such,” replied Elizabeth, “as neither you, nor I, nor anybody, can ever forget. It is useless to talk of it.”",
+          "sha256": "0e2d0a0224ad9fbd007c7d87f42156601791a2ce02cf24c7a3edf8d70933573f"
+        },
+        {
+          "id": "c049-p00045",
+          "text": "It now occurred to the girls that their mother was in all likelihood perfectly ignorant of what had happened. They went to the library, therefore, and asked their father whether he would not wish them to make it known to her. He was writing, and, without raising his head, coolly replied⁠—",
+          "sha256": "a09574075df39c8a0bc3a0b601d98d25723df2500bfcc973933a91b9368b5c63"
+        },
+        {
+          "id": "c049-p00046",
+          "text": "“Just as you please.”",
+          "sha256": "ac34b36635c6554338f1281f540589c3c22cb333908504ebb07da853687a0873"
+        },
+        {
+          "id": "c049-p00047",
+          "text": "“May we take my uncle’s letter to read to her?”",
+          "sha256": "828cb4de2d74047ffb91dea9c40bcd6bdf49fad4be9ea29e192f9e87ccdebae5"
+        },
+        {
+          "id": "c049-p00048",
+          "text": "“Take whatever you like, and get away.”",
+          "sha256": "851b4e6b5e650b3fb48588571a75a312cdd7f6d514fb6bd7581bdd6fb211499d"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP05.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 49."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c049-p007",
+      "pageNumber": 7,
+      "paragraphs": [
+        {
+          "id": "c049-p00049",
+          "text": "Elizabeth took the letter from his writing table, and they went upstairs together. Mary and Kitty were both with Mrs. Bennet: one communication would, therefore, do for all. After a slight preparation for good news, the letter was read aloud. Mrs. Bennet could hardly contain herself. As soon as Jane had read Mr. Gardiner’s hope of Lydia’s being soon married, her joy burst forth, and every following sentence added to its exuberance. She was now in an irritation as violent from delight, as she had ever been fidgety from alarm and vexation. To know that her daughter would be married was enough. She was disturbed by no fear for her felicity, nor humbled by any remembrance of her misconduct.",
+          "sha256": "2047e6714e62805b5522602b85c5053a79726d0d41f2ba239f7de48aed43ab5a"
+        },
+        {
+          "id": "c049-p00050",
+          "text": "“My dear, dear Lydia!” she cried: “This is delightful indeed!⁠—She will be married!⁠—I shall see her again!⁠—She will be married at sixteen!⁠—My good, kind brother!⁠—I knew how it would be⁠—I knew he would manage everything. How I long to see her! and to see dear Wickham too! But the clothes, the wedding clothes! I will write to my sister Gardiner about them directly. Lizzy, my dear, run down to your father, and ask him how much he will give her. Stay, stay, I will go myself. Ring the bell, Kitty, for Hill. I will put on my things in a moment. My dear, dear Lydia!⁠—How merry we shall be together when we meet!”",
+          "sha256": "56f081b6451e5398d08edd898a63edcd8245ab2cd9cfcef396be672fe97944c3"
+        },
+        {
+          "id": "c049-p00051",
+          "text": "Her eldest daughter endeavoured to give some relief to the violence of these transports, by leading her thoughts to the obligations which Mr. Gardiner’s behaviour laid them all under.",
+          "sha256": "48e69d41df1054a5f72438923f1b1cfabf7e505f7f3f976c48ba254fa5ed934f"
+        },
+        {
+          "id": "c049-p00052",
+          "text": "“For we must attribute this happy conclusion,” she added, “in a great measure, to his kindness. We are persuaded that he has pledged himself to assist Mr. Wickham with money.”",
+          "sha256": "8439265e92c729c0d28a04e2a96adbe570e58656a84e877bd4c343cb5d26aff3"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP05.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 49."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c049-p008",
+      "pageNumber": 8,
+      "paragraphs": [
+        {
+          "id": "c049-p00053",
+          "text": "“Well,” cried her mother, “it is all very right; who should do it but her own uncle? If he had not had a family of his own, I and my children must have had all his money you know, and it is the first time we have ever had anything from him, except a few presents. Well! I am so happy. In a short time, I shall have a daughter married. Mrs. Wickham! How well it sounds. And she was only sixteen last June. My dear Jane, I am in such a flutter, that I am sure I can’t write; so I will dictate, and you write for me. We will settle with your father about the money afterwards; but the things should be ordered immediately.”",
+          "sha256": "5f76d8234563fe418241647a408c56c069fdd68276f5af435111d284c4cfce3f"
+        },
+        {
+          "id": "c049-p00054",
+          "text": "She was then proceeding to all the particulars of calico, muslin, and cambric, and would shortly have dictated some very plentiful orders, had not Jane, though with some difficulty, persuaded her to wait, till her father was at leisure to be consulted. One day’s delay she observed, would be of small importance; and her mother was too happy, to be quite so obstinate as usual. Other schemes too came into her head.",
+          "sha256": "6a17a1396cb2376958f801b4f548540fbae8e5e54a1e55103040f556faa62fc7"
+        },
+        {
+          "id": "c049-p00055",
+          "text": "“I will go to Meryton,” said she, “as soon as I am dressed, and tell the good, good news to my sister Philips. And as I come back, I can call on Lady Lucas and Mrs. Long. Kitty, run down and order the carriage. An airing would do me a great deal of good, I am sure. Girls, can I do anything for you in Meryton? Oh! here comes Hill. My dear Hill, have you heard the good news? Miss Lydia is going to be married; and you shall all have a bowl of punch, to make merry at her wedding.”",
+          "sha256": "687d7af3503cbcd3095e1fbc7adbf02a4722ec1c64fed86378371caaa23b9338"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP05.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 49."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c049-p009",
+      "pageNumber": 9,
+      "paragraphs": [
+        {
+          "id": "c049-p00056",
+          "text": "Mrs. Hill began instantly to express her joy. Elizabeth received her congratulations amongst the rest, and then, sick of this folly, took refuge in her own room, that she might think with freedom.",
+          "sha256": "dd775eb5a60fc756fbfd1e33bb13cc89d0f8f47ffcbc30139c62c77321e5d11f"
+        },
+        {
+          "id": "c049-p00057",
+          "text": "Poor Lydia’s situation must, at best, be bad enough; but that it was no worse, she had need to be thankful. She felt it so; and though, in looking forward, neither rational happiness nor worldly prosperity, could be justly expected for her sister; in looking back to what they had feared, only two hours ago, she felt all the advantages of what they had gained.",
+          "sha256": "42a207276a688322930279216df76676f8c4932c870e87b8ea0b3092c5631d17"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP05.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 49."
+      }
+    }
+  ]
+}

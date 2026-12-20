@@ -1,0 +1,173 @@
+{
+  "id": "chapter-005",
+  "title": "V",
+  "pages": [
+    {
+      "id": "pride-and-prejudice-c005-p001",
+      "pageNumber": 1,
+      "paragraphs": [
+        {
+          "id": "c005-p00001",
+          "text": "Within a short walk of Longbourn lived a family with whom the Bennets were particularly intimate. Sir William Lucas had been formerly in trade in Meryton, where he had made a tolerable fortune and risen to the honour of knighthood by an address to the King, during his mayoralty. The distinction had perhaps been felt too strongly. It had given him a disgust to his business and to his residence in a small market town; and quitting them both, he had removed with his family to a house about a mile from Meryton, denominated from that period Lucas Lodge, where he could think with pleasure of his own importance, and unshackled by business, occupy himself solely in being civil to all the world. For though elated by his rank, it did not render him supercilious; on the contrary, he was all attention to everybody. By nature inoffensive, friendly and obliging, his presentation at St. James’s had made him courteous.",
+          "sha256": "f02634265a0f87838baa009345b874643f730b23a8070a1a13b1b9b5a2ac1db2"
+        },
+        {
+          "id": "c005-p00002",
+          "text": "Lady Lucas was a very good kind of woman, not too clever to be a valuable neighbour to Mrs. Bennet. They had several children. The eldest of them, a sensible, intelligent young woman, about twenty-seven, was Elizabeth’s intimate friend.",
+          "sha256": "88137da39af3e50c75a72f62140bda0c02040354487160f4a128df5435b6de15"
+        },
+        {
+          "id": "c005-p00003",
+          "text": "That the Miss Lucases and the Miss Bennets should meet to talk over a ball was absolutely necessary; and the morning after the assembly brought the former to Longbourn to hear and to communicate.",
+          "sha256": "15857e706a52a12fce32aa9ffe90e3bb620a11070a132241ac851618a1823787"
+        },
+        {
+          "id": "c005-p00004",
+          "text": "“You began the evening well, Charlotte,” said Mrs. Bennet with civil self-command to Miss Lucas. “You were Mr. Bingley’s first choice.”",
+          "sha256": "59ba3d736f973db2b1e774e87a4cb144303bb963c01993027492e34caa4583b8"
+        },
+        {
+          "id": "c005-p00005",
+          "text": "“Yes;⁠—but he seemed to like his second better.”",
+          "sha256": "8abb9558e9fa1ccdeae3f478828ef9266a85046afb784be99d5ac89e11d78a9e"
+        },
+        {
+          "id": "c005-p00006",
+          "text": "“Oh!⁠—you mean Jane, I suppose⁠—because he danced with her twice. To be sure that did seem as if he admired her⁠—indeed I rather believe he did⁠—I heard something about it⁠—but I hardly know what⁠—something about Mr. Robinson.”",
+          "sha256": "e3bf6203a3d1d9ac0dbe7893b291ddc67db13588c9bb8dc1445430059df2b382"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP05.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 5."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c005-p002",
+      "pageNumber": 2,
+      "paragraphs": [
+        {
+          "id": "c005-p00007",
+          "text": "“Perhaps you mean what I overheard between him and Mr. Robinson; did not I mention it to you? Mr. Robinson’s asking him how he liked our Meryton assemblies, and whether he did not think there were a great many pretty women in the room, and which he thought the prettiest? and his answering immediately to the last question⁠—Oh! the eldest Miss Bennet beyond a doubt, there cannot be two opinions on that point.”",
+          "sha256": "b103c27fafe2813a9f589f8b5d416e75300b4c299afa4e3ae6e1c867abd74c80"
+        },
+        {
+          "id": "c005-p00008",
+          "text": "“Upon my word!⁠—Well, that was very decided indeed⁠—that does seem as if⁠—but however, it may all come to nothing you know.”",
+          "sha256": "d6f9954ed7834eb2b45dc72140df42b26603d5b2e9623aa21166653efda7b2ed"
+        },
+        {
+          "id": "c005-p00009",
+          "text": "“My overhearings were more to the purpose than yours, Eliza,” said Charlotte. “Mr. Darcy is not so well worth listening to as his friend, is he?⁠—Poor Eliza!⁠—to be only just tolerable.”",
+          "sha256": "88517f60d428ad64f5d238e17c3eee1d6f6d68b370add777352e55e352c799bf"
+        },
+        {
+          "id": "c005-p00010",
+          "text": "“I beg you would not put it into Lizzy’s head to be vexed by his ill-treatment; for he is such a disagreeable man that it would be quite a misfortune to be liked by him. Mrs. Long told me last night that he sat close to her for half an hour without once opening his lips.”",
+          "sha256": "9cca89ee891f0ca81e18386664821e2de46c1c8b99014f1fb57086ab966abdab"
+        },
+        {
+          "id": "c005-p00011",
+          "text": "“Are you quite sure, Ma’am?⁠—is not there a little mistake?” said Jane. “I certainly saw Mr. Darcy speaking to her.”",
+          "sha256": "3ba13106ffb3b9c621411f0077e3b19913345a31f72f5d97fac988cbb3e429bf"
+        },
+        {
+          "id": "c005-p00012",
+          "text": "“Aye⁠—because she asked him at last how he liked Netherfield, and he could not help answering her;⁠—but she said he seemed very angry at being spoke to.”",
+          "sha256": "0733be4d43dbeb52589ff6974520832ba58f1f91c969644dbb448fdd918cbee0"
+        },
+        {
+          "id": "c005-p00013",
+          "text": "“Miss Bingley told me,” said Jane, “that he never speaks much unless among his intimate acquaintance. With them he is remarkably agreeable.”",
+          "sha256": "b6e399cbb7346f621c31aa3e6ea9abbfdcba2548b66e2739897897ee7b0faf0a"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP05.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 5."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c005-p003",
+      "pageNumber": 3,
+      "paragraphs": [
+        {
+          "id": "c005-p00014",
+          "text": "“I do not believe a word of it, my dear. If he had been so very agreeable he would have talked to Mrs. Long. But I can guess how it was; everybody says that he is ate up with pride, and I dare say he had heard somehow that Mrs. Long does not keep a carriage, and had come to the ball in a hack chaise.”",
+          "sha256": "d172255b14a70644fd4b040a61967a2a04932eaf4e4959613291873ebe51fca1"
+        },
+        {
+          "id": "c005-p00015",
+          "text": "“I do not mind his not talking to Mrs. Long,” said Miss Lucas, “but I wish he had danced with Eliza.”",
+          "sha256": "d4942764b242546675fc4ef3ada85a46c6ba9a8bed55247a3728a274013e2481"
+        },
+        {
+          "id": "c005-p00016",
+          "text": "“Another time, Lizzy,” said her mother, “I would not dance with him, if I were you.”",
+          "sha256": "90a41b50caa532c7adac74ccb0f087ab90a5081fab2c27d67dfdf4562fbb047b"
+        },
+        {
+          "id": "c005-p00017",
+          "text": "“I believe, Ma’am, I may safely promise you never to dance with him.”",
+          "sha256": "442a1e0b9b96279ff160ca16fb48e812dc2579f096ef3ec0e635fb4045662597"
+        },
+        {
+          "id": "c005-p00018",
+          "text": "“His pride,” said Miss Lucas, “does not offend me so much as pride often does, because there is an excuse for it. One cannot wonder that so very fine a young man, with family, fortune, everything in his favour, should think highly of himself. If I may so express it, he has a right to be proud.”",
+          "sha256": "16fdd0813791ae93f25269427cc79331c3c9fda33798546b265d58c25b6abab1"
+        },
+        {
+          "id": "c005-p00019",
+          "text": "“That is very true,” replied Elizabeth, “and I could easily forgive his pride, if he had not mortified mine.”",
+          "sha256": "a2d6924c8c9c6825e5a496544c370bdb0759dd8acf18c2ff635c22c9c56d23cb"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP05.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 5."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c005-p004",
+      "pageNumber": 4,
+      "paragraphs": [
+        {
+          "id": "c005-p00020",
+          "text": "“Pride,” observed Mary, who piqued herself upon the solidity of her reflections, “is a very common failing I believe. By all that I have ever read, I am convinced that it is very common indeed, that human nature is particularly prone to it, and that there are very few of us who do not cherish a feeling of self-complacency on the score of some quality or other, real or imaginary. Vanity and pride are different things, though the words are often used synonymously. A person may be proud without being vain. Pride relates more to our opinion of ourselves, vanity to what we would have others think of us.”",
+          "sha256": "7862dd7b07f1b6544e4e283d2cfc9bf38d649599dd95fdfa90070f82db5298da"
+        },
+        {
+          "id": "c005-p00021",
+          "text": "“If I were as rich as Mr. Darcy,” cried a young Lucas who came with his sisters, “I should not care how proud I was. I would keep a pack of foxhounds, and drink a bottle of wine every day.”",
+          "sha256": "6d1fd1042f7f599881adc529200272865ad1f9438ef2a0465651b2368b058421"
+        },
+        {
+          "id": "c005-p00022",
+          "text": "“Then you would drink a great deal more than you ought,” said Mrs. Bennet; “and if I were to see you at it I should take away your bottle directly.”",
+          "sha256": "677b5b529da06f91127ef87bfb26d5983beaa2ec8092ccfcf058b975e3f2c3dc"
+        },
+        {
+          "id": "c005-p00023",
+          "text": "The boy protested that she should not; she continued to declare that she would, and the argument ended only with the visit.",
+          "sha256": "6e0adb004236269a4d070b804faff9f1c33e1291c6a7500e8a6cb1d2183fd8eb"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP05.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP05.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 5."
+      }
+    }
+  ]
+}
