@@ -39,3 +39,19 @@ npm start
 For multi-instance Cloud Run deployments, store `FILE_TOKEN_SECRET` in Secret
 Manager or as a shared service-level environment variable so all instances can
 decrypt and verify opaque tokens across requests.
+
+## Complete public-domain books (पूरी पुस्तकें)
+
+Full books are added page by page from a scanned original edition, with nothing skipped.
+Spec: [`docs/specs/book-pipeline.md`](docs/specs/book-pipeline.md). Review checklist: [`docs/review.md`](docs/review.md).
+
+| Step | Command |
+| --- | --- |
+| Add a book | Write `tools/book-pipeline/sources/<id>.json` (edition, Wikisource title, licence basis in India and the US) |
+| Build it | `npm run books:build -- <id>` (or push to a `books/**` branch; the **Book pipeline** workflow builds and commits it) |
+| Check it | `npm run books:verify` (every scan page present, text checksum, every file credited) |
+| Unit tests | `npm run test:books` (coverage gate 80%) |
+
+Output lives in `public/books/<id>/`: `book.json`, `chapters/NN.json`, `img/`, `credits.json` and
+`coverage-report.md`. The reader opens these from the Bookshelf. The pipeline uses Node's standard
+library only and never sends book text through an AI model.
