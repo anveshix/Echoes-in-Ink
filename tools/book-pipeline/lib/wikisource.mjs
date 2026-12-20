@@ -4,6 +4,7 @@ import { stripNoinclude, htmlToPage, decodeEntities } from "./text.mjs";
 
 const UA = "book-pipeline/1.0 (static site build; Node fetch)";
 const BATCH = 50;
+const RENDER_BATCH = 12;
 
 export function licenseFromMeta(meta) {
   const v = (k) => decodeEntities(String(meta?.[k]?.value ?? "").replace(/<[^>]+>/g, "")).trim();
@@ -77,13 +78,31 @@ export function createWikisourceClient({ site, fetchImpl = globalThis.fetch, del
     return { pages: info.pagecount, scanUrl: info.descriptionurl || "" };
   }
 
-  async function renderBody(seq, index, body) {
-    if (!body.trim()) return { text: "", images: [] };
-    const j = await call(
-      { action: "parse", title: `Page:${index}/${seq}`, text: body, contentmodel: "wikitext", prop: "text", disablelimitreport: "1", disableeditsection: "1" },
-      { post: true },
-    );
-    return htmlToPage(j.parse?.text ?? "");
+  /**
+   * Renders many page bodies in one parse call (Wikisource rate-limits per request).
+   * Each body is wrapped in its own <div id="bp-page-N">; the HTML is then split on those ids.
+   */
+  async function renderBodies(index, items) {
+    const out = new Map();
+    const todo = items.filter((it) => it.body.trim());
+    for (const it of items) if (!it.body.trim()) out.set(it.seq, { text: "", images: [] });
+    for (let i = 0; i < todo.length; i += RENDER_BATCH) {
+      const chunk = todo.slice(i, i + RENDER_BATCH);
+      const text = chunk.map((it) => `<div id="bp-page-${it.seq}">\n${it.body}\n</div>`).join("\n");
+      const j = await call(
+        { action: "parse", title: `Page:${index}/${chunk[0].seq}`, text, contentmodel: "wikitext", prop: "text", disablelimitreport: "1", disableeditsection: "1" },
+        { post: true },
+      );
+      const html = String(j.parse?.text ?? "");
+      const marks = chunk.map((it) => ({ seq: it.seq, at: html.indexOf(`id="bp-page-${it.seq}"`) }));
+      marks.forEach((m, k) => {
+        if (m.at < 0) throw new Error(`Render lost page ${m.seq} of ${index}`);
+        const start = html.indexOf(">", m.at) + 1;
+        const end = k + 1 < marks.length ? html.lastIndexOf("<", marks[k + 1].at) : html.length;
+        out.set(m.seq, htmlToPage(html.slice(start, end)));
+      });
+    }
+    return out;
   }
 
   /** Map(seq -> { exists, quality, text, images }) for scan pages 1..count. */
@@ -100,15 +119,14 @@ export function createWikisourceClient({ site, fetchImpl = globalThis.fetch, del
         rvslots: "main",
       });
       const byTitle = new Map((j.query?.pages || []).map((p) => [p.title, p]));
+      const items = [];
       for (const s of seqs) {
         const p = byTitle.get(`Page:${index}/${s}`);
-        if (!p || p.missing) {
-          out.set(s, { exists: false, quality: null, text: "", images: [] });
-          continue;
-        }
-        const rendered = await renderBody(s, index, stripNoinclude(content(p)));
-        out.set(s, { exists: true, quality: p.proofread?.quality ?? null, ...rendered });
+        if (!p || p.missing) out.set(s, { exists: false, quality: null, text: "", images: [] });
+        else items.push({ seq: s, quality: p.proofread?.quality ?? null, body: stripNoinclude(content(p)) });
       }
+      const rendered = await renderBodies(index, items);
+      for (const it of items) out.set(it.seq, { exists: true, quality: it.quality, ...rendered.get(it.seq) });
     }
     return out;
   }

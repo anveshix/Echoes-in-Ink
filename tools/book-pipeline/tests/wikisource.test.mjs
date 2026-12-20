@@ -5,7 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { createWikisourceClient, licenseFromMeta } from "../lib/wikisource.mjs";
-import { runBuild, runVerify, readBookDir } from "../lib/pipeline.mjs";
+import { runBuild, runVerify, readBookDir, politeGet } from "../lib/pipeline.mjs";
 
 // A tiny fake Wikisource: 4-page scan, 2 chapters, 1 Commons plate.
 function fakeApi() {
@@ -29,7 +29,10 @@ function fakeApi() {
     calls.push(Object.fromEntries(params));
     let body;
     if (params.get("action") === "parse") {
-      body = { parse: { text: html[params.get("text")] ?? "<p>?</p>" } };
+      // mimic MediaWiki: render each wrapped page body, keep the wrapper divs
+      const rendered = params.get("text").replace(/<div id="(bp-page-\d+)">\n([\s\S]*?)\n<\/div>/g,
+        (_, id, inner) => `<div id="${id}">${html[inner] ?? "<p>?</p>"}</div>`);
+      body = { parse: { text: `<div class="mw-parser-output">${rendered}</div>` } };
     } else if (params.get("generator") === "allpages") {
       body = {
         query: {
@@ -114,6 +117,7 @@ test("client batches page fetches and reports missing pages", async () => {
   assert.equal(got.get(3).quality, 4);
   const pageQueries = calls.filter((c) => c.titles?.startsWith("Page:"));
   assert.equal(pageQueries.length, 1, "5 pages fit in one batch of 50");
+  assert.equal(calls.filter((c) => c.action === "parse").length, 1, "4 page bodies rendered in one parse call");
   assert.ok(calls.every((c) => c.format === "json"));
 });
 
@@ -136,7 +140,7 @@ test("runBuild writes a complete, verified book folder", async () => {
   const { fetchImpl } = fakeApi();
   const client = createWikisourceClient({ site: "en.wikisource.org", fetchImpl, delayMs: 0 });
   const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "book-"));
-  const result = await runBuild({ source, client, outDir, fetchImpl });
+  const result = await runBuild({ source, client, outDir, fetchImpl, download: { delayMs: 0, baseMs: 0 } });
   assert.deepEqual(result.errors, []);
   assert.ok(fs.existsSync(path.join(outDir, "book.json")));
   assert.ok(fs.existsSync(path.join(outDir, "img/p0002-1.png")));
@@ -148,7 +152,9 @@ test("runBuild writes a complete, verified book folder", async () => {
   assert.equal(ch1.pages[0].printed, "1");
 
   // runVerify re-reads the folder from disk
-  const again = runVerify(outDir);
+  fs.rmSync(path.join(outDir, "coverage-report.md"));
+  const again = runVerify(outDir, { writeReport: true });
+  assert.ok(fs.existsSync(path.join(outDir, "coverage-report.md")), "verify rewrites the report");
   assert.deepEqual(again.errors, []);
   assert.equal(again.stats.pages, 4);
 
@@ -217,4 +223,31 @@ test("client backs off on 429 and maxlag, then succeeds; gives up after maxTries
     fetchImpl: async () => ({ ok: false, status: 429, headers: { get: () => null } }),
   });
   await assert.rejects(stuck.pageCount("A.djvu"), /HTTP 429/);
+});
+
+test("a render that loses a page marker is an error, not a silent skip", async () => {
+  const fetchImpl = async (url, opts = {}) => {
+    const params = opts.body ? new URLSearchParams(opts.body) : new URL(url).searchParams;
+    const body = params.get("action") === "parse"
+      ? { parse: { text: "<p>nothing</p>" } }
+      : { query: { pages: [{ title: "Page:C.djvu/1", revisions: [{ slots: { main: { content: "Some text" } } }] }] } };
+    return { ok: true, status: 200, json: async () => body };
+  };
+  const client = createWikisourceClient({ site: "s", fetchImpl, delayMs: 0 });
+  await assert.rejects(client.fetchPages("C.djvu", 1), /Render lost page 1 of C.djvu/);
+});
+
+test("politeGet retries image downloads on 429 and stops after the last try", async () => {
+  const statuses = [429, 503, 200];
+  let i = 0;
+  const res = await politeGet(async () => ({ ok: statuses[i] === 200, status: statuses[i++], headers: { get: () => null } }), "u", { baseMs: 0, delayMs: 0 });
+  assert.equal(res.status, 200);
+  assert.equal(i, 3);
+  const last = await politeGet(async () => ({ ok: false, status: 429, headers: { get: () => "0" } }), "u", { tries: 2, baseMs: 0, delayMs: 0 });
+  assert.equal(last.status, 429);
+});
+
+test("politeGet with default pacing returns the first good answer", async () => {
+  const res = await politeGet(async () => ({ ok: true, status: 200 }), "u");
+  assert.equal(res.status, 200);
 });

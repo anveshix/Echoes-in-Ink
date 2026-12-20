@@ -35,7 +35,23 @@ export function runVerify(dir, { writeReport = false } = {}) {
   return result;
 }
 
-export async function runBuild({ source, client, outDir, fetchImpl = globalThis.fetch, log = () => {} }) {
+const sleep = (ms) => (ms ? new Promise((r) => setTimeout(r, ms)) : Promise.resolve());
+
+/** GET with polite pacing and back-off on 429/503 (upload.wikimedia.org rate-limits bursts). */
+export async function politeGet(fetchImpl, url, { tries = 6, baseMs = 3000, delayMs = 1000 } = {}) {
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetchImpl(url, { headers: { "User-Agent": "book-pipeline/1.0 (static site build)" } });
+    if ((res.status === 429 || res.status === 503) && attempt < tries) {
+      const after = Number(res.headers?.get?.("retry-after"));
+      await sleep(Number.isFinite(after) && after > 0 ? after * 1000 : baseMs * 2 ** (attempt - 1));
+      continue;
+    }
+    await sleep(delayMs);
+    return res;
+  }
+}
+
+export async function runBuild({ source, client, outDir, fetchImpl = globalThis.fetch, log = () => {}, download = {} }) {
   log(`Reading chapter pages of "${source.wikisource.title}"`);
   const subpages = await client.chapterPages(source.wikisource.title);
   const plan = planChapters(subpages);
@@ -60,7 +76,7 @@ export async function runBuild({ source, client, outDir, fetchImpl = globalThis.
   writeJson(path.join(outDir, "credits.json"), credits);
 
   for (const d of downloads) {
-    const res = await fetchImpl(d.url, { headers: { "User-Agent": "book-pipeline/1.0 (static site build)" } });
+    const res = await politeGet(fetchImpl, d.url, download);
     if (!res.ok) throw new Error(`Image download failed (${res.status}): ${d.url}`);
     const target = path.join(outDir, d.path);
     fs.mkdirSync(path.dirname(target), { recursive: true });
