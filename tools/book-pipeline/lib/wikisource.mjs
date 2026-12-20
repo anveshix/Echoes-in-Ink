@@ -11,31 +11,37 @@ export function licenseFromMeta(meta) {
   return { license: v("LicenseShortName"), licenseUrl: v("LicenseUrl"), artist: v("Artist") };
 }
 
-export function createWikisourceClient({ site, fetchImpl = globalThis.fetch, delayMs = 400, retryBaseMs = 2000, maxTries = 6 }) {
+export function createWikisourceClient({ site, fetchImpl = globalThis.fetch, delayMs = 400, retryBaseMs = 2000, maxTries = 6, timeoutMs = 60000, log = () => {} }) {
   const api = `https://${site}/w/api.php`;
   const sleep = (ms) => (ms ? new Promise((r) => setTimeout(r, ms)) : Promise.resolve());
 
   async function once(params, post) {
     const all = { format: "json", formatversion: "2", maxlag: "5", ...params };
     const body = new URLSearchParams(all);
-    return post
-      ? fetchImpl(api, { method: "POST", headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() })
-      : fetchImpl(`${api}?${body}`, { headers: { "User-Agent": UA } });
+    const signal = AbortSignal.timeout(timeoutMs); // never wait forever on one request
+    try {
+      return await (post
+        ? fetchImpl(api, { method: "POST", headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString(), signal })
+        : fetchImpl(`${api}?${body}`, { headers: { "User-Agent": UA }, signal }));
+    } catch (err) {
+      return { ok: false, status: 0, error: err }; // network error or timeout: retried like 503
+    }
   }
 
   /** One API call, polite: waits between calls, backs off on 429/503/maxlag. */
   async function call(params, { post = false } = {}) {
     for (let attempt = 1; ; attempt++) {
       const res = await once(params, post);
-      const busy = res.status === 429 || res.status === 503;
+      const busy = res.status === 429 || res.status === 503 || res.status === 0;
       const json = busy ? null : res.ok ? await res.json() : null;
       const lag = json?.error?.code === "maxlag";
       if ((busy || lag) && attempt < maxTries) {
+        log(`  Wikisource busy (${res.status || "timeout"}), waiting before try ${attempt + 1}`);
         const after = Number(res.headers?.get?.("retry-after"));
         await sleep(Number.isFinite(after) && after > 0 ? after * 1000 : retryBaseMs * 2 ** (attempt - 1));
         continue;
       }
-      if (!res.ok) throw new Error(`Wikisource API HTTP ${res.status}`);
+      if (!res.ok) throw new Error(`Wikisource API HTTP ${res.status}${res.error ? ` (${res.error.message})` : ""}`);
       if (json.error) throw new Error(`Wikisource API error: ${json.error.info || json.error.code}`);
       await sleep(delayMs);
       return json;
@@ -126,6 +132,7 @@ export function createWikisourceClient({ site, fetchImpl = globalThis.fetch, del
         else items.push({ seq: s, quality: p.proofread?.quality ?? null, body: stripNoinclude(content(p)) });
       }
       const rendered = await renderBodies(index, items);
+      log(`  pages ${seqs[0]}-${seqs[seqs.length - 1]} of ${count} fetched`);
       for (const it of items) out.set(it.seq, { exists: true, quality: it.quality, ...rendered.get(it.seq) });
     }
     return out;
