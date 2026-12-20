@@ -1,0 +1,292 @@
+{
+  "id": "chapter-009",
+  "title": "IX",
+  "pages": [
+    {
+      "id": "pride-and-prejudice-c009-p001",
+      "pageNumber": 1,
+      "paragraphs": [
+        {
+          "id": "c009-p00001",
+          "text": "Elizabeth passed the chief of the night in her sister’s room, and in the morning had the pleasure of being able to send a tolerable answer to the enquiries which she very early received from Mr. Bingley by a housemaid, and some time afterwards from the two elegant ladies who waited on his sisters. In spite of this amendment, however, she requested to have a note sent to Longbourn, desiring her mother to visit Jane, and form her own judgment of her situation. The note was immediately dispatched, and its contents as quickly complied with. Mrs. Bennet, accompanied by her two youngest girls, reached Netherfield soon after the family breakfast.",
+          "sha256": "f65c5730d7f9a1e2554731b3db67784a28ed3ffe203a2c636276428484834f71"
+        },
+        {
+          "id": "c009-p00002",
+          "text": "Had she found Jane in any apparent danger, Mrs. Bennet would have been very miserable; but being satisfied on seeing her that her illness was not alarming, she had no wish of her recovering immediately, as her restoration to health would probably remove her from Netherfield. She would not listen therefore to her daughter’s proposal of being carried home; neither did the apothecary, who arrived about the same time, think it at all advisable. After sitting a little while with Jane, on Miss Bingley’s appearance and invitation, the mother and three daughters all attended her into the breakfast parlour. Bingley met them with hopes that Mrs. Bennet had not found Miss Bennet worse than she expected.",
+          "sha256": "a8687996e5f7345f60172777f2183d8c97799034c04da2617243a9018271941d"
+        },
+        {
+          "id": "c009-p00003",
+          "text": "“Indeed I have, Sir,” was her answer. “She is a great deal too ill to be moved. Mr. Jones says we must not think of moving her. We must trespass a little longer on your kindness.”",
+          "sha256": "54a34a1628b11e3f2d975f2267caab689316cac5e38045d814b6f21fe6ddbaf0"
+        },
+        {
+          "id": "c009-p00004",
+          "text": "“Removed!” cried Bingley. “It must not be thought of. My sister, I am sure, will not hear of her removal.”",
+          "sha256": "c36461af0e5ffabdb0c24c555c1655468a8980c3d189fa927f90f7bce7dc8368"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP-Ch9.JPG",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP-Ch9.JPG",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP-Ch9.JPG",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 9."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c009-p002",
+      "pageNumber": 2,
+      "paragraphs": [
+        {
+          "id": "c009-p00005",
+          "text": "“You may depend upon it, Madam,” said Miss Bingley, with cold civility, “that Miss Bennet shall receive every possible attention while she remains with us.”",
+          "sha256": "08172afb47052802ba1b50a33d485299fd57d1d2811b43e6b9989e3e950e2ab8"
+        },
+        {
+          "id": "c009-p00006",
+          "text": "Mrs. Bennet was profuse in her acknowledgments.",
+          "sha256": "abb02ab8428531ac8877bc33a9b75d6cb786fdadbb40b8ddc2c4362b723ad3f2"
+        },
+        {
+          "id": "c009-p00007",
+          "text": "“I am sure,” she added, “if it was not for such good friends I do not know what would become of her, for she is very ill indeed, and suffers a vast deal, though with the greatest patience in the world, which is always the way with her, for she has, without exception, the sweetest temper I ever met with. I often tell my other girls they are nothing to her. You have a sweet room here, Mr. Bingley, and a charming prospect over that gravel walk. I do not know a place in the country that is equal to Netherfield. You will not think of quitting it in a hurry I hope, though you have but a short lease.”",
+          "sha256": "852b845463c167ced6d44e0014227c197f4cfe89a39804c32e2a806167e3aa04"
+        },
+        {
+          "id": "c009-p00008",
+          "text": "“Whatever I do is done in a hurry,” replied he; “and therefore if I should resolve to quit Netherfield, I should probably be off in five minutes. At present, however, I consider myself as quite fixed here.”",
+          "sha256": "267ee73563f611fda62569c88905eafa33c062d618f149c28e113736d6beb8f1"
+        },
+        {
+          "id": "c009-p00009",
+          "text": "“That is exactly what I should have supposed of you,” said Elizabeth.",
+          "sha256": "e9c1f2f6170848acf47697843a8751b57eb83b6ca91df643e1b4d20d8951e1b9"
+        },
+        {
+          "id": "c009-p00010",
+          "text": "“You begin to comprehend me, do you?” cried he, turning towards her.",
+          "sha256": "10ae8fdcc797cb477c0dafbb0a3dff3c5aed949e771817ea32ac49ef71a28b26"
+        },
+        {
+          "id": "c009-p00011",
+          "text": "“Oh! yes⁠—I understand you perfectly.”",
+          "sha256": "1404b25752e4bf7e86e975e3eb6835981477cd0d6e243db376d7622fb4864287"
+        },
+        {
+          "id": "c009-p00012",
+          "text": "“I wish I might take this for a compliment; but to be so easily seen through I am afraid is pitiful.”",
+          "sha256": "12e693aeb3cb0b857dfa5eae822da99c9ba2c7efe689ddde041677b3eec2b821"
+        },
+        {
+          "id": "c009-p00013",
+          "text": "“That is as it happens. It does not necessarily follow that a deep, intricate character is more or less estimable than such a one as yours.”",
+          "sha256": "79cde0b97e5b68a104e5422632643059caaacd15adae197825741b06f2e7ed4f"
+        },
+        {
+          "id": "c009-p00014",
+          "text": "“Lizzy,” cried her mother, “remember where you are, and do not run on in the wild manner that you are suffered to do at home.”",
+          "sha256": "2c45960348bed71f867a20d9940de06407b559be1c4da8a8d5683037c5a9a4d3"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP-Ch9.JPG",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP-Ch9.JPG",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP-Ch9.JPG",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 9."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c009-p003",
+      "pageNumber": 3,
+      "paragraphs": [
+        {
+          "id": "c009-p00015",
+          "text": "“I did not know before,” continued Bingley immediately, “that you were a studier of character. It must be an amusing study.”",
+          "sha256": "842b5ea5d50e82355f051c7297ee340d4151f08fff7faa577fa5381649c0f1ff"
+        },
+        {
+          "id": "c009-p00016",
+          "text": "“Yes; but intricate characters are the most amusing. They have at least that advantage.”",
+          "sha256": "d323d7cd9a73ebeb8474ba7f10348c374caf820a36267e4aa819ded9ad840dba"
+        },
+        {
+          "id": "c009-p00017",
+          "text": "“The country,” said Darcy, “can in general supply but few subjects for such a study. In a country neighbourhood you move in a very confined and unvarying society.”",
+          "sha256": "b7ef5759eace4d068e969d1caffcb744ca2663f92cb09d1b52fb0fd511a20773"
+        },
+        {
+          "id": "c009-p00018",
+          "text": "“But people themselves alter so much, that there is something new to be observed in them forever.”",
+          "sha256": "516a0efe432ed020509e07dea0a7d318bf9cf319762e7e0feda4a3dd992a10b6"
+        },
+        {
+          "id": "c009-p00019",
+          "text": "“Yes, indeed,” cried Mrs. Bennet, offended by his manner of mentioning a country neighbourhood. “I assure you there is quite as much of that going on in the country as in town.”",
+          "sha256": "fe2fdd96b446ea4c8862e5c368d3e6ac819596e97c7565d0b9a2a6c17525dcfe"
+        },
+        {
+          "id": "c009-p00020",
+          "text": "Everybody was surprised; and Darcy, after looking at her for a moment, turned silently away. Mrs. Bennet, who fancied she had gained a complete victory over him, continued her triumph.",
+          "sha256": "c40e6951d5eafa5c86501ab6fe0c9a64ea5917d841eab1bf1c8847ed0e484fd1"
+        },
+        {
+          "id": "c009-p00021",
+          "text": "“I cannot see that London has any great advantage over the country for my part, except the shops and public places. The country is a vast deal pleasanter, is not it, Mr. Bingley?”",
+          "sha256": "0392cffd6ea9db0b97e17829f51a8dad5b4a51ef0ebbfbcc6e924999c8645ab0"
+        },
+        {
+          "id": "c009-p00022",
+          "text": "“When I am in the country,” he replied, “I never wish to leave it; and when I am in town it is pretty much the same. They have each their advantages, and I can be equally happy in either.”",
+          "sha256": "e3afaa547e39feeebb1ed8dfb037d51d67a95e7af5fca80167ac50d40e6d5f46"
+        },
+        {
+          "id": "c009-p00023",
+          "text": "“Aye⁠—that is because you have the right disposition. But that gentleman,” looking at Darcy, “seemed to think the country was nothing at all.”",
+          "sha256": "6818bd5e142d29bd4d4e2a1c98ba2835946d2dd37e6673f360484c9af0270877"
+        },
+        {
+          "id": "c009-p00024",
+          "text": "“Indeed, Mama, you are mistaken,” said Elizabeth, blushing for her mother. “You quite mistook Mr. Darcy. He only meant that there were not such a variety of people to be met with in the country as in town, which you must acknowledge to be true.”",
+          "sha256": "ba29bf5c4954e9789b6d395bef850d808e3bf5f5eb8158f1b09820f6ac98674f"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP-Ch9.JPG",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP-Ch9.JPG",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP-Ch9.JPG",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 9."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c009-p004",
+      "pageNumber": 4,
+      "paragraphs": [
+        {
+          "id": "c009-p00025",
+          "text": "“Certainly, my dear, nobody said there were; but as to not meeting with many people in this neighbourhood, I believe there are few neighbourhoods larger. I know we dine with four and twenty families.”",
+          "sha256": "49d0d1fa4fd99b41e773b5b712605dcd59da695c3cc1818c7c4f63243b7d7b7d"
+        },
+        {
+          "id": "c009-p00026",
+          "text": "Nothing but concern for Elizabeth could enable Bingley to keep his countenance. His sister was less delicate, and directed her eye towards Mr. Darcy with a very expressive smile. Elizabeth, for the sake of saying something that might turn her mother’s thoughts, now asked her if Charlotte Lucas had been at Longbourn since her coming away.",
+          "sha256": "e8122f7630aed0cb4874ce59e065187f66a522a43321d11d970715de4af17d7a"
+        },
+        {
+          "id": "c009-p00027",
+          "text": "“Yes, she called yesterday with her father. What an agreeable man Sir William is, Mr. Bingley⁠—is not he? so much the man of fashion! so genteel and so easy!⁠—He has always something to say to everybody. That is my idea of good breeding; and those persons who fancy themselves very important and never open their mouths, quite mistake the matter.”",
+          "sha256": "f4aba2cb24fe0344149ce7503447fa80269261267a85ca7fb663132cd09f93d2"
+        },
+        {
+          "id": "c009-p00028",
+          "text": "“Did Charlotte dine with you?”",
+          "sha256": "177f4a0381cd3f57c1def887b20e2b10d5f9ad204b558fa3e41483a306604e86"
+        },
+        {
+          "id": "c009-p00029",
+          "text": "“No, she would go home. I fancy she was wanted about the mince pies. For my part, Mr. Bingley, I always keep servants that can do their own work; my daughters are brought up differently. But everybody is to judge for themselves, and the Lucases are very good sort of girls, I assure you. It is a pity they are not handsome! Not that I think Charlotte so very plain⁠—but then she is our particular friend.”",
+          "sha256": "fbd67fbabc648ca3631fbd39dbb1a56e10dabd64e80353b5d5e1f963adacbbfd"
+        },
+        {
+          "id": "c009-p00030",
+          "text": "“She seems a very pleasant young woman,” said Bingley.",
+          "sha256": "0ecd9b75d9e8cf521c951ccb8ee206250a6b59d456613929fe7cf7e6f3eb4e70"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP-Ch9.JPG",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP-Ch9.JPG",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP-Ch9.JPG",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 9."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c009-p005",
+      "pageNumber": 5,
+      "paragraphs": [
+        {
+          "id": "c009-p00031",
+          "text": "“Oh! dear, yes;⁠—but you must own she is very plain. Lady Lucas herself has often said so, and envied me Jane’s beauty. I do not like to boast of my own child, but to be sure, Jane⁠—one does not often see anybody better looking. It is what everybody says. I do not trust my own partiality. When she was only fifteen, there was a gentleman at my brother Gardiner’s in town, so much in love with her, that my sister-in-law was sure he would make her an offer before we came away. But however he did not. Perhaps he thought her too young. However, he wrote some verses on her, and very pretty they were.”",
+          "sha256": "c45aa10b3e6b6ad7fd38601b3ad5e8f06937f27549abb73bce64750587540b66"
+        },
+        {
+          "id": "c009-p00032",
+          "text": "“And so ended his affection,” said Elizabeth impatiently. “There has been many a one, I fancy, overcome in the same way. I wonder who first discovered the efficacy of poetry in driving away love!”",
+          "sha256": "37739c9c2f8faa1488fcd1251acf05e52e3baeba8e73185f610b90ec6b955606"
+        },
+        {
+          "id": "c009-p00033",
+          "text": "“I have been used to consider poetry as the food of love,” said Darcy.",
+          "sha256": "47d25fad56ef85ab854d28108cb201084cda6b76f1e7917125394176f23f393f"
+        },
+        {
+          "id": "c009-p00034",
+          "text": "“Of a fine, stout, healthy love it may. Everything nourishes what is strong already. But if it be only a slight, thin sort of inclination, I am convinced that one good sonnet will starve it entirely away.”",
+          "sha256": "c814da85a55786ab6521f71cb08ee7be6bdbd0628d3058459925fd4952dd7096"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP-Ch9.JPG",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP-Ch9.JPG",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP-Ch9.JPG",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 9."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c009-p006",
+      "pageNumber": 6,
+      "paragraphs": [
+        {
+          "id": "c009-p00035",
+          "text": "Darcy only smiled; and the general pause which ensued made Elizabeth tremble lest her mother should be exposing herself again. She longed to speak, but could think of nothing to say; and after a short silence Mrs. Bennet began repeating her thanks to Mr. Bingley for his kindness to Jane, with an apology for troubling him also with Lizzy. Mr. Bingley was unaffectedly civil in his answer, and forced his younger sister to be civil also, and say what the occasion required. She performed her part indeed without much graciousness, but Mrs. Bennet was satisfied, and soon afterwards ordered her carriage. Upon this signal, the youngest of her daughters put herself forward. The two girls had been whispering to each other during the whole visit, and the result of it was, that the youngest should tax Mr. Bingley with having promised on his first coming into the country to give a ball at Netherfield.",
+          "sha256": "33476c0b0dc589c3080237beab379bc3ed64b86218122b7af7bd1bdcefa5493d"
+        },
+        {
+          "id": "c009-p00036",
+          "text": "Lydia was a stout, well-grown girl of fifteen, with a fine complexion and good-humoured countenance; a favourite with her mother, whose affection had brought her into public at an early age. She had high animal spirits, and a sort of natural self-consequence, which the attentions of the officers, to whom her uncle’s good dinners and her own easy manners recommended her, had increased into assurance. She was very equal therefore to address Mr. Bingley on the subject of the ball, and abruptly reminded him of his promise; adding, that it would be the most shameful thing in the world if he did not keep it. His answer to this sudden attack was delightful to their mother’s ear.",
+          "sha256": "60d054467f0dade27f7c2c95554f9d6c501d279cdad4eb3d2c2574229f84dc56"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP-Ch9.JPG",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP-Ch9.JPG",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP-Ch9.JPG",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 9."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c009-p007",
+      "pageNumber": 7,
+      "paragraphs": [
+        {
+          "id": "c009-p00037",
+          "text": "“I am perfectly ready, I assure you, to keep my engagement; and when your sister is recovered, you shall if you please name the very day of the ball. But you would not wish to be dancing while she is ill.”",
+          "sha256": "748b0df948121a3cc135b6b818204d20f0e9d2f188639001f358c38b3288a8cd"
+        },
+        {
+          "id": "c009-p00038",
+          "text": "Lydia declared herself satisfied. “Oh! yes⁠—it would be much better to wait till Jane was well, and by that time most likely Captain Carter would be at Meryton again. And when you have given your ball,” she added, “I shall insist on their giving one also. I shall tell Colonel Forster it will be quite a shame if he does not.”",
+          "sha256": "ee13bf40765c468faa60f80138630cb2c3f3626001fb4a291f0332f9f2d45750"
+        },
+        {
+          "id": "c009-p00039",
+          "text": "Mrs. Bennet and her daughters then departed, and Elizabeth returned instantly to Jane, leaving her own and her relations’ behaviour to the remarks of the two ladies and Mr. Darcy; the latter of whom, however, could not be prevailed on to join in their censure of her, in spite of all Miss Bingley’s witticisms on fine eyes.",
+          "sha256": "7f4a91c19d0f2f37ead31748e636b4fb638c5712f4cad5006b1a4d9c7b91bd17"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP-Ch9.JPG",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP-Ch9.JPG",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP-Ch9.JPG",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 9."
+      }
+    }
+  ]
+}

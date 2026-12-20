@@ -24,6 +24,7 @@ import ExportStudioModal from "./components/ExportStudioModal";
 import FlipbookCornerCurl from "./components/FlipbookCornerCurl";
 import FlipbookTurningLeaf from "./components/FlipbookTurningLeaf";
 import { EchoesInInkMark } from "./components/EchoesInInkMark";
+import CanonicalBookReader from "./components/CanonicalBookReader";
 import { FlockCoverPage } from "./components/FlockCoverPage";
 import { FutureBookshelf } from "./components/FutureBookshelf";
 import {
@@ -171,7 +172,8 @@ export default function App() {
   // "cover" = Open-Book Title & Commission Folio Spread (Home Page)
   // "crafting" = Open-Book Illuminator's Progress Spread while Managed Agent crafts the edition
   // "reader" = Open-Book Literary & Plate Spread (matches classic_novels_opening_chapters.mp4)
-  const [viewMode, setViewMode] = useState<"cover" | "commission" | "crafting" | "reader">("cover");
+  const [viewMode, setViewMode] = useState<"cover" | "commission" | "crafting" | "reader" | "canonical">("cover");
+  const [canonicalManifest, setCanonicalManifest] = useState<any>(null);
   const [coverSettleSignal, setCoverSettleSignal] = useState<number>(0);
   const [isPageTurning, setIsPageTurning] = useState<boolean>(false);
   const [isRightFolioFading, setIsRightFolioFading] = useState<boolean>(false);
@@ -1152,6 +1154,9 @@ export default function App() {
 
   return (
     <div style={paletteCssVars} className="archival-paper-surface">
+      {viewMode === "canonical" && canonicalManifest && (
+        <CanonicalBookReader manifest={canonicalManifest} onClose={() => setViewMode("cover")} />
+      )}
       {showGlobalHomeButton && (
         <button
           type="button"
@@ -1212,6 +1217,22 @@ export default function App() {
                 className="stir-nav-link"
               >
                 Reader
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    const response = await fetch("/books/pride-and-prejudice/manifest.json");
+                    if (!response.ok) throw new Error("Book manifest could not be loaded");
+                    setCanonicalManifest(await response.json());
+                    setViewMode("canonical");
+                  } catch (error) {
+                    setStatusNote(error instanceof Error ? error.message : "Book could not be opened");
+                  }
+                }}
+                className="stir-nav-link"
+              >
+                Pride &amp; Prejudice
               </button>
               <button
                 type="button"

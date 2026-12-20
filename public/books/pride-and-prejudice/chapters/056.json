@@ -1,0 +1,534 @@
+{
+  "id": "chapter-056",
+  "title": "LVI",
+  "pages": [
+    {
+      "id": "pride-and-prejudice-c056-p001",
+      "pageNumber": 1,
+      "paragraphs": [
+        {
+          "id": "c056-p00001",
+          "text": "One morning, about a week after Bingley’s engagement with Jane had been formed, as he and the females of the family were sitting together in the dining-room, their attention was suddenly drawn to the window by the sound of a carriage; and they perceived a chaise and four driving up the lawn. It was too early in the morning for visitors, and besides, the equipage did not answer to that of any of their neighbours. The horses were post; and neither the carriage, nor the livery of the servant who preceded it, were familiar to them. As it was certain, however, that somebody was coming, Bingley instantly prevailed on Miss Bennet to avoid the confinement of such an intrusion, and walk away with him into the shrubbery. They both set off, and the conjectures of the remaining three continued, though with little satisfaction, till the door was thrown open, and their visitor entered. It was Lady Catherine de Bourgh.",
+          "sha256": "c8b14addfed5a30a3cd0668f11a919db8a2f224c747131f7859c25dbe9712405"
+        },
+        {
+          "id": "c056-p00002",
+          "text": "They were of course all intending to be surprised; but their astonishment was beyond their expectation; and on the part of Mrs. Bennet and Kitty, though she was perfectly unknown to them, even inferior to what Elizabeth felt.",
+          "sha256": "72e045e6c36f93b30d96ffd2a50202646f55d5df0dfcf99655fbf583fa53fea2"
+        },
+        {
+          "id": "c056-p00003",
+          "text": "She entered the room with an air more than usually ungracious, made no other reply to Elizabeth’s salutation, than a slight inclination of the head, and sat down without saying a word. Elizabeth had mentioned her name to her mother, on her ladyship’s entrance, though no request of introduction had been made.",
+          "sha256": "ffa7a42397d5adfd812cd2c1cd3ea042771f1aabf69a7ffeb6ebf83c1b33d422"
+        },
+        {
+          "id": "c056-p00004",
+          "text": "Mrs. Bennet, all amazement, though flattered by having a guest of such high importance, received her with the utmost politeness. After sitting for a moment in silence, she said very stiffly to Elizabeth⁠—",
+          "sha256": "2671865fd0c961ee6d57dfbeff4801762ceb0d8a1fd164ca0173f9380a5c5ee6"
+        },
+        {
+          "id": "c056-p00005",
+          "text": "“I hope you are well, Miss Bennet. That lady I suppose is your mother.”",
+          "sha256": "a6d3464692c4278aabef51fc91edd5945f30badee619ac44408dcc41bb44e945"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP12.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 56."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c056-p002",
+      "pageNumber": 2,
+      "paragraphs": [
+        {
+          "id": "c056-p00006",
+          "text": "Elizabeth replied very concisely that she was.",
+          "sha256": "e522cb23eab4b57ad09d405813b05c58485e60e7b4fbf509dc38eac5b73d287b"
+        },
+        {
+          "id": "c056-p00007",
+          "text": "“And that I suppose is one of your sisters.”",
+          "sha256": "ccaa2f33b1928bc123f11b0d8c7be160b6d2e7ddf4a36e241984fbc4ee36e824"
+        },
+        {
+          "id": "c056-p00008",
+          "text": "“Yes, madam,” said Mrs. Bennet, delighted to speak to a Lady Catherine. “She is my youngest girl but one. My youngest of all, is lately married, and my eldest is somewhere about the grounds, walking with a young man, who I believe will soon become a part of the family.”",
+          "sha256": "96de631016670d30838ccf94c9f605d9c54f1da02af880a4722754b89e804432"
+        },
+        {
+          "id": "c056-p00009",
+          "text": "“You have a very small park here,” returned Lady Catherine after a short silence.",
+          "sha256": "d354c0f4cbe569666fbbd91056318a5d13abc0a2359f109bb2dbba052f8f11d4"
+        },
+        {
+          "id": "c056-p00010",
+          "text": "“It is nothing in comparison of Rosings, my lady, I dare say; but I assure you it is much larger than Sir William Lucas’s.”",
+          "sha256": "6aac10bf6f94c93b9939394723fac15ce93c7915f88a83d8d45a94588193b03e"
+        },
+        {
+          "id": "c056-p00011",
+          "text": "“This must be a most inconvenient sitting room for the evening, in summer; the windows are full west.”",
+          "sha256": "e20dd0c4ed7b57a355875c4d4bc36bbf6d61c516b6a37a04d4278c1ec7c555bb"
+        },
+        {
+          "id": "c056-p00012",
+          "text": "Mrs. Bennet assured her that they never sat there after dinner; and then added⁠—",
+          "sha256": "6c9760de343165a42edfdb856795cae82675ffa3c428d85d98b264f7232beecf"
+        },
+        {
+          "id": "c056-p00013",
+          "text": "“May I take the liberty of asking your ladyship whether you left Mr. and Mrs. Collins well.”",
+          "sha256": "b670a18bb530934ea4b2895b0e6c3f867272ac06cb3852e97ac98d7115650872"
+        },
+        {
+          "id": "c056-p00014",
+          "text": "“Yes, very well. I saw them the night before last.”",
+          "sha256": "89646e58551c9ddfe2145a32d64cd8ff319e97f90bde030fce0f3d25d7c8cc34"
+        },
+        {
+          "id": "c056-p00015",
+          "text": "Elizabeth now expected that she would produce a letter for her from Charlotte, as it seemed the only probable motive for her calling. But no letter appeared, and she was completely puzzled.",
+          "sha256": "9b7b644e6c278b62e0d5a1cdab1b7b7304c21595fb1627136afe255a4fb5b5c1"
+        },
+        {
+          "id": "c056-p00016",
+          "text": "Mrs. Bennet, with great civility, begged her ladyship to take some refreshment; but Lady Catherine very resolutely, and not very politely, declined eating anything; and then rising up, said to Elizabeth⁠—",
+          "sha256": "5ce77c3e6ed72fead2ad594861119b984ccba194fff0971298a165551d3a8399"
+        },
+        {
+          "id": "c056-p00017",
+          "text": "“Miss Bennet, there seemed to be a prettyish kind of a little wilderness on one side of your lawn. I should be glad to take a turn in it, if you will favour me with your company.”",
+          "sha256": "c36d8784dbde3eaa8102167258d4b21117666d6594f6857192ea8dab4bf2d1d2"
+        },
+        {
+          "id": "c056-p00018",
+          "text": "“Go, my dear,” cried her mother, “and show her ladyship about the different walks. I think she will be pleased with the hermitage.”",
+          "sha256": "58889f54012daba5fff2ae1ffe5a2f10997189a583fb2c88109fcbfbf4769b7a"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP12.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 56."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c056-p003",
+      "pageNumber": 3,
+      "paragraphs": [
+        {
+          "id": "c056-p00019",
+          "text": "Elizabeth obeyed, and running into her own room for her parasol, attended her noble guest downstairs. As they passed through the hall, Lady Catherine opened the doors into the dining-parlour and drawing-room, and pronouncing them, after a short survey, to be decent looking rooms, walked on.",
+          "sha256": "c4883d2270f402f0de58051053f9dda7e4ca2ebc9f1d2e9564c5d9390340d7c2"
+        },
+        {
+          "id": "c056-p00020",
+          "text": "Her carriage remained at the door, and Elizabeth saw that her waiting-woman was in it. They proceeded in silence along the gravel walk that led to the copse; Elizabeth was determined to make no effort for conversation with a woman, who was now more than usually insolent and disagreeable.",
+          "sha256": "a2abb44e29890fc809887d0b1e9ec4771bc569ea1a5707090d6712a0571f4a99"
+        },
+        {
+          "id": "c056-p00021",
+          "text": "“How could I ever think her like her nephew?” said she, as she looked in her face.",
+          "sha256": "8915e3adf3e0f72e0421c45b0e137f0cb026227778679c010a32dcbb71bb63c9"
+        },
+        {
+          "id": "c056-p00022",
+          "text": "As soon as they entered the copse, Lady Catherine began in the following manner:⁠—",
+          "sha256": "825150302cc4c87e6ce48e4497034f67e2ece654e2440557663f70ce056429b2"
+        },
+        {
+          "id": "c056-p00023",
+          "text": "“You can be at no loss, Miss Bennet, to understand the reason of my journey hither. Your own heart, your own conscience, must tell you why I come.”",
+          "sha256": "b644af49aa5fdfd6ef89373c088d9e5de5e7cb13e083fe260a994aaabdc50c19"
+        },
+        {
+          "id": "c056-p00024",
+          "text": "Elizabeth looked with unaffected astonishment.",
+          "sha256": "74fd859ff93895f8ddf7531233593d311e8c4922264a1e31e34ed171431f4290"
+        },
+        {
+          "id": "c056-p00025",
+          "text": "“Indeed, you are mistaken, Madam. I have not been at all able to account for the honour of seeing you here.”",
+          "sha256": "2125e2be79b147bc26103246718673570889176257d59b0f8fb2aab5c22ff881"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP12.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 56."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c056-p004",
+      "pageNumber": 4,
+      "paragraphs": [
+        {
+          "id": "c056-p00026",
+          "text": "“Miss Bennet,” replied her ladyship, in an angry tone, “you ought to know that I am not to be trifled with. But however insincere you may choose to be, you shall not find me so. My character has ever been celebrated for its sincerity and frankness, and in a cause of such moment as this, I shall certainly not depart from it. A report of a most alarming nature reached me two days ago. I was told that not only your sister was on the point of being most advantageously married, but that you, that Miss Elizabeth Bennet, would, in all likelihood, be soon afterwards united to my nephew, my own nephew, Mr. Darcy. Though I know it must be a scandalous falsehood; though I would not injure him so much as to suppose the truth of it possible, I instantly resolved on setting off for this place, that I might make my sentiments known to you.”",
+          "sha256": "fef06c84de923a30b3b7b6146c398e8fc078e64dafc768a66b228322762e0a62"
+        },
+        {
+          "id": "c056-p00027",
+          "text": "“If you believed it impossible to be true,” said Elizabeth, colouring with astonishment and disdain, “I wonder you took the trouble of coming so far. What could your ladyship propose by it?”",
+          "sha256": "b4f6fc3db10c6b49f552098387c1613f437b633e8f621d70cade8e15f8849164"
+        },
+        {
+          "id": "c056-p00028",
+          "text": "“At once to insist upon having such a report universally contradicted.”",
+          "sha256": "2c721f06f359496151f773861a982cd4b9b2419d6d0a29d813a7d1fdca6acd96"
+        },
+        {
+          "id": "c056-p00029",
+          "text": "“Your coming to Longbourn, to see me and my family,” said Elizabeth, coolly, “will be rather a confirmation of it; if, indeed, such a report is in existence.”",
+          "sha256": "55ee86e2e6df242a35f66ab1641396bcfc7d7820333fca4b82059ecde9e5b6cb"
+        },
+        {
+          "id": "c056-p00030",
+          "text": "“If! do you then pretend to be ignorant of it? Has it not been industriously circulated by yourselves? Do you not know that such a report is spread abroad?”",
+          "sha256": "6ee86141c9e9a886ed18e82ee091a3544702b0190fdc4c7b8b02c3c543bf461c"
+        },
+        {
+          "id": "c056-p00031",
+          "text": "“I never heard that it was.”",
+          "sha256": "cf7e717d1936cfc0995683e57fa2562b000f487cdcc915519a0bb33097963199"
+        },
+        {
+          "id": "c056-p00032",
+          "text": "“And can you likewise declare, that there is no foundation for it?”",
+          "sha256": "f4681a2e9855c66d63cd254ee854551a21e4abe92cea1d137378450805ea19d7"
+        },
+        {
+          "id": "c056-p00033",
+          "text": "“I do not pretend to possess equal frankness with your ladyship. You may ask questions, which I shall not choose to answer.”",
+          "sha256": "1405837beb01afe4622feb4ed65bbaeeb42f39c5f099824e25caf385d13607ef"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP12.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 56."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c056-p005",
+      "pageNumber": 5,
+      "paragraphs": [
+        {
+          "id": "c056-p00034",
+          "text": "“This is not to be borne. Miss Bennet, I insist on being satisfied. Has he, has my nephew, made you an offer of marriage?”",
+          "sha256": "bfb6a07daf49b0d7b6b049910cb6e21ceceac3ff483cd68421dedbd609ec2a29"
+        },
+        {
+          "id": "c056-p00035",
+          "text": "“Your ladyship has declared it to be impossible.”",
+          "sha256": "e4894665208a97add47fdb61fb8d2a6261fb542d761686687e74b90e533d3609"
+        },
+        {
+          "id": "c056-p00036",
+          "text": "“It ought to be so; it must be so, while he retains the use of his reason. But your arts and allurements may, in a moment of infatuation, have made him forget what he owes to himself and to all his family. You may have drawn him in.”",
+          "sha256": "c2a969874211b4206231d55cfb1d2fcc8f9c25f91b0ad37520551a6021d09c09"
+        },
+        {
+          "id": "c056-p00037",
+          "text": "“If I have, I shall be the last person to confess it.”",
+          "sha256": "f4ad55d63f814e1b6af9cf5c486a118a64f73beefef6dded2ec3429617d14e97"
+        },
+        {
+          "id": "c056-p00038",
+          "text": "“Miss Bennet, do you know who I am? I have not been accustomed to such language as this. I am almost the nearest relation he has in the world, and am entitled to know all his dearest concerns.”",
+          "sha256": "2988915eb5bd196c459b066b5c03c4933758d602c262244f08c7f669e16b92d0"
+        },
+        {
+          "id": "c056-p00039",
+          "text": "“But you are not entitled to know mine; nor will such behaviour as this, ever induce me to be explicit.”",
+          "sha256": "3c3f80fa1c4ccbea610fe640c24693568b027b7f565dc21389247795e18b5163"
+        },
+        {
+          "id": "c056-p00040",
+          "text": "“Let me be rightly understood. This match, to which you have the presumption to aspire, can never take place. No, never. Mr. Darcy is engaged to my daughter. Now what have you to say?”",
+          "sha256": "553fea227e8a895288f1cb73bdc96501fab2164eeecc5fb054711c8d2b4114d3"
+        },
+        {
+          "id": "c056-p00041",
+          "text": "“Only this; that if he is so, you can have no reason to suppose he will make an offer to me.”",
+          "sha256": "38f5b4d32d6f28154e16caa48c3a03ef329456e98bbdb439fc5191963a38e8cc"
+        },
+        {
+          "id": "c056-p00042",
+          "text": "Lady Catherine hesitated for a moment, and then replied⁠—",
+          "sha256": "c207fd3f5cee5404dda78916874d1aa641ef7a0b6247df042430da27fa9f48da"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP12.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 56."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c056-p006",
+      "pageNumber": 6,
+      "paragraphs": [
+        {
+          "id": "c056-p00043",
+          "text": "“The engagement between them is of a peculiar kind. From their infancy, they have been intended for each other. It was the favourite wish of his mother, as well as of hers. While in their cradles, we planned the union: and now, at the moment when the wishes of both sisters would be accomplished, in their marriage, to be prevented by a young woman of inferior birth, of no importance in the world, and wholly unallied to the family! Do you pay no regard to the wishes of his friends? To his tacit engagement with Miss de Bourgh? Are you lost to every feeling of propriety and delicacy? Have you not heard me say, that from his earliest hours he was destined for his cousin?”",
+          "sha256": "7030d2c0681ba0d1b967f292463838d6f9172f9b31c353aedd8f3ca03832a748"
+        },
+        {
+          "id": "c056-p00044",
+          "text": "“Yes, and I had heard it before. But what is that to me? If there is no other objection to my marrying your nephew, I shall certainly not be kept from it, by knowing that his mother and aunt wished him to marry Miss de Bourgh. You both did as much as you could, in planning the marriage. Its completion depended on others. If Mr. Darcy is neither by honour nor inclination confined to his cousin, why is not he to make another choice? And if I am that choice, why may not I accept him?”",
+          "sha256": "9af8f05bc8bf01c3ceee1b9625516a079960f5392d1b73ebe27b8577e4a2aa7e"
+        },
+        {
+          "id": "c056-p00045",
+          "text": "“Because honour, decorum, prudence, nay, interest, forbid it. Yes, Miss Bennet, interest; for do not expect to be noticed by his family or friends, if you wilfully act against the inclinations of all. You will be censured, slighted, and despised, by everyone connected with him. Your alliance will be a disgrace; your name will never even be mentioned by any of us.”",
+          "sha256": "6271b6203ad004a8e9aff147df44192ecb55065f27c8c73776e1f666f73a134b"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP12.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 56."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c056-p007",
+      "pageNumber": 7,
+      "paragraphs": [
+        {
+          "id": "c056-p00046",
+          "text": "“These are heavy misfortunes,” replied Elizabeth. “But the wife of Mr. Darcy must have such extraordinary sources of happiness necessarily attached to her situation, that she could, upon the whole, have no cause to repine.”",
+          "sha256": "a6393f11c4e0cac6fc2bc697e86a1d2ece90b368e0f3e0b9222ab5fff9a66350"
+        },
+        {
+          "id": "c056-p00047",
+          "text": "“Obstinate, headstrong girl! I am ashamed of you! Is this your gratitude for my attentions to you last spring? Is nothing due to me on that score?",
+          "sha256": "16d94d2638e9cb441ecdd8ed5af87321711ee840501a3d59c9bbaac54c66e815"
+        },
+        {
+          "id": "c056-p00048",
+          "text": "“Let us sit down. You are to understand, Miss Bennet, that I came here with the determined resolution of carrying my purpose; nor will I be dissuaded from it. I have not been used to submit to any person’s whims. I have not been in the habit of brooking disappointment.”",
+          "sha256": "acafac872b524d841bfb2e03aadc09716c67c5b97a65564d7cf5df7f1f0fdaab"
+        },
+        {
+          "id": "c056-p00049",
+          "text": "“That will make your ladyship’s situation at present more pitiable; but it will have no effect on me.”",
+          "sha256": "9f1ad6db8ae9f3f61d3465192b6c06f34df98fc74db1f7df3f72051cc9e25f3b"
+        },
+        {
+          "id": "c056-p00050",
+          "text": "“I will not be interrupted. Hear me in silence. My daughter and my nephew are formed for each other. They are descended on the maternal side, from the same noble line; and, on the father’s, from respectable, honourable, and ancient, though untitled families. Their fortune on both sides is splendid. They are destined for each other by the voice of every member of their respective houses; and what is to divide them? The upstart pretensions of a young woman without family, connections, or fortune. Is this to be endured! But it must not, shall not be. If you were sensible of your own good, you would not wish to quit the sphere, in which you have been brought up.”",
+          "sha256": "8ee68b6fbda993daaa039d161beb9305b7f9f0bc28ddc13960cc86d4cb7a76aa"
+        },
+        {
+          "id": "c056-p00051",
+          "text": "“In marrying your nephew, I should not consider myself as quitting that sphere. He is a gentleman; I am a gentleman’s daughter; so far we are equal.”",
+          "sha256": "8e1654940ca9f3138df7aef7876d8e9227b6d6b2040e4688b6c2268b6f628c7f"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP12.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 56."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c056-p008",
+      "pageNumber": 8,
+      "paragraphs": [
+        {
+          "id": "c056-p00052",
+          "text": "“True. You are a gentleman’s daughter. But who was your mother? Who are your uncles and aunts? Do not imagine me ignorant of their condition.”",
+          "sha256": "666edd106ab70e4009e63bc26c66201bb7a0270ff057f857612b98ccb6868fc8"
+        },
+        {
+          "id": "c056-p00053",
+          "text": "“Whatever my connections may be,” said Elizabeth, “if your nephew does not object to them, they can be nothing to you.”",
+          "sha256": "e99aa5d99269cbadda67bfea451271773178d73afca67a5b3d4002941b3c6b44"
+        },
+        {
+          "id": "c056-p00054",
+          "text": "“Tell me once for all, are you engaged to him?”",
+          "sha256": "3d790a10c19950266104b69a63c0a35e61bd6aa80e8d5f84c3561c15b79f9919"
+        },
+        {
+          "id": "c056-p00055",
+          "text": "Though Elizabeth would not, for the mere purpose of obliging Lady Catherine, have answered this question; she could not but say, after a moment’s deliberation⁠—",
+          "sha256": "ba5fef0e24996ae4ad09225e63d6a5a439bdcaab7e415be803215324ae4e3ac6"
+        },
+        {
+          "id": "c056-p00056",
+          "text": "“I am not.”",
+          "sha256": "248d9d85d7114e95afbd358241436463e8b21515f4a00fbc0a74e860d6aa3e38"
+        },
+        {
+          "id": "c056-p00057",
+          "text": "Lady Catherine seemed pleased.",
+          "sha256": "33f0249ef6c2ea58073fc7396073e170155eeabfb15f6aaa6664977e2fb82007"
+        },
+        {
+          "id": "c056-p00058",
+          "text": "“And will you promise me never to enter into such an engagement?”",
+          "sha256": "df5286237ae47d0ae3e62c4789be64b61500dcfd5876833d0e08f1e981a78fd8"
+        },
+        {
+          "id": "c056-p00059",
+          "text": "“I will make no promise of the kind.”",
+          "sha256": "bd16eebbc093d67b39d99e177851f96392cf997990013ad898ea910448e6e7d0"
+        },
+        {
+          "id": "c056-p00060",
+          "text": "“Miss Bennet, I am shocked and astonished. I expected to find a more reasonable young woman. But do not deceive yourself into a belief that I will ever recede. I shall not go away, till you have given me the assurance I require.”",
+          "sha256": "f5ca63280969568156b0c6129b86414d6e6d8c6e56b6daccab16dc8bef7d8487"
+        },
+        {
+          "id": "c056-p00061",
+          "text": "“And I certainly never shall give it. I am not to be intimidated into anything so wholly unreasonable. Your ladyship wants Mr. Darcy to marry your daughter; but would my giving you the wished-for promise, make their marriage at all more probable? Supposing him to be attached to me, would my refusing to accept his hand, make him wish to bestow it on his cousin? Allow me to say, Lady Catherine, that the arguments with which you have supported this extraordinary application have been as frivolous as the application was ill-judged. You have widely mistaken my character, if you think I can be worked on by such persuasions as these. How far your nephew might approve of your interference in his affairs, I cannot tell; but you have certainly no right to concern yourself in mine. I must beg, therefore, to be importuned no farther on the subject.”",
+          "sha256": "0b8ee1a09197c2620b26812d2c85268ea4a6aaf46b97ba9a39570721ae693c56"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP12.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 56."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c056-p009",
+      "pageNumber": 9,
+      "paragraphs": [
+        {
+          "id": "c056-p00062",
+          "text": "“Not so hasty, if you please. I have by no means done. To all the objections I have already urged, I have still another to add. I am no stranger to the particulars of your youngest sister’s infamous elopement. I know it all; that the young man’s marrying her, was a patched-up business, at the expense of your father and uncle. And is such a girl to be my nephew’s sister? Is her husband, is the son of his late father’s steward, to be his brother? Heaven and earth!⁠—of what are you thinking? Are the shades of Pemberley to be thus polluted?”",
+          "sha256": "da92a48ca31d8b5b965afa90343067a4deb28436ce05579f591a2a9b6cfc1c89"
+        },
+        {
+          "id": "c056-p00063",
+          "text": "“You can now have nothing farther to say,” she resentfully answered. “You have insulted me, in every possible method. I must beg to return to the house.”",
+          "sha256": "3a7ad41ba5f2df941b182bcbdc15d1247bd4d3545c1818e52b210aca5ad6c18c"
+        },
+        {
+          "id": "c056-p00064",
+          "text": "And she rose as she spoke. Lady Catherine rose also, and they turned back. Her ladyship was highly incensed.",
+          "sha256": "5dfb519b053379259f5b0951bf9ebe98e03f17b182c9b13576e3127d5a020547"
+        },
+        {
+          "id": "c056-p00065",
+          "text": "“You have no regard, then, for the honour and credit of my nephew! Unfeeling, selfish girl! Do you not consider that a connection with you must disgrace him in the eyes of everybody?”",
+          "sha256": "08f476eaeb44fd280211c170d8b5f82b6998097aff97a1775c06adc7465efe43"
+        },
+        {
+          "id": "c056-p00066",
+          "text": "“Lady Catherine, I have nothing further to say. You know my sentiments.”",
+          "sha256": "4948d17d86a8eec030755f51e175b55947a7ccd3142cd451a828a97a256abf05"
+        },
+        {
+          "id": "c056-p00067",
+          "text": "“You are then resolved to have him?”",
+          "sha256": "9d7a275afd329cf5b6b71ab0963476f825fae7f40accaf9a4792fd9ee3f7feff"
+        },
+        {
+          "id": "c056-p00068",
+          "text": "“I have said no such thing. I am only resolved to act in that manner which will, in my own opinion, constitute my happiness, without reference to you, or to any person so wholly unconnected with me.”",
+          "sha256": "82f5f787d59aad9af236933b3835cc6edac952f673ac6d1be582425ebf17c4fc"
+        },
+        {
+          "id": "c056-p00069",
+          "text": "“It is well. You refuse, then, to oblige me. You refuse to obey the claims of duty, honour, and gratitude. You are determined to ruin him in the opinion of all his friends, and make him the contempt of the world.”",
+          "sha256": "4dcc8c57a7a9840a66b1678ca96bc9ba3f1ff9e2d941016b271c54e294cd73dc"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP12.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 56."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c056-p010",
+      "pageNumber": 10,
+      "paragraphs": [
+        {
+          "id": "c056-p00070",
+          "text": "“Neither duty, nor honour, nor gratitude,” replied Elizabeth, “have any possible claim on me, in the present instance. No principle of either, would be violated by my marriage with Mr. Darcy. And with regard to the resentment of his family, or the indignation of the world, if the former were excited by his marrying me, it would not give me one moment’s concern⁠—and the world in general would have too much sense to join in the scorn.”",
+          "sha256": "449cc64ff448b3b1b53b8a4bdd809fd0b465502f93e774ec7d7188aa638298d3"
+        },
+        {
+          "id": "c056-p00071",
+          "text": "“And this is your real opinion! This is your final resolve! Very well. I shall now know how to act. Do not imagine, Miss Bennet, that your ambition will ever be gratified. I came to try you. I hoped to find you reasonable; but depend upon it I will carry my point.”",
+          "sha256": "b2eaa6382d14a18aa263ff230df4ecee2b04ad5a57777bb1314d4769925b0928"
+        },
+        {
+          "id": "c056-p00072",
+          "text": "In this manner Lady Catherine talked on, till they were at the door of the carriage, when turning hastily round, she added⁠—",
+          "sha256": "ce1385c08b90a57debbb19a6ad3ba35810686f621c733d1de2027f37e80b3157"
+        },
+        {
+          "id": "c056-p00073",
+          "text": "“I take no leave of you, Miss Bennet. I send no compliments to your mother. You deserve no such attention. I am most seriously displeased.”",
+          "sha256": "b7cb47f16f40ebaaf095859cecbb886b208f9bc0e524b5f60215acf250f369a8"
+        },
+        {
+          "id": "c056-p00074",
+          "text": "Elizabeth made no answer; and without attempting to persuade her ladyship to return into the house, walked quietly into it herself. She heard the carriage drive away as she proceeded upstairs. Her mother impatiently met her at the door of the dressing-room, to ask why Lady Catherine would not come in again and rest herself.",
+          "sha256": "9ba1226a8fc18ed6c4b59e19dab25ea730b6ea645960fea627962f723aa5cc56"
+        },
+        {
+          "id": "c056-p00075",
+          "text": "“She did not choose it,” said her daughter, “she would go.”",
+          "sha256": "5cc5e6fe9ab76d0a76ac21a981e37ca2f7f2eba806ebc628a4a41c7e603d8752"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP12.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 56."
+      }
+    },
+    {
+      "id": "pride-and-prejudice-c056-p011",
+      "pageNumber": 11,
+      "paragraphs": [
+        {
+          "id": "c056-p00076",
+          "text": "“She is a very fine-looking woman! and her calling here was prodigiously civil! for she only came, I suppose, to tell us the Collinses were well. She is on her road somewhere, I dare say, and so passing through Meryton, thought she might as well call on you. I suppose she had nothing particular to say to you, Lizzy?”",
+          "sha256": "3aa274de4f17d872fbd64c15748f2105b36b73ddba42fb6a2650bd35e97ff365"
+        },
+        {
+          "id": "c056-p00077",
+          "text": "Elizabeth was forced to give into a little falsehood here; for to acknowledge the substance of their conversation was impossible.",
+          "sha256": "69e8805bbdad5fd12dead0a13b60d1f337ec3e532d4254a1a244f6e4d72db5ea"
+        }
+      ],
+      "illustration": {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Thomson-PP12.jpg",
+        "fallback": "decorative-placeholder",
+        "attribution": "Hugh Thomson (1860–1920), 1894; public domain in the United States. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomson-PP12.jpg",
+        "alt": "Victorian scene illustration from the 1894 Pride and Prejudice edition, selected for chapter 56."
+      }
+    }
+  ]
+}
