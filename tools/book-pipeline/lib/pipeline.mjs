@@ -43,10 +43,15 @@ export function runVerify(dir, { writeReport = false } = {}) {
 const sleep = (ms) => (ms ? new Promise((r) => setTimeout(r, ms)) : Promise.resolve());
 
 /** GET with polite pacing and back-off on 429/503 (upload.wikimedia.org rate-limits bursts). */
-export async function politeGet(fetchImpl, url, { tries = 6, baseMs = 3000, delayMs = 1000 } = {}) {
+export async function politeGet(fetchImpl, url, { tries = 6, baseMs = 3000, delayMs = 1000, timeoutMs = 60000 } = {}) {
   for (let attempt = 1; ; attempt++) {
-    const res = await fetchImpl(url, { headers: { "User-Agent": "book-pipeline/1.0 (static site build)" } });
-    if ((res.status === 429 || res.status === 503) && attempt < tries) {
+    let res;
+    try {
+      res = await fetchImpl(url, { headers: { "User-Agent": "book-pipeline/1.0 (static site build)" }, signal: AbortSignal.timeout(timeoutMs) });
+    } catch (err) {
+      res = { ok: false, status: 0, error: err };
+    }
+    if ((res.status === 429 || res.status === 503 || res.status === 0) && attempt < tries) {
       const after = Number(res.headers?.get?.("retry-after"));
       await sleep(Number.isFinite(after) && after > 0 ? after * 1000 : baseMs * 2 ** (attempt - 1));
       continue;
@@ -88,10 +93,11 @@ export async function runBuild({ source, client, outDir, fetchImpl = globalThis.
     if (fs.existsSync(path.join(outDir, d.path))) continue;
     fetchedCount++;
     const res = await politeGet(fetchImpl, d.url, download);
-    if (!res.ok) throw new Error(`Image download failed (${res.status}): ${d.url}`);
+    if (!res.ok) throw new Error(`Image download failed (${res.status || res.error?.message}): ${d.url}`);
     const target = path.join(outDir, d.path);
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, Buffer.from(await res.arrayBuffer()));
+    if (fetchedCount % 10 === 0) log(`  ${fetchedCount} images downloaded`);
   }
 
   log(`Images: ${downloads.length} total, ${fetchedCount} downloaded this run`);

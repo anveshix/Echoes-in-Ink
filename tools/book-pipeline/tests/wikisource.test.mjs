@@ -269,3 +269,19 @@ test("runBuild resumes: keeps downloaded images, removes stale files, fetches on
   assert.equal(fs.existsSync(path.join(outDir, "img/old.png")), false);
   assert.ok(logs.some((l) => /Images: 1 total, 0 downloaded this run/.test(l)));
 });
+
+test("network errors and timeouts are retried, then reported", async () => {
+  let n = 0;
+  const client = createWikisourceClient({
+    site: "s", delayMs: 0, retryBaseMs: 0, maxTries: 3,
+    fetchImpl: async () => { n++; if (n < 3) throw new Error("socket hang up"); return { ok: true, status: 200, json: async () => ({ query: { pages: [{ imageinfo: [{ pagecount: 2 }] }] } }) }; },
+  });
+  assert.equal((await client.pageCount("A.djvu")).pages, 2);
+  const dead = createWikisourceClient({ site: "s", delayMs: 0, retryBaseMs: 0, maxTries: 2, fetchImpl: async () => { throw new Error("timed out"); } });
+  await assert.rejects(dead.pageCount("A.djvu"), /HTTP 0 \(timed out\)/);
+  let m = 0;
+  const res = await politeGet(async () => { m++; if (m === 1) throw new Error("reset"); return { ok: true, status: 200 }; }, "u", { baseMs: 0, delayMs: 0 });
+  assert.equal(res.status, 200);
+  const gone = await politeGet(async () => { throw new Error("reset"); }, "u", { tries: 1, delayMs: 0 });
+  assert.equal(gone.status, 0);
+});
