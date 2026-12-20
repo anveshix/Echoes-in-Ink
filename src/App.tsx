@@ -22,6 +22,19 @@ import { AgentLogEntry, Storybook, StorybookPalette } from "./types";
 import ExportStudioModal from "./components/ExportStudioModal";
 import FlipbookCornerCurl from "./components/FlipbookCornerCurl";
 import FlipbookTurningLeaf from "./components/FlipbookTurningLeaf";
+import { EchoesInInkMark } from "./components/EchoesInInkMark";
+import { StirCoverPage } from "./components/StirCoverPage";
+import { FutureBookshelf } from "./components/FutureBookshelf";
+import {
+  type AddShelfBookInput,
+  type ShelfBook,
+  buildInitialShelfBooks,
+  createShelfBook,
+  loadPersistedShelfState,
+  moveShelfBook,
+  savePersistedShelfState,
+  shelfBookToStorybook,
+} from "./data/bookshelf";
 import {
   FLIP_DURATION_MS,
   type FlipDirection,
@@ -179,7 +192,39 @@ export default function App() {
   const [library, setLibrary] = useState<Storybook[]>(() =>
     ALL_CLASSIC_STORYBOOKS.map(ensureBookTimeline)
   );
+  const [shelfBooks, setShelfBooks] = useState<ShelfBook[]>(() => {
+    const initial = buildInitialShelfBooks(ALL_CLASSIC_STORYBOOKS);
+    const saved = loadPersistedShelfState();
+    if (!saved) return initial;
+
+    const mergedMap = new Map<string, ShelfBook>();
+    for (const book of initial) {
+      const ov = saved.overrides?.[book.id];
+      mergedMap.set(book.id, ov ? { ...book, ...ov } : book);
+    }
+    for (const custom of saved.customBooks || []) {
+      mergedMap.set(custom.id, custom);
+    }
+
+    const ordered: ShelfBook[] = [];
+    for (const id of saved.order || []) {
+      const found = mergedMap.get(id);
+      if (found) {
+        ordered.push(found);
+        mergedMap.delete(id);
+      }
+    }
+    for (const rest of mergedMap.values()) {
+      ordered.push(rest);
+    }
+    return ordered;
+  });
+  const [addBookModalOpen, setAddBookModalOpen] = useState<boolean>(false);
   const [currentPageIdx, setCurrentPageIdx] = useState<number>(0);
+
+  useEffect(() => {
+    savePersistedShelfState(shelfBooks);
+  }, [shelfBooks]);
   // activeLineIdx: -1 = pre-speech (all turns on folio in state-future 38% ink),
   // 0..N-1 = currently spoken turn in state-active 100% ink,
   // 999 = post-speech on folio (all turns on folio settled into state-past 50% ink)
@@ -745,6 +790,47 @@ export default function App() {
     }, 650);
   };
 
+  const scrollToCoverSection = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const handleAddShelfBook = (input: AddShelfBookInput) => {
+    const created = createShelfBook(input);
+    setShelfBooks((prev) => [created, ...prev]);
+  };
+
+  const handleUpdateShelfBook = (
+    bookId: string,
+    patch: Partial<Pick<ShelfBook, "status" | "rating" | "review">>
+  ) => {
+    setShelfBooks((prev) =>
+      prev.map((b) => (b.id === bookId ? { ...b, ...patch } : b))
+    );
+  };
+
+  const handleMoveShelfBook = (bookId: string, direction: -1 | 1) => {
+    setShelfBooks((prev) => moveShelfBook(prev, bookId, direction));
+  };
+
+  const handleRemoveShelfBook = (bookId: string) => {
+    setShelfBooks((prev) => prev.filter((b) => b.id !== bookId));
+  };
+
+  const handleOpenShelfBook = (book: ShelfBook) => {
+    if (book.classicBookId) {
+      const found = library.find((item) => item.id === book.classicBookId);
+      if (found) {
+        handleOpenExistingBook(found, true);
+        return;
+      }
+    }
+    const playable = shelfBookToStorybook(book, INITIAL_SHOWCASE_STORYBOOK);
+    handleOpenExistingBook(playable, false);
+  };
+
   // Toggle Pause / Resume Narration
   const handleToggleNarration = () => {
     const masterEl = getMasterAudioEl();
@@ -1011,62 +1097,96 @@ export default function App() {
           spine geometry as the finished agent output (zero pills or boxes)
           ==================================================================== */}
       {viewMode === "cover" && (
-        <div className="austen-spread-viewport">
+        <div className="echoes-home-wrapper">
+          <StirCoverPage
+            bookCount={shelfBooks.length}
+            onBrowseShelf={() => scrollToCoverSection("bookshelf")}
+            onOpenReader={() =>
+              handleOpenExistingBook(INITIAL_SHOWCASE_STORYBOOK, true)
+            }
+            onOpenCommission={() => scrollToCoverSection("commission")}
+            onOpenAddBook={() => setAddBookModalOpen(true)}
+          />
+
+          <FutureBookshelf
+            books={shelfBooks}
+            addModalOpen={addBookModalOpen}
+            onOpenAddModal={() => setAddBookModalOpen(true)}
+            onCloseAddModal={() => setAddBookModalOpen(false)}
+            onAddBook={handleAddShelfBook}
+            onUpdateBook={handleUpdateShelfBook}
+            onMoveBook={handleMoveShelfBook}
+            onRemoveBook={handleRemoveShelfBook}
+            onOpenBookInReader={handleOpenShelfBook}
+          />
+
           <div
-            className={`austen-open-book is-flipbook stack-left-1 stack-right-4 ${
-              isPageTurning ? "folio-page-turning" : ""
-            }`}
+            id="commission"
+            className="austen-spread-viewport folio-commission-anchor"
           >
-            {/* ==============================================================
-                VERSO (LEFT PAGE): FINE-PRESS TITLE PAGE & TABLE OF CONTENTS
-                (Typography ladder from render_title_card in render_audiobook_video.py)
-                ============================================================== */}
-            <div className="austen-left-page">
-              <div className="austen-running-bar">
-                <span>THE FOLIO &amp; VOICE PRESS</span>
-                <span>MMXXVI</span>
-              </div>
+            <div
+              className={`austen-open-book is-flipbook stack-left-1 stack-right-4 ${
+                isPageTurning ? "folio-page-turning" : ""
+              }`}
+            >
+              {/* ==============================================================
+                  VERSO (LEFT PAGE): FINE-PRESS TITLE PAGE & TABLE OF CONTENTS
+                  (Typography ladder from render_title_card in render_audiobook_video.py)
+                  ============================================================== */}
+              <div className="austen-left-page">
+                <div className="austen-running-bar">
+                  <span>ECHOES IN INK PRESS</span>
+                  <span>MMXXVI</span>
+                </div>
 
-              <div className="folio-title-verso">
-                <div className="folio-title-block">
-                  <div
-                    style={{
-                      fontFamily: "var(--font-cinzel)",
-                      fontSize: "15px",
-                      letterSpacing: "0.153em",
-                      color: "var(--folio-accent)",
-                      textTransform: "uppercase",
-                      marginBottom: "12px",
-                    }}
-                  >
-                    AN ILLUSTRATED AUDIOBOOK LIBRARY
-                  </div>
+                <div className="folio-title-verso">
+                  <div className="folio-title-block">
+                    <div
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "10px",
+                        fontFamily: "var(--font-cinzel)",
+                        fontSize: "15px",
+                        letterSpacing: "0.153em",
+                        color: "var(--folio-accent)",
+                        textTransform: "uppercase",
+                        marginBottom: "12px",
+                      }}
+                    >
+                      <EchoesInInkMark
+                        size={24}
+                        inkColor="var(--folio-ink)"
+                        accentColor="#e9aa00"
+                      />
+                      <span>AN ILLUSTRATED AUDIOBOOK LIBRARY</span>
+                    </div>
 
-                  <h1
-                    style={{
-                      fontFamily: "var(--font-cormorant)",
-                      fontSize: "clamp(42px, 3.6vw, 62px)",
-                      fontWeight: 500,
-                      color: "var(--folio-ink)",
-                      margin: "0 0 12px 0",
-                      lineHeight: 1.06,
-                    }}
-                  >
-                    Folio &amp; Voice
-                  </h1>
+                    <h2
+                      style={{
+                        fontFamily: "var(--font-cormorant)",
+                        fontSize: "clamp(42px, 3.6vw, 62px)",
+                        fontWeight: 500,
+                        color: "var(--folio-ink)",
+                        margin: "0 0 12px 0",
+                        lineHeight: 1.06,
+                      }}
+                    >
+                      Echoes in Ink
+                    </h2>
 
-                  <div
-                    style={{
-                      fontFamily: "var(--font-cinzel)",
-                      fontSize: "15px",
-                      letterSpacing: "0.12em",
-                      color: "var(--folio-muted)",
-                      textTransform: "uppercase",
-                      whiteSpace: "pre",
-                    }}
-                  >
-                    ILLUSTRATED  ·  VOICED  ·  SCORED  ·  FLIPBOOK
-                  </div>
+                    <div
+                      style={{
+                        fontFamily: "var(--font-cinzel)",
+                        fontSize: "15px",
+                        letterSpacing: "0.12em",
+                        color: "var(--folio-muted)",
+                        textTransform: "uppercase",
+                        whiteSpace: "pre",
+                      }}
+                    >
+                      ILLUSTRATED  ·  VOICED  ·  SCORED  ·  FLIPBOOK
+                    </div>
 
                   {/* Fine-Press Diamond Rule (y=282 in render_title_card) */}
                   <div className="folio-diamond-rule">
@@ -1309,6 +1429,14 @@ export default function App() {
               >
                 EXPORT STUDIO (EPUB3 · MP4)
               </button>
+              <span>·</span>
+              <button
+                type="button"
+                onClick={() => scrollToCoverSection("bookshelf")}
+                className="austen-margin-link"
+              >
+                &uarr; BACK TO BOOKSHELF
+              </button>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
               <button
@@ -1319,6 +1447,7 @@ export default function App() {
                 OPEN &amp; AUTO-NARRATE PRIDE AND PREJUDICE (1813) &rarr;
               </button>
             </div>
+          </div>
           </div>
         </div>
       )}
@@ -1981,8 +2110,14 @@ export default function App() {
                 type="button"
                 onClick={handleCloseBookToCover}
                 className="austen-margin-link"
+                style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
               >
-                &larr; CONTENTS &amp; COMMISSION
+                <EchoesInInkMark
+                  size={15}
+                  inkColor="currentColor"
+                  accentColor="#e9aa00"
+                />
+                <span>&larr; ECHOES IN INK · SHELF</span>
               </button>
               <span>·</span>
               <button

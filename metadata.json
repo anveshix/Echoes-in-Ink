@@ -1,6 +1,6 @@
 {
-  "name": "Folio & Voice — Living Storybooks",
-  "description": "An illustrated flipbook and dramatized classic audiobook studio with living animated scenes, multi-voice narration, and EPUB3/MP4 export.",
+  "name": "Echoes in Ink",
+  "description": "An interactive illustrated flipbook studio, stir-the-ink cover experience, and future skills & classic audiobook library with multi-voice narration and EPUB3/MP4 export.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
