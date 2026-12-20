@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { libraryShelfBooks, loadLibraryBook } from "./utils/bookLoader";
 import {
   ALL_CLASSIC_STORYBOOKS,
   EDITION_PALETTES,
@@ -194,7 +195,7 @@ export default function App() {
     ALL_CLASSIC_STORYBOOKS.map(ensureBookTimeline)
   );
   const [shelfBooks, setShelfBooks] = useState<ShelfBook[]>(() => {
-    const initial = buildInitialShelfBooks(ALL_CLASSIC_STORYBOOKS);
+    const initial = [...buildInitialShelfBooks(ALL_CLASSIC_STORYBOOKS), ...libraryShelfBooks()];
     const saved = loadPersistedShelfState();
     if (!saved) return initial;
 
@@ -862,6 +863,16 @@ export default function App() {
   };
 
   const handleOpenShelfBook = (book: ShelfBook) => {
+    if (book.libraryBookId) {
+      // Complete public-domain edition, page by page (public/books/<id>/)
+      loadLibraryBook(book.libraryBookId)
+        .then((full) => handleOpenExistingBook(full, false))
+        .catch((err) => {
+          console.error(err);
+          window.alert(`Could not open this book (पुस्तक नहीं खुली): ${err?.message || err}`);
+        });
+      return;
+    }
     if (book.classicBookId) {
       const found = library.find((item) => item.id === book.classicBookId);
       if (found) {
