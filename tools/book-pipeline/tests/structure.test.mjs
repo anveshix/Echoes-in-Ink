@@ -107,3 +107,11 @@ test("buildPages classifies every scan page and assigns chapters", () => {
   assert.equal(pages[2].images[0].file, "P1.png");
   assert.equal(pages[2].quality, 4);
 });
+
+test("planChapters names the main page's own pages 'Opening pages'", () => {
+  const plan = planChapters([
+    { title: "Book", wikitext: '{{header|title=Book}}<pages index="B.djvu" from=3 to=6 />' },
+    { title: "Book/Chapter 1", wikitext: '{{header|section=Chapter 1}}<pages index="B.djvu" from=7 to=9 />' },
+  ]);
+  assert.deepEqual(plan.chapters.map((c) => c.title), ["Opening pages", "Chapter 1"]);
+});

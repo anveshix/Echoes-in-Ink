@@ -70,3 +70,8 @@ test("htmlToPage decodes percent-encoded file names into title form", () => {
   const p = htmlToPage('<a href="/wiki/File:Alice%27s_plate_%28x%29.png" class="mw-file-description"><img></a>');
   assert.equal(p.images[0].file, "Alice's plate (x).png");
 });
+
+test("htmlToPage keeps poem lines single-spaced", () => {
+  const html = '<div class="poem"><p>Thus grew the tale of Wonderland:<br>\nThus slowly, one by one,<br />\n</p><p>Alice! a childish story take,</p></div>';
+  assert.equal(htmlToPage(html).text, "Thus grew the tale of Wonderland:\nThus slowly, one by one,\n\nAlice! a childish story take,");
+});

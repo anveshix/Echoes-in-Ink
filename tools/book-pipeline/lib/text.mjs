@@ -83,7 +83,8 @@ export function htmlToPage(html) {
   });
 
   h = h
-    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/\s*\n\s*/g, " ") // raw newlines in HTML are only spaces (poems use <br>)
+    .replace(/<br\s*\/?>\s*/gi, "\n")
     .replace(/<\/(p|div|h[1-6]|li|blockquote|table|tr)>/gi, "\n\n")
     .replace(/<(p|div|h[1-6]|li|blockquote|table|tr)(\s[^>]*)?>/gi, "\n\n")
     .replace(/<[^>]+>/g, "");

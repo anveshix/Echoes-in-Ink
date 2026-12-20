@@ -39,7 +39,8 @@ export function planChapters(subpages) {
     if (!tags.length) continue;
     const from = Math.min(...tags.map((t) => t.from));
     const to = Math.max(...tags.map((t) => t.to));
-    const title = headerSection(sp.wikitext) || String(sp.title).split("/").pop();
+    const isMain = !String(sp.title).includes("/");
+    const title = headerSection(sp.wikitext) || (isMain ? "Opening pages" : String(sp.title).split("/").pop());
     found.push({ index: tags[0].index, indexes: tags.map((t) => t.index), title, source: sp.title, from, to });
   }
   if (!found.length) throw new Error("planChapters: no <pages> tags found in any chapter page");
