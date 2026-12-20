@@ -198,3 +198,23 @@ test("client follows continuation, skips files without info, and leaves empty pa
     /No page count/,
   );
 });
+
+test("client backs off on 429 and maxlag, then succeeds; gives up after maxTries", async () => {
+  const seen = [];
+  const replies = [
+    { ok: false, status: 429, headers: { get: () => "0" } },
+    { ok: true, status: 200, json: async () => ({ error: { code: "maxlag", info: "lag" } }) },
+    { ok: true, status: 200, json: async () => ({ query: { pages: [{ imageinfo: [{ pagecount: 7 }] }] } }) },
+  ];
+  const client = createWikisourceClient({
+    site: "s", delayMs: 0, retryBaseMs: 0,
+    fetchImpl: async () => { const r = replies[seen.length]; seen.push(r.status); return r; },
+  });
+  assert.deepEqual(await client.pageCount("A.djvu"), { pages: 7, scanUrl: "" });
+  assert.deepEqual(seen, [429, 200, 200]);
+  const stuck = createWikisourceClient({
+    site: "s", delayMs: 0, retryBaseMs: 0, maxTries: 2,
+    fetchImpl: async () => ({ ok: false, status: 429, headers: { get: () => null } }),
+  });
+  await assert.rejects(stuck.pageCount("A.djvu"), /HTTP 429/);
+});

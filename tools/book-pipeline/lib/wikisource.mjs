@@ -10,21 +10,35 @@ export function licenseFromMeta(meta) {
   return { license: v("LicenseShortName"), licenseUrl: v("LicenseUrl"), artist: v("Artist") };
 }
 
-export function createWikisourceClient({ site, fetchImpl = globalThis.fetch, delayMs = 150 }) {
+export function createWikisourceClient({ site, fetchImpl = globalThis.fetch, delayMs = 400, retryBaseMs = 2000, maxTries = 6 }) {
   const api = `https://${site}/w/api.php`;
   const sleep = (ms) => (ms ? new Promise((r) => setTimeout(r, ms)) : Promise.resolve());
 
-  async function call(params, { post = false } = {}) {
+  async function once(params, post) {
     const all = { format: "json", formatversion: "2", maxlag: "5", ...params };
     const body = new URLSearchParams(all);
-    const res = post
-      ? await fetchImpl(api, { method: "POST", headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() })
-      : await fetchImpl(`${api}?${body}`, { headers: { "User-Agent": UA } });
-    if (!res.ok) throw new Error(`Wikisource API HTTP ${res.status}`);
-    const json = await res.json();
-    if (json.error) throw new Error(`Wikisource API error: ${json.error.info || json.error.code}`);
-    await sleep(delayMs);
-    return json;
+    return post
+      ? fetchImpl(api, { method: "POST", headers: { "User-Agent": UA, "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() })
+      : fetchImpl(`${api}?${body}`, { headers: { "User-Agent": UA } });
+  }
+
+  /** One API call, polite: waits between calls, backs off on 429/503/maxlag. */
+  async function call(params, { post = false } = {}) {
+    for (let attempt = 1; ; attempt++) {
+      const res = await once(params, post);
+      const busy = res.status === 429 || res.status === 503;
+      const json = busy ? null : res.ok ? await res.json() : null;
+      const lag = json?.error?.code === "maxlag";
+      if ((busy || lag) && attempt < maxTries) {
+        const after = Number(res.headers?.get?.("retry-after"));
+        await sleep(Number.isFinite(after) && after > 0 ? after * 1000 : retryBaseMs * 2 ** (attempt - 1));
+        continue;
+      }
+      if (!res.ok) throw new Error(`Wikisource API HTTP ${res.status}`);
+      if (json.error) throw new Error(`Wikisource API error: ${json.error.info || json.error.code}`);
+      await sleep(delayMs);
+      return json;
+    }
   }
 
   const content = (p) => p?.revisions?.[0]?.slots?.main?.content ?? p?.revisions?.[0]?.content ?? "";
