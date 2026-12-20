@@ -1,0 +1,159 @@
+{
+  "id": "alice-1866",
+  "title": "Alice's Adventures in Wonderland",
+  "author": "Lewis Carroll",
+  "illustrator": "John Tenniel",
+  "lang": "en",
+  "year": "1865",
+  "edition": {
+    "label": "Macmillan, London, 1866 (Wikisource scan)",
+    "scan": "Lewis Carroll - Alice's Adventures in Wonderland.djvu",
+    "scanUrl": "https://commons.wikimedia.org/wiki/File:Lewis_Carroll_-_Alice%27s_Adventures_in_Wonderland.djvu",
+    "pages": 228
+  },
+  "pagination": "original",
+  "textSha256": "4bafc2670854f76b589c6322866a566109ceda62102bc389d0c45dc9bf97aa1c",
+  "charCount": 146172,
+  "wordCount": 27875,
+  "chapters": [
+    {
+      "n": 0,
+      "title": "Front matter",
+      "file": "chapters/00.json",
+      "firstSeq": 1,
+      "lastSeq": 11,
+      "pageCount": 11,
+      "plate": "img/p0010-1.png"
+    },
+    {
+      "n": 1,
+      "title": "Alice's Adventures in Wonderland (1866)",
+      "file": "chapters/01.json",
+      "firstSeq": 12,
+      "lastSeq": 20,
+      "pageCount": 9,
+      "plate": "img/p0012-1.jpg"
+    },
+    {
+      "n": 2,
+      "title": "Chapter 1: Down the Rabbit-Hole",
+      "file": "chapters/02.json",
+      "firstSeq": 21,
+      "lastSeq": 34,
+      "pageCount": 14,
+      "plate": "img/p0021-1.jpg"
+    },
+    {
+      "n": 3,
+      "title": "Chapter 2: The Pool of Tears",
+      "file": "chapters/03.json",
+      "firstSeq": 35,
+      "lastSeq": 48,
+      "pageCount": 14,
+      "plate": "img/p0035-1.png"
+    },
+    {
+      "n": 4,
+      "title": "Chapter 3: A Caucus-Race and a Long Tale",
+      "file": "chapters/04.json",
+      "firstSeq": 49,
+      "lastSeq": 60,
+      "pageCount": 12,
+      "plate": "img/p0049-1.png"
+    },
+    {
+      "n": 5,
+      "title": "Chapter 4: The Rabbit Sends in a Little Bill",
+      "file": "chapters/05.json",
+      "firstSeq": 61,
+      "lastSeq": 78,
+      "pageCount": 18,
+      "plate": "img/p0065-1.png"
+    },
+    {
+      "n": 6,
+      "title": "Chapter 5: Advice from a Caterpillar",
+      "file": "chapters/06.json",
+      "firstSeq": 79,
+      "lastSeq": 95,
+      "pageCount": 17,
+      "plate": "img/p0079-1.jpg"
+    },
+    {
+      "n": 7,
+      "title": "Chapter 6: Pig and Pepper",
+      "file": "chapters/07.json",
+      "firstSeq": 96,
+      "lastSeq": 114,
+      "pageCount": 19,
+      "plate": "img/p0097-1.png"
+    },
+    {
+      "n": 8,
+      "title": "Chapter 7: A Mad Tea-Party",
+      "file": "chapters/08.json",
+      "firstSeq": 115,
+      "lastSeq": 131,
+      "pageCount": 17,
+      "plate": "img/p0117-1.png"
+    },
+    {
+      "n": 9,
+      "title": "Chapter 8: The Queen’s Croquet-Ground",
+      "file": "chapters/09.json",
+      "firstSeq": 132,
+      "lastSeq": 149,
+      "pageCount": 18,
+      "plate": "img/p0133-1.png"
+    },
+    {
+      "n": 10,
+      "title": "Chapter 9: The Mock Turtle’s Story",
+      "file": "chapters/10.json",
+      "firstSeq": 150,
+      "lastSeq": 166,
+      "pageCount": 17,
+      "plate": "img/p0152-1.png"
+    },
+    {
+      "n": 11,
+      "title": "Chapter 10: The Lobster Quadrille",
+      "file": "chapters/11.json",
+      "firstSeq": 167,
+      "lastSeq": 181,
+      "pageCount": 15,
+      "plate": "img/p0170-1.png"
+    },
+    {
+      "n": 12,
+      "title": "Chapter 11: Who Stole the Tarts?",
+      "file": "chapters/12.json",
+      "firstSeq": 182,
+      "lastSeq": 195,
+      "pageCount": 14,
+      "plate": "img/p0186-1.png"
+    },
+    {
+      "n": 13,
+      "title": "Chapter 12: Alice’s Evidence",
+      "file": "chapters/13.json",
+      "firstSeq": 196,
+      "lastSeq": 212,
+      "pageCount": 17,
+      "plate": "img/p0197-1.png"
+    },
+    {
+      "n": 14,
+      "title": "End matter",
+      "file": "chapters/14.json",
+      "firstSeq": 213,
+      "lastSeq": 228,
+      "pageCount": 16,
+      "plate": null
+    }
+  ],
+  "narration": null,
+  "music": null,
+  "credits": "credits.json",
+  "pipeline": "1"
+}

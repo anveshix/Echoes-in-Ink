@@ -1,0 +1,101 @@
+{
+  "chapter": 0,
+  "title": "Front matter",
+  "pages": [
+    {
+      "seq": 1,
+      "printed": "Cover",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    },
+    {
+      "seq": 2,
+      "printed": "",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    },
+    {
+      "seq": 3,
+      "printed": "",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    },
+    {
+      "seq": 4,
+      "printed": "",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    },
+    {
+      "seq": 5,
+      "printed": "",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    },
+    {
+      "seq": 6,
+      "printed": "",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    },
+    {
+      "seq": 7,
+      "printed": "",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    },
+    {
+      "seq": 8,
+      "printed": "",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    },
+    {
+      "seq": 9,
+      "printed": "Half-title",
+      "kind": "front",
+      "quality": 4,
+      "text": "ALICE'S ADVENTURES\n\nIN WONDERLAND.",
+      "images": []
+    },
+    {
+      "seq": 10,
+      "printed": "Colophon",
+      "kind": "plate",
+      "quality": 4,
+      "text": "",
+      "images": [
+        {
+          "src": "img/p0010-1.png",
+          "alt": "Illustration on page Colophon",
+          "caption": "",
+          "credit": "img/p0010-1.png"
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "printed": "",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    }
+  ]
+}
