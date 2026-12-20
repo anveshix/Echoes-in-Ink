@@ -1,0 +1,73 @@
+# Stage 3/4 — Book pipeline (पुस्तक पाइपलाइन). Runs only on books/** branches, never on main,
+# so the live site is not touched. Fetches from Wikisource, builds public/books/<id>/,
+# runs the completeness check and commits the result back to the same branch.
+name: Book pipeline
+
+on:
+  push:
+    branches: ["books/**"]
+    paths:
+      - "tools/book-pipeline/**"
+      - ".github/workflows/book-pipeline.yml"
+  workflow_dispatch:
+    inputs:
+      book:
+        description: "Book id (file name in tools/book-pipeline/sources without .json)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: book-pipeline-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Unit tests with coverage gate (≥ 80%)
+        run: npm run test:books
+
+      - name: Build books
+        id: build
+        run: |
+          set +e
+          if [ -n "${{ github.event.inputs.book }}" ]; then
+            ids="${{ github.event.inputs.book }}"
+          else
+            ids=$(ls tools/book-pipeline/sources/*.json | xargs -n1 basename | sed 's/\.json$//')
+          fi
+          status=0
+          for id in $ids; do
+            echo "::group::Build $id"
+            node tools/book-pipeline/cli.mjs build "$id" || status=1
+            echo "::endgroup::"
+            if [ -f "public/books/$id/coverage-report.md" ]; then
+              cat "public/books/$id/coverage-report.md" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      - name: Commit built books back to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d public/books ]; then git add public/books; fi
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "books: build from Wikisource (pipeline run ${{ github.run_number }})"
+            git push
+          fi
+
+      - name: Fail if the completeness check failed
+        if: steps.build.outputs.status != '0'
+        run: exit 1

@@ -1,0 +1,367 @@
+{
+  "book": "alice-1866",
+  "text": {
+    "source": "https://en.wikisource.org/wiki/Alice's_Adventures_in_Wonderland_(1866)",
+    "scan": "Lewis Carroll - Alice's Adventures in Wonderland.djvu",
+    "license": "Public domain (text); Wikisource transcription",
+    "basis": {
+      "india": "Lewis Carroll died 1898 and John Tenniel died 1914: public domain in India (author death + 60 years)",
+      "us": "Published 1866, before 1931: public domain in the US",
+      "images": "John Tenniel's original 1866 illustrations: public domain"
+    }
+  },
+  "files": [
+    {
+      "path": "img/p0010-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Lewis_Carroll_-_Alice%27s_Adventures_in_Wonderland-10.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Carroll, Lewis, 1832-1898",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0012-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_frontispiece-937x1333.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0014-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Lewis_Carroll_-_Alice%27s_Adventures_in_Wonderland-14.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Carroll, Lewis, 1832-1898",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0021-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice-white-rabbit.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Sir John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0028-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_03.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0030-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_04.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0035-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_05.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0038-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_06.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0043-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_07.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0046-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_08.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0049-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_10.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel (1820 – 1914), uploader user:Chti,",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0055-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_09.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel (28 février 1820 – 25 février 1914)",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0065-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_11.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0068-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_12.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel (1820 – 1914)",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0071-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_13.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0075-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_14.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0079-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_05a-1116x1492.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Sir John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0083-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_16.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0084-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:De_Alice%27s_Abenteuer_im_Wunderland_Carroll_pic_17.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Lewis Carroll",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0085-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:De_Alice%27s_Abenteuer_im_Wunderland_Carroll_pic_18.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Lewis Carroll",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0086-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:De_Alice%27s_Abenteuer_im_Wunderland_Carroll_pic_19.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Lewis Carroll",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0097-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Illustration_d%27origine_(1865),_par_John_Tenniel_du_roman_de_Lewis_Carroll,_Alice_au_pays_des_merveilles.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0101-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_21.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Sir John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0108-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_22.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0111-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_23.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0113-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_24.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0117-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_25.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0123-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_26.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0130-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_27.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0133-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_28.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0137-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_29.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0141-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_30.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0148-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_31.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0152-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_32.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0158-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Gryphon.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0161-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_34.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0170-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_35.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0177-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_36.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0186-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_37.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0190-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_38.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0193-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_39.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0197-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_40.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0206-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_41.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    },
+    {
+      "path": "img/p0208-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_42.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "John Tenniel",
+      "basis": "John Tenniel's original 1866 illustrations: public domain"
+    }
+  ]
+}

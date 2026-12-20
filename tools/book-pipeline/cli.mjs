@@ -1,0 +1,40 @@
+#!/usr/bin/env node
+// Stage 3 (build) — Unit 4c: command line. Usage:
+//   node tools/book-pipeline/cli.mjs build <book-id>    fetch from Wikisource, write public/books/<id>/, verify
+//   node tools/book-pipeline/cli.mjs verify [<book-id>] re-check one book or every book on disk
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { createWikisourceClient } from "./lib/wikisource.mjs";
+import { runBuild, runVerify } from "./lib/pipeline.mjs";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, "../..");
+const booksDir = path.join(root, "public/books");
+const [cmd, id] = process.argv.slice(2);
+
+function show(name, r) {
+  console.log(`${name}: ${r.errors.length ? "FAIL" : "PASS"} · ${r.stats.pages} pages · ${r.errors.length} errors · ${r.warnings.length} warnings`);
+  for (const e of r.errors) console.log(`  ERROR ${e}`);
+  for (const w of r.warnings) console.log(`  warn  ${w}`);
+}
+
+if (cmd === "build" && id) {
+  const source = JSON.parse(fs.readFileSync(path.join(here, "sources", `${id}.json`), "utf8"));
+  const client = createWikisourceClient({ site: source.wikisource.site });
+  const result = await runBuild({ source, client, outDir: path.join(booksDir, id), log: (m) => console.log(m) });
+  show(id, result);
+  process.exit(result.errors.length ? 1 : 0);
+} else if (cmd === "verify") {
+  const ids = id ? [id] : fs.existsSync(booksDir) ? fs.readdirSync(booksDir) : [];
+  let failed = 0;
+  for (const b of ids) {
+    const r = runVerify(path.join(booksDir, b), { writeReport: true });
+    show(b, r);
+    if (r.errors.length) failed++;
+  }
+  process.exit(failed ? 1 : 0);
+} else {
+  console.log("usage: cli.mjs build <book-id> | verify [<book-id>]");
+  process.exit(2);
+}

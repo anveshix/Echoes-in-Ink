@@ -79,6 +79,7 @@ export interface ShelfBook {
   evidence?: string;
   durability?: number; // 1..5
   classicBookId?: string;
+  libraryBookId?: string; // complete public-domain book in public/books/<id>/
   year?: string;
   createdAt?: number;
 }
