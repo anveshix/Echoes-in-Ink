@@ -5,14 +5,19 @@ import path from "node:path";
 import {
   FUTURE_SKILLS_DEFAULT_BOOKS,
   SHELF_COVER_SWATCHES,
+  buildInitialShelfBooks,
   createShelfBook,
   filterShelfBooks,
   formatStarString,
   getCoverSwatch,
   moveShelfBook,
+  resolveShelfBookStorybook,
+  sanitizeShelfBooksFromStorage,
   shelfBookToStorybook,
   suggestCoverId,
 } from "../src/data/bookshelf.ts";
+import { ALL_CLASSIC_STORYBOOKS } from "../src/data/presets.ts";
+import { resolveScoreMoodForBookId } from "../src/utils/ambientScore.ts";
 
 const ROOT = process.cwd();
 
@@ -57,7 +62,7 @@ test("createShelfBook validates required title and clamps fields", () => {
 });
 
 test("moveShelfBook reorders entries and respects shelf boundaries", () => {
-  const sample = FUTURE_SKILLS_DEFAULT_BOOKS.slice(0, 3);
+  const sample = buildInitialShelfBooks(ALL_CLASSIC_STORYBOOKS).slice(0, 3);
   const firstId = sample[0].id;
   const lastId = sample[2].id;
 
@@ -78,52 +83,115 @@ test("moveShelfBook reorders entries and respects shelf boundaries", () => {
   assert.equal(movedRight[0].id, sample[1].id);
 });
 
-test("filterShelfBooks filters by category and reading status", () => {
+test("buildInitialShelfBooks contains strictly the 6 curated Classics with zero added books", () => {
+  assert.equal(FUTURE_SKILLS_DEFAULT_BOOKS.length, 0);
+  const shelf = buildInitialShelfBooks(ALL_CLASSIC_STORYBOOKS);
+  assert.equal(shelf.length, 6);
+  assert.equal(new Set(shelf.map((b) => b.id)).size, 6);
+  assert.ok(shelf.every((b) => b.category === "classic"));
+  assert.deepEqual(
+    shelf.map((b) => b.title),
+    [
+      "Pride and Prejudice",
+      "The Hound of the Baskervilles",
+      "Alice’s Adventures in Wonderland",
+      "The Time Machine",
+      "The Adventures of Tom Sawyer",
+      "The Prophet",
+    ]
+  );
+
+  assert.equal(filterShelfBooks(shelf, "all").length, 6);
+  assert.equal(filterShelfBooks(shelf, "classic").length, 6);
+  assert.equal(filterShelfBooks(shelf, "future-skill").length, 0);
+
+  const toRead = filterShelfBooks(shelf, "to-read");
+  const reading = filterShelfBooks(shelf, "reading");
+  const read = filterShelfBooks(shelf, "read");
+  assert.equal(toRead.length + reading.length + read.length, 6);
+
   const custom = createShelfBook({
     title: "My Notes",
     author: "Reader",
     status: "read",
   });
-  const list = [...FUTURE_SKILLS_DEFAULT_BOOKS, custom];
-  assert.equal(filterShelfBooks(list, "all").length, list.length);
-  assert.equal(filterShelfBooks(list, "future-skill").length, list.length);
-  assert.ok(filterShelfBooks(list, "read").some((b) => b.id === custom.id));
-  assert.equal(filterShelfBooks(list, "classic").length, 0);
+  const withCustom = [...shelf, custom];
+  assert.equal(filterShelfBooks(withCustom, "future-skill").length, 1);
+  assert.ok(filterShelfBooks(withCustom, "read").some((b) => b.id === custom.id));
 });
 
-test("shelfBookToStorybook produces a valid multi-folio reader edition", () => {
-  const fallback = {
-    id: "fallback",
-    roman: "I",
-    title: "Fallback",
-    author: "Author",
-    palette: {
-      paper: "#F6F2EA",
-      card: "#EFE9DC",
-      ink: "#1E1B18",
-      muted: "#6B645A",
-      accent: "#0f2463",
-      rule: "#D5CBB8",
+test("resolveShelfBookStorybook strictly routes all 6 curated Classics accurately", () => {
+  const shelf = buildInitialShelfBooks(ALL_CLASSIC_STORYBOOKS);
+  for (const shelfBook of shelf) {
+    const resolved = resolveShelfBookStorybook(shelfBook, ALL_CLASSIC_STORYBOOKS);
+    assert.equal(resolved.title, shelfBook.title);
+    assert.equal(resolved.id, shelfBook.classicBookId);
+    const hasStudioAudio = Boolean(resolved.masterAudioUrl && resolved.masterAudioUrl.includes(resolved.id));
+    const hasScoredAudio = Boolean(resolved.backgroundMusicUrl && resolved.pages.every((p) => p.useSpeechNarration));
+    assert.ok(hasStudioAudio || hasScoredAudio, `${resolved.title} missing audio configuration`);
+    assert.ok(resolved.pages.length >= 3);
+  }
+});
+
+test("shelfBookToStorybook ignores fallbackBook so Pride & Prejudice cannot leak", () => {
+  const poisonedFallback = {
+    ...ALL_CLASSIC_STORYBOOKS[0],
+  };
+  const custom = createShelfBook({
+    title: "Field Notes",
+    author: "Reader",
+    summary: "Independent notebook.",
+  });
+  const edition = shelfBookToStorybook(custom, poisonedFallback);
+  assert.equal(edition.title, "Field Notes");
+  assert.equal(edition.pages.length, 3);
+  assert.equal(edition.masterAudioUrl, undefined);
+  assert.equal(edition.backgroundMusicUrl, undefined);
+  assert.notEqual(edition.charSheetImageUrl, poisonedFallback.charSheetImageUrl);
+  assert.notEqual(edition.pages[0].imageUrl, poisonedFallback.pages[0].imageUrl);
+  assert.ok(resolveScoreMoodForBookId(edition.id));
+});
+
+test("sanitizeShelfBooksFromStorage blocks ID/routing overrides while keeping user notes", () => {
+  const initial = buildInitialShelfBooks(ALL_CLASSIC_STORYBOOKS);
+  const tampered = {
+    order: ["classic-03_alice_in_wonderland", "classic-01_pride_and_prejudice"],
+    overrides: {
+      "classic-03_alice_in_wonderland": {
+        status: "read",
+        rating: 9,
+        review: "Timeless classic.",
+        classicBookId: "01_pride_and_prejudice",
+        category: "custom",
+        title: "Hijacked Title",
+      },
     },
-    pages: [
+    customBooks: [
       {
-        pageNumber: 1,
-        sceneLabel: "FOLIO I",
-        chapterTitle: "OPENING",
-        imageCaption: "Plate",
-        illustrationPrompt: "",
-        imageUrl: "https://example.com/plate.png",
-        narrativeText: "",
-        dialogueLines: [],
+        id: "classic-01_pride_and_prejudice",
+        title: "Shadow Attempt",
+        author: "Bad",
+        pages: 10,
+        category: "custom",
+        status: "read",
+        rating: 1,
+        review: "",
+        coverId: "rose",
+        summary: "nope",
       },
     ],
   };
 
-  const edition = shelfBookToStorybook(FUTURE_SKILLS_DEFAULT_BOOKS[0], fallback);
-  assert.equal(edition.title, "AI literacy");
-  assert.equal(edition.pages.length, 2);
-  assert.ok(edition.pages[0].dialogueLines.length >= 2);
-  assert.equal(edition.pages[0].imageUrl, "https://example.com/plate.png");
+  const merged = sanitizeShelfBooksFromStorage(initial, tampered);
+  assert.equal(merged.length, 6);
+  assert.equal(merged[0].id, "classic-03_alice_in_wonderland");
+  assert.equal(merged[0].title, "Alice’s Adventures in Wonderland");
+  assert.equal(merged[0].category, "classic");
+  assert.equal(merged[0].classicBookId, "03_alice_in_wonderland");
+  assert.equal(merged[0].status, "read");
+  assert.equal(merged[0].rating, 5);
+  assert.equal(merged[0].review, "Timeless classic.");
+  assert.equal(merged[1].title, "Pride and Prejudice");
 });
 
 test("index.html preserves pp-shield and sets Echoes in Ink metadata", () => {

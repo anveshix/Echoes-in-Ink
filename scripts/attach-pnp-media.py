@@ -3,9 +3,9 @@
 import json, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BOOK = ROOT / 'public/books/pride-and-prejudice'
-# Exact chapter illustrations in Commons' Hugh Thomson 1894 collection; the
-# sequential plates cover remaining chapters and are explicitly credited.
-chapter_art = {7:'Thomson-PP-Ch7.JPG',9:'Thomson-PP-Ch9.JPG',27:'Thomson-PP-Ch27.JPG',33:'Thomson-PP-Ch33.JPG',35:'Thomson-PP-Ch35-36.JPG',36:'Thomson-PP-Ch36.jpg',42:'Thomson-PP-Ch42.JPG',43:'Thomson-PP-Ch43.JPG',44:'Thomson-PP-Ch44.JPG',51:'Thomson-PP-Ch51.JPG',54:'Thomson-PP-Ch54.JPG',57:'Thomson-PP-Ch57.JPG',59:'Thomson-PP-Ch59.JPG'}
+# Exact chapter illustrations in Commons' Hugh Thomson 1894 collection; note that
+# four Commons uploads spell the filename "Thompson" with a "p".
+chapter_art = {7:'Thompson-PP-Ch7.JPG',9:'Thompson-PP-Ch9.JPG',27:'Thomson-PP-Ch27.JPG',33:'Thomson-PP-Ch33.JPG',35:'Thomson-PP-Ch35-36.JPG',36:'Thomson-PP-Ch36.jpg',42:'Thompson-PP-Ch42.JPG',43:'Thomson-PP-Ch43.JPG',44:'Thompson-PP-Ch44.JPG',51:'Thomson-PP-Ch51.JPG',54:'Thomson-PP-Ch54.JPG',57:'Thomson-PP-Ch57.JPG',59:'Thomson-PP-Ch59.JPG'}
 
 
 def file_for(chapter_no):

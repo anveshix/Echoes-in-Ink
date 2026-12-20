@@ -88,6 +88,7 @@ body,
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-width: 0;
 }
 
 .austen-right-page {
@@ -95,6 +96,7 @@ body,
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-width: 0;
 }
 
 /* Tracked Cinzel Running Headers (14px Cinzel, tracking 1.8px = 0.129em, muted #7A7267) */
@@ -102,21 +104,32 @@ body,
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  gap: 20px;
   padding-top: 2px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--folio-rule);
   font-family: var(--font-cinzel);
-  font-size: 14px;
-  letter-spacing: 0.129em;
+  font-size: 13.5px;
+  letter-spacing: 0.12em;
   color: var(--folio-muted);
   text-transform: uppercase;
   line-height: 1.2;
-  white-space: pre;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.austen-running-bar > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .austen-running-bar > span:last-child {
-  letter-spacing: 0.114em;
-  margin-right: -0.114em;
+  flex-shrink: 0;
+  max-width: 52%;
+  text-align: right;
+  letter-spacing: 0.11em;
 }
 
 /* Tracked Cinzel Running Footers (14px Cinzel, tracking 1.6px = 0.114em, muted #7A7267) */
@@ -124,20 +137,31 @@ body,
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  gap: 20px;
   padding-top: 14px;
   border-top: 1px solid var(--folio-rule);
   font-family: var(--font-cinzel);
-  font-size: 14px;
-  letter-spacing: 0.114em;
+  font-size: 13.5px;
+  letter-spacing: 0.11em;
   color: var(--folio-muted);
   text-transform: uppercase;
   line-height: 1.2;
   position: relative;
-  white-space: pre;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.austen-footer-bar > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .austen-footer-bar > span:last-child {
-  margin-right: -0.114em;
+  flex-shrink: 0;
+  max-width: 56%;
+  text-align: right;
 }
 
 /* 2px chapter reading progress filament along the right-page footer rule */
@@ -172,7 +196,9 @@ body,
 .austen-plate-stage img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center center;
+  background-color: var(--folio-paper);
   display: block;
 }
 
@@ -273,6 +299,19 @@ body,
   font-kerning: normal;
   text-rendering: optimizeLegibility;
   transition: color 0.22s ease;
+}
+
+/* Archival fine-press drop cap on opening narrative paragraph of every folio */
+.austen-turn-text.has-drop-cap::first-letter {
+  font-family: var(--font-cormorant);
+  font-size: 3.1em;
+  font-weight: 500;
+  line-height: 0.78;
+  float: left;
+  padding-right: 0.14em;
+  padding-top: 0.06em;
+  color: var(--folio-accent);
+  font-style: normal;
 }
 
 /* 3-State Paragraph Ink (pre-blended toward --folio-paper via color-mix, matching render_audiobook_video.py) */
@@ -551,6 +590,127 @@ body,
 .austen-margin-link:disabled {
   opacity: 0.35;
   cursor: default;
+}
+
+.austen-fullbook-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.austen-chapter-label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.austen-chapter-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 1px dotted var(--folio-rule);
+  padding: 0 4px 1px;
+  font-family: var(--font-cinzel);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--folio-ink);
+  cursor: pointer;
+  outline: none;
+}
+
+.austen-chapter-select:hover,
+.austen-chapter-select:focus {
+  border-bottom-style: solid;
+  border-bottom-color: var(--folio-accent);
+  color: var(--folio-accent);
+}
+
+.austen-page-jump-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+}
+
+.austen-page-jump-input {
+  width: 44px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px dotted var(--folio-rule);
+  padding: 0 2px 1px;
+  font-family: var(--font-cinzel);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--folio-ink);
+  outline: none;
+  -moz-appearance: textfield;
+}
+
+.austen-page-jump-input::-webkit-outer-spin-button,
+.austen-page-jump-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.austen-page-jump-input:focus {
+  border-bottom-style: solid;
+  border-bottom-color: var(--folio-accent);
+  color: var(--folio-accent);
+}
+
+.austen-volume-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.austen-volume-label {
+  font-family: var(--font-cinzel);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--folio-muted);
+}
+
+.austen-volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 62px;
+  height: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.austen-volume-slider::-webkit-slider-runnable-track {
+  height: 1.5px;
+  background: var(--folio-rule);
+}
+
+.austen-volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--folio-accent);
+  margin-top: -3.25px;
+  border: 1px solid var(--folio-paper);
+}
+
+.austen-volume-slider::-moz-range-track {
+  height: 1.5px;
+  background: var(--folio-rule);
+}
+
+.austen-volume-slider::-moz-range-thumb {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--folio-accent);
+  border: 1px solid var(--folio-paper);
 }
 
 /* Spine-hinged leaf flip animation when turning folios or opening a volume */
@@ -1569,18 +1729,19 @@ body,
    ============================================================================ */
 
 .austen-open-book.is-flipbook .austen-left-page .austen-plate-mat {
-  flex: 1;
+  flex: none;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  margin: 16px 0;
-  padding: 12px 12px 14px;
+  margin: auto 0;
+  padding: 14px 14px 16px;
+  width: 100%;
 }
 
 .austen-open-book.is-flipbook .austen-left-page .austen-plate-stage {
-  flex: 1;
-  min-height: 360px;
-  aspect-ratio: auto;
+  flex: none;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
   width: 100%;
   position: relative;
   overflow: hidden;
@@ -1614,91 +1775,90 @@ body,
   filter: drop-shadow(4px -3px 6px rgba(30, 27, 24, 0.24));
 }
 
-/* Stacked dual-layer plates for zero-flash cinema cross-dissolve */
+/* Stacked dual-layer plates for zero-flash centered archival cross-dissolve */
 .scene-plate-layer {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 42%;
+  object-fit: contain;
+  object-position: center center;
+  background-color: var(--folio-paper);
   display: block;
-  transform-origin: 50% 48%;
+  transform-origin: center center;
   pointer-events: none;
   will-change: opacity, transform;
-  transition: opacity 1.15s cubic-bezier(0.4, 0, 0.2, 1),
-              transform 2.4s cubic-bezier(0.22, 1, 0.36, 1),
-              filter 0.9s ease;
+  transition: opacity 1.05s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.8s ease;
 }
 
 .scene-plate-layer.is-inactive {
   opacity: 0;
-  filter: sepia(0.22) contrast(0.96);
-  transform: scale(1.04) translate(0, 0);
+  filter: sepia(0.18) contrast(0.97);
+  transform: scale(1) translate(0, 0);
   z-index: 1;
 }
 
 .scene-plate-layer.is-active {
   opacity: 1;
-  filter: sepia(0.03) contrast(1);
+  filter: sepia(0.02) contrast(1);
   z-index: 2;
 }
 
-.scene-plate-layer.is-active.scene-camera-establishing {
-  transform: scale(1.02) translate(0, 0);
-  animation: sceneGentleBreathe 9s ease-in-out infinite alternate;
+.scene-plate-layer.is-archival-scan {
+  mix-blend-mode: multiply;
+  background-color: transparent;
+  filter: sepia(0.14) contrast(1.04);
 }
 
-.scene-plate-layer.is-active.scene-camera-focus-left {
-  transform: scale(1.1) translate(3.5%, -1.2%);
+.scene-plate-layer.is-archival-scan.is-active {
+  filter: sepia(0.12) contrast(1.04);
 }
 
-.scene-plate-layer.is-active.scene-camera-focus-right {
-  transform: scale(1.1) translate(-3.5%, -1.2%);
+.scene-plate-layer.is-archival-scan.is-archival-normal,
+.scene-plate-layer.is-archival-scan.is-archival-normal.is-active {
+  mix-blend-mode: normal;
+  filter: none;
 }
 
-.scene-plate-layer.is-active.scene-camera-closeup {
-  transform: scale(1.12) translate(0, -1.8%);
+.austen-plate-credit-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dotted transparent;
+  transition: color 0.16s ease, border-color 0.16s ease;
 }
 
-.scene-plate-layer.is-active.scene-camera-pan-across {
-  transform: scale(1.06) translate(0, 0);
-  animation: scenePlatePanAcross 8.5s ease-in-out alternate infinite;
+.austen-plate-credit-link:hover,
+.austen-plate-credit-link:focus-visible {
+  color: var(--folio-accent);
+  border-bottom-color: var(--folio-accent);
+  outline: none;
 }
 
+.austen-font-scale-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.scene-plate-layer.is-active.scene-camera-establishing,
+.scene-plate-layer.is-active.scene-camera-focus-left,
+.scene-plate-layer.is-active.scene-camera-focus-right,
+.scene-plate-layer.is-active.scene-camera-closeup,
+.scene-plate-layer.is-active.scene-camera-pan-across,
 .scene-plate-layer.is-diorama.is-active {
-  object-position: 10% 48%;
-  transform: scale(1);
-  animation: sceneDioramaStagePan 12s ease-in-out infinite alternate;
-}
-
-@keyframes sceneDioramaStagePan {
-  0% {
-    object-position: 4% 48%;
-  }
-  50% {
-    object-position: 50% 48%;
-  }
-  100% {
-    object-position: 96% 48%;
-  }
+  object-position: center center;
+  transform: scale(1) translate(0, 0);
+  animation: sceneGentleBreathe 10s ease-in-out infinite alternate;
 }
 
 @keyframes sceneGentleBreathe {
   0% {
-    transform: scale(1.01) translate(-0.8%, 0.4%);
+    transform: scale(1) translate(0, 0);
   }
   100% {
-    transform: scale(1.06) translate(0.8%, -0.6%);
-  }
-}
-
-@keyframes scenePlatePanAcross {
-  0% {
-    transform: scale(1.05) translate(2.2%, -0.4%);
-  }
-  100% {
-    transform: scale(1.08) translate(-2.2%, 0.5%);
+    transform: scale(1.022) translate(0, 0);
   }
 }
 
@@ -1732,7 +1892,7 @@ body,
   inset: 0;
   z-index: 4;
   pointer-events: none;
-  box-shadow: inset 0 0 42px rgba(30, 27, 24, 0.14);
+  box-shadow: inset 0 0 28px rgba(30, 27, 24, 0.08);
 }
 
 @media (max-width: 1024px) {
@@ -1742,8 +1902,8 @@ body,
   }
   .austen-open-book.is-flipbook .austen-left-page .austen-plate-stage {
     flex: none;
-    min-height: 250px;
-    aspect-ratio: 4 / 3;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
   }
 }
 
@@ -3414,51 +3574,55 @@ body,
 }
 
 .shelf-section.is-compact .shelf-filter-group {
-  flex-wrap: nowrap;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  overflow-x: visible;
+  gap: 2px 10px;
   padding-bottom: 2px;
-  scrollbar-width: none;
-}
-
-.shelf-section.is-compact .shelf-filter-group::-webkit-scrollbar {
-  display: none;
+  width: 100%;
 }
 
 .shelf-section.is-compact .shelf-filter-tab {
-  padding: 5px 9px;
-  font-size: 10px;
+  padding: 5px 4px 7px;
+  font-size: 9.5px;
+  letter-spacing: 0.09em;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .shelf-section.is-compact .shelf-case {
-  margin-bottom: 14px;
-  padding-top: 0;
+  margin-bottom: 16px;
+  padding-top: 2px;
 }
 
 .shelf-section.is-compact .shelf-spines-track {
-  padding: 8px 12px 0;
-  min-height: 0;
+  padding: 12px 10px 0;
+  min-height: 158px;
   gap: 6px;
-  justify-content: flex-start;
+  justify-content: safe center;
   overflow-x: auto;
   scrollbar-width: thin;
 }
 
 .shelf-section.is-compact .shelf-spines-track::before,
 .shelf-section.is-compact .shelf-spines-track::after {
-  height: 86px;
-  width: 8px;
+  height: 92px;
+  width: 7px;
+}
+
+.shelf-section.is-compact .shelf-spine {
+  padding: 9px 3px 8px;
 }
 
 .shelf-section.is-compact .shelf-spine-title {
-  font-size: 9px;
-  letter-spacing: 0.04em;
-  padding: 6px 2px;
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+  max-height: 82px;
+  padding: 3px 0;
 }
 
 .shelf-section.is-compact .shelf-spine-index {
-  font-size: 8px;
+  font-size: 7.5px;
+  letter-spacing: 0.02em;
 }
 
 .shelf-section.is-compact .shelf-ledge {
@@ -3470,50 +3634,73 @@ body,
   gap: 10px;
 }
 
+.shelf-section.is-compact .shelf-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
 .shelf-section.is-compact .shelf-card-hit {
-  grid-template-columns: 74px 1fr;
-  gap: 12px;
-  padding: 11px 12px;
+  flex: 1;
+  grid-template-columns: 76px 1fr;
+  gap: 13px;
+  padding: 12px 13px 10px;
+  align-items: start;
 }
 
 .shelf-section.is-compact .shelf-cover-plate {
-  width: 74px;
-  min-height: 92px;
+  width: 76px;
+  height: 114px;
+  aspect-ratio: 2 / 3;
+  flex-shrink: 0;
 }
 
 .shelf-section.is-compact .shelf-cover-frame {
-  padding: 6px 4px;
+  padding: 7px 5px;
 }
 
 .shelf-section.is-compact .shelf-cover-num {
   font-size: 7px;
   white-space: nowrap;
+  letter-spacing: 0.06em;
 }
 
 .shelf-section.is-compact .shelf-cover-monogram {
-  font-size: 19px;
+  font-size: 20px;
 }
 
 .shelf-section.is-compact .shelf-cover-author {
-  font-size: 7px;
-  line-height: 1.15;
+  font-size: 7.5px;
+  line-height: 1.18;
+}
+
+.shelf-section.is-compact .shelf-card-body {
+  min-height: 114px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
 }
 
 .shelf-section.is-compact .shelf-card-meta {
   font-size: 9px;
-  margin-bottom: 3px;
+  line-height: 1.25;
+  margin-bottom: 0;
+  gap: 4px;
 }
 
 .shelf-section.is-compact .shelf-card-title {
-  font-size: 17px;
-  margin-bottom: 3px;
-  line-height: 1.15;
+  font-size: 16.5px;
+  margin: 0;
+  line-height: 1.18;
 }
 
 .shelf-section.is-compact .shelf-card-evidence {
   font-size: 9.5px;
-  margin-bottom: 4px;
-  gap: 8px;
+  line-height: 1.3;
+  min-height: 26px;
+  margin: 0;
+  gap: 1px;
 }
 
 .shelf-section.is-compact .shelf-card-summary {
@@ -3523,19 +3710,24 @@ body,
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  margin: 0;
+  margin: auto 0 0;
 }
 
 .shelf-section.is-compact .shelf-card-footer {
-  padding: 7px 12px;
+  padding: 8px 13px;
+  align-items: center;
+  min-height: 36px;
 }
 
 .shelf-section.is-compact .shelf-card-rating {
-  font-size: 11px;
+  font-size: 11.5px;
+  line-height: 1;
 }
 
 .shelf-section.is-compact .shelf-open-link {
   font-size: 9.5px;
+  line-height: 1;
+  padding: 2px 0;
 }
 
 .shelf-compact-footer {

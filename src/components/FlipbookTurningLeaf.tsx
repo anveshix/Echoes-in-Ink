@@ -86,15 +86,31 @@ function renderMiniTextFace(storybook: Storybook, page: StorybookPage, pageIdx: 
       <div className="austen-folio-body">
         {lines.map((line, idx) => {
           const prevSpeaker = idx > 0 ? lines[idx - 1]?.speaker : null;
-          const showRubric = Boolean(line.isDialogue) && line.speaker !== prevSpeaker;
+          const showRubric =
+            Boolean(line.isDialogue) &&
+            Boolean(line.speakerLabel) &&
+            line.speaker !== prevSpeaker;
+          const showDropCap =
+            idx === 0 && !line.isDialogue && page.isChapterStart !== false;
+          const turnStateClass = page.useSpeechNarration
+            ? "state-active"
+            : idx === 0
+            ? "state-active"
+            : "state-future";
           return (
-            <div key={idx} className={`austen-turn-block ${idx === 0 ? "state-active" : "state-future"}`}>
+            <div key={idx} className={`austen-turn-block ${turnStateClass}`}>
               {showRubric && (
                 <div className="austen-turn-rubric">
                   {line.speakerLabel || line.speaker.toUpperCase()}
                 </div>
               )}
-              <p className="austen-turn-text">{line.text}</p>
+              <p
+                className={`austen-turn-text ${
+                  showDropCap ? "has-drop-cap" : ""
+                }`}
+              >
+                {line.text}
+              </p>
             </div>
           );
         })}

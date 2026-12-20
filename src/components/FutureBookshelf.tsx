@@ -34,7 +34,7 @@ export interface FutureBookshelfProps {
 const FILTER_TABS: Array<{ id: ShelfFilter; label: string }> = [
   { id: "all", label: "All" },
   { id: "classic", label: "Classics" },
-  { id: "future-skill", label: "Future Skills" },
+  { id: "future-skill", label: "Added" },
   { id: "to-read", label: "To read" },
   { id: "reading", label: "Reading" },
   { id: "read", label: "Read" },
@@ -86,14 +86,23 @@ function getBookMonogram(title: string): string {
   return title.trim().slice(0, 2).toUpperCase() || "EI";
 }
 
-function getSpineHeightPx(pages: number, index: number, compact = false): number {
-  if (compact) {
-    const base = 112 + ((index * 13) % 24);
-    const pageBonus = Math.min(18, Math.round(pages / 32));
-    return Math.min(150, base + pageBonus);
+function hashBookId(id: string): number {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) {
+    h = (h * 31 + id.charCodeAt(i)) >>> 0;
   }
-  const base = 186 + ((index * 17) % 34);
-  const pageBonus = Math.min(28, Math.round(pages / 22));
+  return h;
+}
+
+function getSpineHeightPx(pages: number, bookId: string, compact = false): number {
+  const seed = hashBookId(bookId);
+  if (compact) {
+    const base = 116 + (seed % 18);
+    const pageBonus = Math.min(16, Math.round(pages / 36));
+    return Math.min(148, base + pageBonus);
+  }
+  const base = 188 + (seed % 28);
+  const pageBonus = Math.min(26, Math.round(pages / 24));
   return Math.min(242, base + pageBonus);
 }
 
@@ -248,14 +257,14 @@ export function FutureBookshelf({
                 inkColor="#0f2463"
                 accentColor="#e9aa00"
               />
-              <span>PP Future Skill · Classic Audiobooks</span>
+              <span>Classic Audiobooks · Illustrated Editions</span>
             </div>
             <h2 className="shelf-heading">The Bookshelf</h2>
             {!compact && (
               <p className="shelf-subheading">
-                Future skills for education and research, shelved alongside
-                illustrated multi-voice classics. Select any volume to read notes,
-                rate, or open directly in the flipbook reader.
+                The original illustrated multi-voice classic library. Select any
+                volume to read notes, rate, or open directly in the flipbook
+                reader.
               </p>
             )}
           </div>
@@ -289,7 +298,9 @@ export function FutureBookshelf({
             role="tablist"
             aria-label="Filter books on shelf"
           >
-            {FILTER_TABS.map((tab) => {
+            {FILTER_TABS.filter(
+              (tab) => tab.id !== "future-skill" || filterCounts["future-skill"] > 0
+            ).map((tab) => {
               const active = filter === tab.id;
               return (
                 <button
@@ -358,13 +369,15 @@ export function FutureBookshelf({
               <div className="shelf-spines-track">
                 {visibleBooks.map((book, idx) => {
                   const swatch = getCoverSwatch(book.coverId);
-                  const height = getSpineHeightPx(book.pages, idx, compact);
+                  const height = getSpineHeightPx(book.pages, book.id, compact);
                   const width = getSpineWidthPx(book.pages, compact);
                   const isSelected = selectedBookId === book.id;
                   return (
                     <button
                       key={book.id}
                       type="button"
+                      data-book-id={book.id}
+                      data-book-category={book.category}
                       onClick={() => setSelectedBookId(book.id)}
                       className={`shelf-spine ${isSelected ? "is-selected" : ""}`}
                       style={
@@ -376,6 +389,7 @@ export function FutureBookshelf({
                           "--spine-foil": swatch.foil,
                         } as React.CSSProperties
                       }
+                      aria-label={`Inspect ${book.title} by ${book.author}`}
                       title={`${book.title} — ${book.author}`}
                     >
                       <span className="shelf-spine-band shelf-spine-band-top" />
@@ -406,13 +420,17 @@ export function FutureBookshelf({
                 return (
                   <article
                     key={book.id}
+                    data-book-id={book.id}
+                    data-book-category={book.category}
                     className={`shelf-card ${
                       selectedBookId === book.id ? "is-selected" : ""
                     }`}
                   >
                     <button
                       type="button"
+                      data-book-id={book.id}
                       onClick={() => setSelectedBookId(book.id)}
+                      aria-label={`Inspect ${book.title} by ${book.author}`}
                       className="shelf-card-hit"
                     >
                       {/* Hardcover Front Plate Preview */}
@@ -505,6 +523,8 @@ export function FutureBookshelf({
                         ) : (
                           <button
                             type="button"
+                            data-book-id={book.id}
+                            aria-label={`Read and listen to ${book.title}`}
                             onClick={() => onOpenBookInReader(book)}
                             className="shelf-open-link"
                           >
@@ -528,7 +548,7 @@ export function FutureBookshelf({
                 onClick={onOpenCommission}
                 className="shelf-compact-foot-link is-accent"
               >
-                Commission Book VI →
+                Commission Book VII →
               </button>
             )}
             {onOpenExport && (
@@ -713,6 +733,8 @@ export function FutureBookshelf({
                 </button>
                 <button
                   type="button"
+                  data-book-id={selectedBook.id}
+                  aria-label={`Read and listen to ${selectedBook.title} in folio reader`}
                   onClick={() => {
                     const target = selectedBook;
                     setSelectedBookId(null);

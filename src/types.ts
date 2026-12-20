@@ -44,6 +44,10 @@ export interface StoryPlate {
   imageUrl?: string;
   imageDataUrl?: string;
   dioramaUrl?: string;
+  sourceUrl?: string;
+  attribution?: string;
+  isArchivalScan?: boolean;
+  blendMode?: "multiply" | "normal";
 }
 
 export interface StorybookPage {
@@ -66,6 +70,8 @@ export interface StorybookPage {
   startSec?: number;
   endSec?: number;
   durationSeconds?: number;
+  isChapterStart?: boolean;
+  useSpeechNarration?: boolean;
 }
 
 export interface StorybookModelsUsed {
@@ -100,11 +106,15 @@ export interface Storybook {
   coverImageDataUrl?: string;
   backgroundMusicUrl?: string;
   backgroundMusicDataUrl?: string;
+  musicDuckVolume?: number;
+  musicAttribution?: string;
   masterAudioUrl?: string;
   fullAudiobookUrl?: string;
   fullAudiobookDataUrl?: string;
   titleCardEndSec?: number;
   totalDurationSeconds?: number;
+  isFullBookLoaded?: boolean;
+  totalChapters?: number;
   modelsUsed: StorybookModelsUsed;
   characters: CharacterVoice[];
   pages: StorybookPage[];

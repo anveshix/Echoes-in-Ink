@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import { libraryShelfBooks, loadLibraryBook } from "./utils/bookLoader";
 import {
   ALL_CLASSIC_STORYBOOKS,
   EDITION_PALETTES,
@@ -24,7 +23,6 @@ import ExportStudioModal from "./components/ExportStudioModal";
 import FlipbookCornerCurl from "./components/FlipbookCornerCurl";
 import FlipbookTurningLeaf from "./components/FlipbookTurningLeaf";
 import { EchoesInInkMark } from "./components/EchoesInInkMark";
-import CanonicalBookReader from "./components/CanonicalBookReader";
 import { FlockCoverPage } from "./components/FlockCoverPage";
 import { FutureBookshelf } from "./components/FutureBookshelf";
 import {
@@ -34,9 +32,14 @@ import {
   createShelfBook,
   loadPersistedShelfState,
   moveShelfBook,
+  resolveShelfBookStorybook,
+  sanitizeShelfBooksFromStorage,
   savePersistedShelfState,
-  shelfBookToStorybook,
 } from "./data/bookshelf";
+import {
+  ambientChamberScore,
+  resolveScoreMoodForBookId,
+} from "./utils/ambientScore";
 import {
   FLIP_DURATION_MS,
   type FlipDirection,
@@ -50,6 +53,13 @@ import {
   getCinemaPlateIdx,
   resolvePhraseSceneCue,
 } from "./utils/sceneDirector";
+import { loadExpandedStorybook } from "./data/fullBookLoader";
+import {
+  buildChapterIndex,
+  loadReadingProgress,
+  pageUsesStudioAudio,
+  saveReadingProgress,
+} from "./utils/fullBook";
 
 const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V", "VI"];
 
@@ -112,6 +122,9 @@ function getMusicAudioEl(): HTMLAudioElement | null {
 
 // Ensures any storybook (including newly commissioned Managed Agent books) has exact startSec/endSec
 function ensureBookTimeline(book: Storybook): Storybook {
+  if (book.isFullBookLoaded) {
+    return book;
+  }
   const firstTurn = book.pages?.[0]?.dialogueLines?.[0];
   if (typeof firstTurn?.startSec === "number" && typeof firstTurn?.endSec === "number") {
     return book;
@@ -172,8 +185,7 @@ export default function App() {
   // "cover" = Open-Book Title & Commission Folio Spread (Home Page)
   // "crafting" = Open-Book Illuminator's Progress Spread while Managed Agent crafts the edition
   // "reader" = Open-Book Literary & Plate Spread (matches classic_novels_opening_chapters.mp4)
-  const [viewMode, setViewMode] = useState<"cover" | "commission" | "crafting" | "reader" | "canonical">("cover");
-  const [canonicalManifest, setCanonicalManifest] = useState<any>(null);
+  const [viewMode, setViewMode] = useState<"cover" | "commission" | "crafting" | "reader">("cover");
   const [coverSettleSignal, setCoverSettleSignal] = useState<number>(0);
   const [isPageTurning, setIsPageTurning] = useState<boolean>(false);
   const [isRightFolioFading, setIsRightFolioFading] = useState<boolean>(false);
@@ -197,31 +209,9 @@ export default function App() {
     ALL_CLASSIC_STORYBOOKS.map(ensureBookTimeline)
   );
   const [shelfBooks, setShelfBooks] = useState<ShelfBook[]>(() => {
-    const initial = [...buildInitialShelfBooks(ALL_CLASSIC_STORYBOOKS), ...libraryShelfBooks()];
+    const initial = buildInitialShelfBooks(ALL_CLASSIC_STORYBOOKS);
     const saved = loadPersistedShelfState();
-    if (!saved) return initial;
-
-    const mergedMap = new Map<string, ShelfBook>();
-    for (const book of initial) {
-      const ov = saved.overrides?.[book.id];
-      mergedMap.set(book.id, ov ? { ...book, ...ov } : book);
-    }
-    for (const custom of saved.customBooks || []) {
-      mergedMap.set(custom.id, custom);
-    }
-
-    const ordered: ShelfBook[] = [];
-    for (const id of saved.order || []) {
-      const found = mergedMap.get(id);
-      if (found) {
-        ordered.push(found);
-        mergedMap.delete(id);
-      }
-    }
-    for (const rest of mergedMap.values()) {
-      ordered.push(rest);
-    }
-    return ordered;
+    return sanitizeShelfBooksFromStorage(initial, saved);
   });
   const [addBookModalOpen, setAddBookModalOpen] = useState<boolean>(false);
   const [isScrolledPastHero, setIsScrolledPastHero] = useState<boolean>(false);
@@ -271,9 +261,80 @@ export default function App() {
   // Audio Playback & Chamber Score State
   const [isPlayingAudio, setIsPlayingAudio] = useState<boolean>(false);
   const [isMusicEnabled, setIsMusicEnabled] = useState<boolean>(true);
+  const [audioVolume, setAudioVolume] = useState<number>(() => {
+    try {
+      if (typeof window !== "undefined" && window.localStorage) {
+        const savedVol = window.localStorage.getItem("echoes_in_ink_volume_v1");
+        if (savedVol !== null && savedVol.trim() !== "") {
+          const raw = Number(savedVol);
+          if (Number.isFinite(raw) && raw >= 0 && raw <= 1) return raw;
+        }
+      }
+    } catch {}
+    return 0.85;
+  });
+  const [fontScale, setFontScale] = useState<number>(() => {
+    try {
+      if (typeof window !== "undefined" && window.localStorage) {
+        const savedScale = window.localStorage.getItem("echoes_in_ink_font_scale_v1");
+        if (savedScale !== null && savedScale.trim() !== "") {
+          const raw = Number(savedScale);
+          if (Number.isFinite(raw) && raw >= 0.85 && raw <= 1.3) return raw;
+        }
+      }
+    } catch {}
+    return 1;
+  });
   const [isSynthesizingAudio, setIsSynthesizingAudio] = useState<boolean>(false);
   const [isRegeneratingPlate, setIsRegeneratingPlate] = useState<boolean>(false);
   const [statusNote, setStatusNote] = useState<string | null>(null);
+
+  const MUSIC_AMBIENT_BASE = 0.28;
+  const computeMusicVolume = (
+    userVol: number,
+    musicEnabled: boolean,
+    narrating: boolean,
+    duckRatio?: number
+  ) => {
+    if (!musicEnabled) return 0;
+    const duck = typeof duckRatio === "number" && duckRatio >= 0 && duckRatio <= 1 ? duckRatio : 0.18;
+    return Math.max(0, Math.min(1, userVol * MUSIC_AMBIENT_BASE * (narrating ? duck : 1)));
+  };
+
+  useEffect(() => {
+    try {
+      if (typeof window !== "undefined" && window.localStorage) {
+        window.localStorage.setItem("echoes_in_ink_font_scale_v1", String(fontScale));
+      }
+    } catch {}
+  }, [fontScale]);
+
+  useEffect(() => {
+    try {
+      if (typeof window !== "undefined" && window.localStorage) {
+        window.localStorage.setItem("echoes_in_ink_volume_v1", String(audioVolume));
+      }
+    } catch {}
+    const masterEl = getMasterAudioEl();
+    if (masterEl) masterEl.volume = audioVolume;
+    const musicEl = getMusicAudioEl();
+    if (musicEl) {
+      const targetVol = computeMusicVolume(
+        audioVolume,
+        isMusicEnabled,
+        isPlayingAudio,
+        storybook.musicDuckVolume
+      );
+      musicEl.volume = targetVol;
+    }
+    if (isMusicEnabled) {
+      ambientChamberScore.setVolume(
+        isPlayingAudio ? audioVolume * (storybook.musicDuckVolume ?? 0.18) : audioVolume
+      );
+    } else {
+      ambientChamberScore.stop();
+    }
+  }, [audioVolume, isMusicEnabled, isPlayingAudio, storybook.musicDuckVolume, storybook.backgroundMusicUrl, currentPageIdx]);
 
   // Mutable refs for 60fps/80ms timeline loop so closures never read stale state
   const virtualClockRef = useRef<number>(0);
@@ -282,10 +343,20 @@ export default function App() {
   const activeLineIdxRef = useRef<number>(-1);
   const showOpeningTitleCardRef = useRef<boolean>(false);
   const lastSpokenTurnKeyRef = useRef<string>("");
+  const speechTokenRef = useRef<number>(0);
+  const [savedProgressPageIdx, setSavedProgressPageIdx] = useState<number | null>(null);
+  const [pageJumpDraft, setPageJumpDraft] = useState<string>("1");
 
   currentPageIdxRef.current = currentPageIdx;
   activeLineIdxRef.current = activeLineIdx;
   showOpeningTitleCardRef.current = showOpeningTitleCard;
+
+  useEffect(() => {
+    setPageJumpDraft(String(currentPageIdx + 1));
+    if (viewMode === "reader" && storybook.isFullBookLoaded && currentPageIdx >= 0) {
+      saveReadingProgress(storybook.id, currentPageIdx);
+    }
+  }, [currentPageIdx, viewMode, storybook.id, storybook.isFullBookLoaded]);
 
   // Active Palette CSS Variables
   const activePalette: StorybookPalette =
@@ -342,11 +413,12 @@ export default function App() {
     pageIdx: currentPageIdx,
   });
 
+  const hasArchivalPrimaryPlate = Boolean(plates[0]?.isArchivalScan);
   const resolvedPlateIdx =
     manualPlateIdx !== null
       ? Math.min(manualPlateIdx, plates.length - 1)
       : getCinemaPlateIdx({
-          basePlateIdx: sceneCue.plateIdx,
+          basePlateIdx: hasArchivalPrimaryPlate ? 0 : sceneCue.plateIdx,
           cinemaStep,
           plateCount: plates.length,
         });
@@ -402,8 +474,11 @@ export default function App() {
       : leftPlates[0] || currentPlate;
   const leftDisplayPlateLabel =
     leftDisplayPlate?.plateLabel &&
-    leftDisplayPlate.plateLabel.startsWith("PLATE ") &&
-    !leftDisplayPlate.plateLabel.endsWith("OF I")
+    ((leftDisplayPlate.plateLabel.startsWith("PLATE ") &&
+      !leftDisplayPlate.plateLabel.endsWith("OF I")) ||
+      leftDisplayPlate.isArchivalScan ||
+      leftDisplayPlate.plateLabel.startsWith("CH. ") ||
+      leftDisplayPlate.plateLabel.startsWith("1894 "))
       ? leftDisplayPlate.plateLabel
       : `PLATE ${leftSceneRoman} OF ${totalScenesRoman}`;
   const leftDisplayLines = leftDisplayPage?.dialogueLines || [];
@@ -441,27 +516,171 @@ export default function App() {
   const rightDisplayActiveLine =
     rightDisplayLines[rightResolvedActiveLineIdx] || rightDisplayLines[0];
 
-  // Calculate continuous chapter reading progress [0..1] for the 2px right-page footer filament
+  // Calculate continuous reading progress [0..1] for the 2px right-page footer filament
   const titleEndSec = storybook.titleCardEndSec ?? 2.6;
   const totalDurSec = storybook.totalDurationSeconds || 113.25;
-  const chapterProgress = Math.max(
-    0,
-    Math.min(1, (playbackTimeSec - titleEndSec) / Math.max(1, totalDurSec - titleEndSec))
+  const activeBookPages = storybook.pages || [];
+  const activePage = activeBookPages[currentPageIdx] || activeBookPages[0];
+  const isFullEdition = Boolean(storybook.isFullBookLoaded && activeBookPages.length > 12);
+  const chapterIndex = React.useMemo(
+    () => buildChapterIndex(activeBookPages),
+    [activeBookPages]
   );
+  const chapterProgress = isFullEdition
+    ? Math.max(0, Math.min(1, (currentPageIdx + 1) / Math.max(1, activeBookPages.length)))
+    : Math.max(
+        0,
+        Math.min(1, (playbackTimeSec - titleEndSec) / Math.max(1, totalDurSec - titleEndSec))
+      );
+
+  // Helper to speak a non-MP4 turn with distinct character voice profiles
+  const speakDialogueLine = (
+    line: { text: string; ttsText?: string; voiceName?: string; isDialogue?: boolean },
+    onEnd?: () => void
+  ) => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    try {
+      const token = ++speechTokenRef.current;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(
+        line.ttsText || line.text.replace(/[“”"]/g, "")
+      );
+      const voiceKey = (line.voiceName || "").toLowerCase();
+      if (voiceKey === "charon") {
+        utter.pitch = 0.88;
+        utter.rate = 0.94;
+      } else if (voiceKey === "fenrir") {
+        // Warm, measured Victorian baritone (Dr. Watson)
+        utter.pitch = 0.9;
+        utter.rate = 0.95;
+      } else if (voiceKey === "orus") {
+        // Crisp, keen intellectual tenor (Sherlock Holmes)
+        utter.pitch = 0.97;
+        utter.rate = 1.02;
+      } else if (voiceKey === "aoede") {
+        utter.pitch = 1.07;
+        utter.rate = 0.99;
+      } else {
+        utter.pitch = 1.0;
+        utter.rate = 0.97;
+      }
+      utter.volume = Math.max(0, Math.min(1, audioVolume));
+      const available = window.speechSynthesis.getVoices?.() || [];
+      if (available.length > 0) {
+        const english = available.filter((v) => /^en/i.test(v.lang));
+        if (english.length > 1) {
+          const picked =
+            voiceKey === "charon" || voiceKey === "fenrir"
+              ? english.find((v) => /male|daniel|david|george|thomas|alex|arthur/i.test(v.name)) || english[1]
+              : voiceKey === "orus"
+              ? english.find((v) => /oliver|daniel|arthur|thomas|david|male/i.test(v.name)) || english[Math.min(2, english.length - 1)]
+              : voiceKey === "aoede"
+              ? english.find((v) => /female|samantha|karen|serena|victoria|kate|moira/i.test(v.name)) || english[Math.min(2, english.length - 1)]
+              : english[0];
+          if (picked) utter.voice = picked;
+        }
+      }
+      if (onEnd) {
+        utter.onend = () => {
+          if (speechTokenRef.current === token) {
+            onEnd();
+          }
+        };
+      }
+      window.speechSynthesis.speak(utter);
+    } catch {}
+  };
+
+  // Speak a continuation page sequentially from `startLineIdx` using Web Speech API
+  const playSpeechPageFromLine = (
+    targetBook: Storybook,
+    pageIdx: number,
+    lineIdx: number
+  ) => {
+    const pages = targetBook.pages || [];
+    const targetPage = pages[pageIdx];
+    const lines = targetPage?.dialogueLines || [];
+    const safeLineIdx = Math.max(0, Math.min(lineIdx, Math.max(0, lines.length - 1)));
+    const line = lines[safeLineIdx];
+    if (!line) {
+      stopAllPlayback();
+      return;
+    }
+
+    currentPageIdxRef.current = pageIdx;
+    activeLineIdxRef.current = safeLineIdx;
+    setCurrentPageIdx(pageIdx);
+    setActiveLineIdx(safeLineIdx);
+    lastSpokenTurnKeyRef.current = `${targetBook.id}_${pageIdx}_${safeLineIdx}`;
+
+    const masterEl = getMasterAudioEl();
+    if (masterEl) {
+      masterEl.onloadedmetadata = null;
+      masterEl.pause();
+    }
+
+    const musicEl = getMusicAudioEl();
+    if (isMusicEnabled) {
+      if (musicEl && targetBook.backgroundMusicUrl) {
+        ambientChamberScore.stop();
+        if (musicEl.getAttribute("data-music-src") !== targetBook.backgroundMusicUrl) {
+          musicEl.src = targetBook.backgroundMusicUrl;
+          musicEl.setAttribute("data-music-src", targetBook.backgroundMusicUrl);
+        }
+        musicEl.volume = computeMusicVolume(
+          audioVolume,
+          true,
+          true,
+          targetBook.musicDuckVolume
+        );
+        musicEl.play().catch(() => {});
+      } else {
+        if (musicEl) musicEl.pause();
+        ambientChamberScore.start(
+          resolveScoreMoodForBookId(targetBook.id),
+          audioVolume * (targetBook.musicDuckVolume ?? 0.18)
+        );
+      }
+    } else {
+      if (musicEl) musicEl.pause();
+      ambientChamberScore.stop();
+    }
+
+    setIsPlayingAudio(true);
+    speakDialogueLine(line, () => {
+      if (safeLineIdx + 1 < lines.length) {
+        playSpeechPageFromLine(targetBook, pageIdx, safeLineIdx + 1);
+      } else if (pageIdx + 1 < pages.length) {
+        const nextIdx = pageIdx + 1;
+        clearFlipState();
+        setFlipState({ direction: "next", fromIdx: pageIdx, toIdx: nextIdx });
+        flipTimerRef.current = setTimeout(() => {
+          setFlipState(null);
+          flipTimerRef.current = null;
+        }, FLIP_DURATION_MS);
+        playSpeechPageFromLine(targetBook, nextIdx, 0);
+      } else {
+        stopAllPlayback();
+      }
+    });
+  };
 
   // Stop all active audio & timers cleanly
   const stopAllPlayback = () => {
+    speechTokenRef.current += 1;
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
     const masterEl = getMasterAudioEl();
     if (masterEl) {
+      masterEl.onloadedmetadata = null;
       masterEl.pause();
     }
     const musicEl = getMusicAudioEl();
     if (musicEl) {
       musicEl.pause();
     }
+    ambientChamberScore.stop();
     setIsPlayingAudio(false);
   };
 
@@ -485,6 +704,7 @@ export default function App() {
     const masterEl = getMasterAudioEl();
     const musicEl = getMusicAudioEl();
 
+    speechTokenRef.current += 1;
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
@@ -504,9 +724,11 @@ export default function App() {
     }
 
     // Play the mastered multi-voice + Lyria 3.5 MP4/WAV track if available
-    if (normalized.masterAudioUrl && masterEl) {
+    if (pageUsesStudioAudio(normalized, normalized.pages?.[0]) && masterEl && normalized.masterAudioUrl) {
       if (musicEl) musicEl.pause();
+      ambientChamberScore.stop();
       const currentSrc = masterEl.getAttribute("data-book-src") || "";
+      masterEl.onloadedmetadata = null;
       if (currentSrc !== normalized.masterAudioUrl) {
         masterEl.src = normalized.masterAudioUrl;
         masterEl.setAttribute("data-book-src", normalized.masterAudioUrl);
@@ -515,21 +737,46 @@ export default function App() {
         masterEl.currentTime = startAtSec;
       } catch {
         // Seek applied on loadedmetadata if not yet buffered
+        const targetBookUrl = normalized.masterAudioUrl;
         masterEl.onloadedmetadata = () => {
-          try {
-            masterEl.currentTime = startAtSec;
-          } catch {}
+          if (masterEl.getAttribute("data-book-src") === targetBookUrl) {
+            try {
+              masterEl.currentTime = startAtSec;
+            } catch {}
+          }
         };
       }
-      masterEl.volume = 1.0;
+      masterEl.volume = audioVolume;
       masterEl.play().catch(() => {
         // If browser autoplay blocks unmuted playback before gesture, virtualClockRef still drives visual highlighting
       });
-    } else if (musicEl && isMusicEnabled && normalized.backgroundMusicUrl) {
-      if (masterEl) masterEl.pause();
-      musicEl.src = normalized.backgroundMusicUrl;
-      musicEl.volume = 0.16;
-      musicEl.play().catch(() => {});
+    } else {
+      if (masterEl) {
+        masterEl.onloadedmetadata = null;
+        masterEl.pause();
+      }
+      if (isMusicEnabled) {
+        if (musicEl && normalized.backgroundMusicUrl) {
+          ambientChamberScore.stop();
+          if (musicEl.getAttribute("data-music-src") !== normalized.backgroundMusicUrl) {
+            musicEl.src = normalized.backgroundMusicUrl;
+            musicEl.setAttribute("data-music-src", normalized.backgroundMusicUrl);
+          }
+          musicEl.volume = computeMusicVolume(
+            audioVolume,
+            true,
+            true,
+            normalized.musicDuckVolume
+          );
+          musicEl.play().catch(() => {});
+        } else {
+          if (musicEl) musicEl.pause();
+          ambientChamberScore.start(resolveScoreMoodForBookId(normalized.id), audioVolume);
+        }
+      } else {
+        if (musicEl) musicEl.pause();
+        ambientChamberScore.stop();
+      }
     }
 
     setIsPlayingAudio(true);
@@ -543,6 +790,13 @@ export default function App() {
     lastWallClockMsRef.current = typeof performance !== "undefined" ? performance.now() : Date.now();
 
     const intervalId = setInterval(() => {
+      const pages = storybook.pages || [];
+      const curPage = pages[currentPageIdxRef.current];
+      // Continuation pages are driven by Web Speech utterance onend callbacks, not the opening MP4 clock
+      if (curPage?.useSpeechNarration) {
+        return;
+      }
+
       const nowMs = typeof performance !== "undefined" ? performance.now() : Date.now();
       const dtSec = Math.min(0.25, Math.max(0, (nowMs - lastWallClockMsRef.current) / 1000));
       lastWallClockMsRef.current = nowMs;
@@ -551,7 +805,7 @@ export default function App() {
       let tSec = virtualClockRef.current;
 
       if (
-        storybook.masterAudioUrl &&
+        pageUsesStudioAudio(storybook, curPage) &&
         masterEl &&
         !masterEl.paused &&
         !masterEl.ended &&
@@ -585,12 +839,14 @@ export default function App() {
         setTimeout(() => setIsDioramaUnfolding(false), 1350);
       }
 
-      // 2. Determine active folio index `targetPageIdx` from `pages[pIdx].startSec`
-      const pages = storybook.pages || [];
+      // 2. Determine active folio index `targetPageIdx` ONLY across pages that have real numeric `startSec`
       let targetPageIdx = 0;
       for (let pIdx = 0; pIdx < pages.length; pIdx++) {
-        const pStart = pages[pIdx].startSec ?? 0;
-        if (tSec >= pStart) {
+        const p = pages[pIdx];
+        if (p.useSpeechNarration || typeof p.startSec !== "number") {
+          break;
+        }
+        if (tSec >= p.startSec) {
           targetPageIdx = pIdx;
         } else {
           break;
@@ -649,7 +905,7 @@ export default function App() {
 
         // If this is a custom commissioned book without a single masterAudioUrl, speak the active turn
         if (
-          !storybook.masterAudioUrl &&
+          !pageUsesStudioAudio(storybook, pages[targetPageIdx]) &&
           targetLineIdx >= 0 &&
           targetLineIdx < fLines.length
         ) {
@@ -658,52 +914,58 @@ export default function App() {
             lastSpokenTurnKeyRef.current = turnKey;
             const line = fLines[targetLineIdx];
             if (line.audioDataUrl && masterEl) {
+              masterEl.volume = audioVolume;
               masterEl.src = line.audioDataUrl;
               masterEl.play().catch(() => {});
-            } else if (typeof window !== "undefined" && "speechSynthesis" in window) {
-              try {
-                window.speechSynthesis.cancel();
-                const utter = new SpeechSynthesisUtterance(
-                  line.ttsText || line.text.replace(/[“”"]/g, "")
-                );
-                utter.rate = 0.98;
-                window.speechSynthesis.speak(utter);
-              } catch {}
+            } else {
+              speakDialogueLine(line);
             }
           }
         }
       }
 
-      // 4. Stop cleanly at end of chapter
+      // 4. At the end of the studio opening recording, seamlessly continue into Chapter I continuation pages if loaded
       if (tSec >= totalDur) {
-        stopAllPlayback();
+        const nextIdx = currentPageIdxRef.current + 1;
+        if (nextIdx < pages.length && pages[nextIdx]?.useSpeechNarration) {
+          clearFlipState();
+          setFlipState({ direction: "next", fromIdx: currentPageIdxRef.current, toIdx: nextIdx });
+          flipTimerRef.current = setTimeout(() => {
+            setFlipState(null);
+            flipTimerRef.current = null;
+          }, FLIP_DURATION_MS);
+          playSpeechPageFromLine(storybook, nextIdx, 0);
+        } else {
+          stopAllPlayback();
+        }
       }
     }, 80);
 
     return () => clearInterval(intervalId);
   }, [isPlayingAudio, viewMode, storybook]);
 
-  // Seek directly to a specific folio & turn (and continue auto-narration from there)
+  // Seek directly to a specific folio & turn (optional `autoPlay` lets silent reading turn pages calmly)
   const seekToFolioAndTurn = (
     pageIdx: number,
     lineIdx: number,
-    options?: { skipTransition?: boolean }
+    options?: { skipTransition?: boolean; autoPlay?: boolean }
   ) => {
     const pages = storybook.pages || [];
-    const targetPage = pages[pageIdx] || pages[0];
+    const safePageIdx = Math.max(0, Math.min(pageIdx, Math.max(0, pages.length - 1)));
+    const targetPage = pages[safePageIdx] || pages[0];
     const lines = targetPage?.dialogueLines || [];
     const safeLineIdx = Math.max(0, Math.min(lineIdx, Math.max(0, lines.length - 1)));
     const targetLine = lines[safeLineIdx];
     const targetSec = targetLine?.startSec ?? targetPage?.startSec ?? 5.4;
 
     const prevSceneIdx = pages[currentPageIdx]?.sceneIdx ?? currentPageIdx;
-    const nextSceneIdx = targetPage?.sceneIdx ?? pageIdx;
+    const nextSceneIdx = targetPage?.sceneIdx ?? safePageIdx;
 
     setShowOpeningTitleCard(false);
     showOpeningTitleCardRef.current = false;
     setManualPlateIdx(null);
 
-    if (!options?.skipTransition && pageIdx !== currentPageIdx) {
+    if (!options?.skipTransition && safePageIdx !== currentPageIdx) {
       if (prevSceneIdx === nextSceneIdx) {
         setIsRightFolioFading(true);
         setTimeout(() => setIsRightFolioFading(false), 450);
@@ -715,9 +977,38 @@ export default function App() {
       }
     }
 
-    currentPageIdxRef.current = pageIdx;
+    currentPageIdxRef.current = safePageIdx;
+    setCurrentPageIdx(safePageIdx);
+
+    const isContinuation = Boolean(targetPage?.useSpeechNarration);
+    const shouldPlay =
+      options?.autoPlay !== undefined
+        ? options.autoPlay
+        : isContinuation
+        ? isPlayingAudio
+        : true;
+
+    if (isContinuation) {
+      const masterEl = getMasterAudioEl();
+      if (masterEl) {
+        masterEl.onloadedmetadata = null;
+        masterEl.pause();
+      }
+      if (shouldPlay) {
+        playSpeechPageFromLine(storybook, safePageIdx, safeLineIdx);
+      } else {
+        speechTokenRef.current += 1;
+        if (typeof window !== "undefined" && "speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        activeLineIdxRef.current = -1;
+        setActiveLineIdx(-1);
+        setIsPlayingAudio(false);
+      }
+      return;
+    }
+
     activeLineIdxRef.current = safeLineIdx;
-    setCurrentPageIdx(pageIdx);
     setActiveLineIdx(safeLineIdx);
 
     virtualClockRef.current = targetSec;
@@ -725,16 +1016,49 @@ export default function App() {
     setPlaybackTimeSec(targetSec);
 
     const masterEl = getMasterAudioEl();
-    if (storybook.masterAudioUrl && masterEl) {
+    const musicEl = getMusicAudioEl();
+    if (pageUsesStudioAudio(storybook, targetPage) && masterEl && storybook.masterAudioUrl) {
+      speechTokenRef.current += 1;
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (musicEl) musicEl.pause();
+      ambientChamberScore.stop();
       const currentSrc = masterEl.getAttribute("data-book-src") || "";
       if (currentSrc !== storybook.masterAudioUrl) {
         masterEl.src = storybook.masterAudioUrl;
         masterEl.setAttribute("data-book-src", storybook.masterAudioUrl);
       }
+      masterEl.volume = audioVolume;
       try {
         masterEl.currentTime = targetSec;
       } catch {}
       masterEl.play().catch(() => {});
+    } else {
+      lastSpokenTurnKeyRef.current = `${storybook.id}_${safePageIdx}_${safeLineIdx}`;
+      if (targetLine) {
+        if (targetLine.audioDataUrl && masterEl) {
+          masterEl.volume = audioVolume;
+          masterEl.src = targetLine.audioDataUrl;
+          masterEl.play().catch(() => {});
+        } else {
+          speakDialogueLine(targetLine);
+        }
+      }
+      if (isMusicEnabled) {
+        if (musicEl && storybook.backgroundMusicUrl) {
+          ambientChamberScore.stop();
+          musicEl.volume = computeMusicVolume(
+            audioVolume,
+            true,
+            true,
+            storybook.musicDuckVolume
+          );
+          musicEl.play().catch(() => {});
+        } else {
+          ambientChamberScore.start(resolveScoreMoodForBookId(storybook.id), audioVolume);
+        }
+      }
     }
     setIsPlayingAudio(true);
   };
@@ -778,6 +1102,8 @@ export default function App() {
     clearFlipState();
     stopAllPlayback();
     const normalized = ensureBookTimeline(book);
+    const savedPage = loadReadingProgress(normalized.id);
+    setSavedProgressPageIdx(savedPage && savedPage > 0 ? savedPage : null);
     setStorybook(normalized);
     setCurrentPageIdx(0);
     setActiveLineIdx(-1);
@@ -790,6 +1116,20 @@ export default function App() {
 
     // Automatically begin narrating the volume from t = 0.0s (Title Card -> Page Turn -> Highlighted Narration)
     startBookNarration(normalized, startFromTitleCard ? 0 : 5.4, startFromTitleCard);
+
+    // Lazily expand complete unabridged public-domain text (e.g., all 61 chapters of Pride and Prejudice)
+    if (!normalized.isFullBookLoaded) {
+      const openingId = normalized.id;
+      loadExpandedStorybook(normalized).then((expanded) => {
+        if (!expanded.isFullBookLoaded) return;
+        setLibrary((prev) =>
+          prev.map((item) => (item.id === openingId ? expanded : item))
+        );
+        setStorybook((prev) =>
+          prev.id === openingId ? expanded : prev
+        );
+      });
+    }
   };
 
   // Turn back to the Title & Commission Folio
@@ -865,52 +1205,116 @@ export default function App() {
   };
 
   const handleOpenShelfBook = (book: ShelfBook) => {
-    if (book.libraryBookId) {
-      // Complete public-domain edition, page by page (public/books/<id>/)
-      loadLibraryBook(book.libraryBookId)
-        .then((full) => handleOpenExistingBook(full, false))
-        .catch((err) => {
-          console.error(err);
-          window.alert(`Could not open this book (पुस्तक नहीं खुली): ${err?.message || err}`);
-        });
-      return;
-    }
-    if (book.classicBookId) {
-      const found = library.find((item) => item.id === book.classicBookId);
-      if (found) {
-        handleOpenExistingBook(found, true);
-        return;
-      }
-    }
-    const playable = shelfBookToStorybook(book, INITIAL_SHOWCASE_STORYBOOK);
-    handleOpenExistingBook(playable, false);
+    const targetBook = resolveShelfBookStorybook(book, library);
+    const openWithTitleCard = book.category === "classic" && Boolean(book.classicBookId);
+    handleOpenExistingBook(targetBook, openWithTitleCard);
   };
 
   // Toggle Pause / Resume Narration
   const handleToggleNarration = () => {
     const masterEl = getMasterAudioEl();
+    const musicEl = getMusicAudioEl();
+    const curPage = storybook.pages?.[currentPageIdx];
     if (isPlayingAudio) {
       stopAllPlayback();
+    } else if (curPage?.useSpeechNarration) {
+      const resumeLineIdx =
+        activeLineIdx >= 0 && activeLineIdx < (curPage.dialogueLines?.length || 0)
+          ? activeLineIdx
+          : 0;
+      playSpeechPageFromLine(storybook, currentPageIdx, resumeLineIdx);
     } else {
       const resumeSec =
         playbackTimeSec >= (storybook.totalDurationSeconds || 113) - 1
           ? 0
           : playbackTimeSec;
-      if (storybook.masterAudioUrl && masterEl) {
+      if (pageUsesStudioAudio(storybook, curPage) && masterEl && storybook.masterAudioUrl) {
+        if (musicEl) musicEl.pause();
+        ambientChamberScore.stop();
         const currentSrc = masterEl.getAttribute("data-book-src") || "";
         if (currentSrc !== storybook.masterAudioUrl) {
           masterEl.src = storybook.masterAudioUrl;
           masterEl.setAttribute("data-book-src", storybook.masterAudioUrl);
         }
+        masterEl.volume = audioVolume;
         try {
           masterEl.currentTime = resumeSec;
         } catch {}
         masterEl.play().catch(() => {});
+      } else {
+        lastSpokenTurnKeyRef.current = "";
+        const resumeLine =
+          activeLineIdx >= 0 && activeLineIdx < (curPage?.dialogueLines?.length || 0)
+            ? curPage?.dialogueLines?.[activeLineIdx]
+            : curPage?.dialogueLines?.[0];
+        if (resumeLine && !showOpeningTitleCard) {
+          if (resumeLine.audioDataUrl && masterEl) {
+            masterEl.volume = audioVolume;
+            masterEl.src = resumeLine.audioDataUrl;
+            masterEl.play().catch(() => {});
+          } else {
+            speakDialogueLine(resumeLine);
+          }
+        }
+        if (isMusicEnabled) {
+          if (musicEl && storybook.backgroundMusicUrl) {
+            ambientChamberScore.stop();
+            if (musicEl.getAttribute("data-music-src") !== storybook.backgroundMusicUrl) {
+              musicEl.src = storybook.backgroundMusicUrl;
+              musicEl.setAttribute("data-music-src", storybook.backgroundMusicUrl);
+            }
+            musicEl.volume = computeMusicVolume(
+              audioVolume,
+              true,
+              true,
+              storybook.musicDuckVolume
+            );
+            musicEl.play().catch(() => {});
+          } else {
+            ambientChamberScore.start(
+              resolveScoreMoodForBookId(storybook.id),
+              audioVolume * (storybook.musicDuckVolume ?? 0.18)
+            );
+          }
+        }
       }
       virtualClockRef.current = resumeSec;
       lastWallClockMsRef.current = typeof performance !== "undefined" ? performance.now() : Date.now();
       setIsPlayingAudio(true);
     }
+  };
+
+  const handleToggleMusic = () => {
+    setIsMusicEnabled((prev) => {
+      const next = !prev;
+      const musicEl = getMusicAudioEl();
+      const curPage = storybook.pages?.[currentPageIdx];
+      if (!next) {
+        if (musicEl) musicEl.pause();
+        ambientChamberScore.stop();
+      } else if (!pageUsesStudioAudio(storybook, curPage)) {
+        if (musicEl && storybook.backgroundMusicUrl) {
+          ambientChamberScore.stop();
+          if (musicEl.getAttribute("data-music-src") !== storybook.backgroundMusicUrl) {
+            musicEl.src = storybook.backgroundMusicUrl;
+            musicEl.setAttribute("data-music-src", storybook.backgroundMusicUrl);
+          }
+          musicEl.volume = computeMusicVolume(
+            audioVolume,
+            true,
+            isPlayingAudio,
+            storybook.musicDuckVolume
+          );
+          musicEl.play().catch(() => {});
+        } else if (isPlayingAudio) {
+          ambientChamberScore.start(
+            resolveScoreMoodForBookId(storybook.id),
+            audioVolume * (storybook.musicDuckVolume ?? 0.18)
+          );
+        }
+      }
+      return next;
+    });
   };
 
   // Reset ambient cinema step cleanly whenever phrase or folio changes so phrase cues appear right away
@@ -1154,9 +1558,6 @@ export default function App() {
 
   return (
     <div style={paletteCssVars} className="archival-paper-surface">
-      {viewMode === "canonical" && canonicalManifest && (
-        <CanonicalBookReader manifest={canonicalManifest} onClose={() => setViewMode("cover")} />
-      )}
       {showGlobalHomeButton && (
         <button
           type="button"
@@ -1217,22 +1618,6 @@ export default function App() {
                 className="stir-nav-link"
               >
                 Reader
-              </button>
-              <button
-                type="button"
-                onClick={async () => {
-                  try {
-                    const response = await fetch("/books/pride-and-prejudice/manifest.json");
-                    if (!response.ok) throw new Error("Book manifest could not be loaded");
-                    setCanonicalManifest(await response.json());
-                    setViewMode("canonical");
-                  } catch (error) {
-                    setStatusNote(error instanceof Error ? error.message : "Book could not be opened");
-                  }
-                }}
-                className="stir-nav-link"
-              >
-                Pride &amp; Prejudice
               </button>
               <button
                 type="button"
@@ -1863,7 +2248,7 @@ export default function App() {
             <div
               className="austen-opening-title-card"
               onClick={() => seekToFolioAndTurn(0, 0)}
-              title="Click to turn immediately to Folio I.1"
+              title={`Click to turn immediately to ${storybook.pages?.[0]?.folioLabel || "Folio I.1"}`}
             >
               <div className="austen-opening-title-inner">
                 <div>
@@ -1951,13 +2336,15 @@ export default function App() {
                       src={
                         storybook.charSheetImageUrl ||
                         storybook.coverImageUrl ||
-                        "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/01_pride_and_prejudice_char_sheet.jpg"
+                        storybook.pages?.[0]?.imageUrl
                       }
                       alt={`${storybook.title} Character Reference Sheet`}
                       style={{
                         width: "100%",
                         height: "100%",
-                        objectFit: "cover",
+                        objectFit: "contain",
+                        objectPosition: "center center",
+                        backgroundColor: "var(--folio-paper)",
                         display: "block",
                       }}
                     />
@@ -1975,7 +2362,11 @@ export default function App() {
                       marginBottom: "6px",
                     }}
                   >
-                    ILLUSTRATED EDITION &nbsp;·&nbsp; GEMINI 3.8 FLASH TTS CAST &nbsp;·&nbsp; LYRIA 3.5 SCORE
+                    {storybook.isFullBookLoaded
+                      ? `COMPLETE EDITION  ·  ${storybook.totalChapters || chapterIndex.length} CHAPTERS  ·  ${storybook.pages.length.toLocaleString()} FOLIOS`
+                      : storybook.masterAudioUrl
+                      ? "ILLUSTRATED EDITION  ·  MULTI-VOICE CAST  ·  SCORED ACCOMPANIMENT"
+                      : "ILLUSTRATED FOLIO  ·  VOICE & SCORE"}
                   </div>
 
                   <div
@@ -2046,8 +2437,19 @@ export default function App() {
                           referrerPolicy="no-referrer"
                           alt={plate.title || leftDisplayPage?.imageCaption}
                           aria-hidden={!isActive}
+                          onError={(e) => {
+                            if (leftPlates.length > 1) {
+                              e.currentTarget.style.display = "none";
+                            }
+                          }}
                           className={`scene-plate-layer ${
-                            idx === 0 ? "is-diorama" : ""
+                            plate.isArchivalScan
+                              ? plate.blendMode === "normal"
+                                ? "is-archival-scan is-archival-normal"
+                                : "is-archival-scan"
+                              : idx === 0
+                                ? "is-diorama"
+                                : ""
                           } ${
                             isActive ? `is-active ${leftCameraClass}` : "is-inactive"
                           }`}
@@ -2066,11 +2468,28 @@ export default function App() {
 
                   {/* Quiet Archival Caption Row inside Mat (zero buttons below the illustration) */}
                   <div className="austen-plate-caption-row">
-                    <span className="austen-plate-number">
+                    <span className="austen-plate-number" style={{ whiteSpace: "nowrap", flexShrink: 0 }}>
                       {leftDisplayPlateLabel}
                     </span>
-                    <span className="austen-plate-caption">
-                      {leftDisplayPlate?.title || leftDisplayPage?.imageCaption}
+                    <span className="austen-plate-caption" style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                      {leftDisplayPlate?.sourceUrl ? (
+                        <a
+                          href={leftDisplayPlate.sourceUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="austen-plate-credit-link"
+                          title={leftDisplayPlate.attribution || "Public-domain Wikimedia Commons artwork"}
+                        >
+                          {leftDisplayPlate.title || leftDisplayPage?.imageCaption} ·{" "}
+                          {leftDisplayPlate.sourceUrl.includes("commons.wikimedia.org")
+                            ? "Commons ↗"
+                            : leftDisplayPlate.sourceUrl.includes("gutenberg.org")
+                            ? "Gutenberg ↗"
+                            : "Source ↗"}
+                        </a>
+                      ) : (
+                        leftDisplayPlate?.title || leftDisplayPage?.imageCaption
+                      )}
                     </span>
                   </div>
                 </div>
@@ -2120,8 +2539,8 @@ export default function App() {
                       {rightDisplayActiveLineIdx >= 0 && rightDisplayActiveLineIdx < 999
                         ? rightDisplayActiveLine?.speakerLabel ||
                           rightDisplayActiveLine?.speaker?.toUpperCase() ||
-                          "NARRATOR"
-                        : "NARRATOR"}
+                          (storybook.characters?.find((c) => /narrat/i.test(c.role) || /narrat/i.test(c.name))?.name?.toUpperCase() || "NARRATOR")
+                        : storybook.characters?.find((c) => /narrat/i.test(c.role) || /narrat/i.test(c.name))?.name?.toUpperCase() || "NARRATOR"}
                     </span>
                     <span className="austen-speaker-role">
                       {"  —  "}
@@ -2140,30 +2559,38 @@ export default function App() {
                     className={`austen-margin-link ${
                       isPlayingAudio ? "is-active" : ""
                     }`}
-                    style={{ fontSize: "11px" }}
+                    style={{ fontSize: "11px", whiteSpace: "nowrap", flexShrink: 0 }}
                     title="Toggle synchronized audiobook narration"
                   >
-                    {formatTimecode(playbackTimeSec)} / {formatTimecode(totalDurSec)}{" "}
-                    &nbsp;·&nbsp; {isPlayingAudio ? "PAUSE" : "LISTEN"}
+                    {rightDisplayPage?.useSpeechNarration
+                      ? `PAGE ${rightDisplayPageIdx + 1} / ${storybook.pages.length}  ·  ${isPlayingAudio ? "PAUSE" : "LISTEN"}`
+                      : `${formatTimecode(playbackTimeSec)} / ${formatTimecode(totalDurSec)}  ·  ${isPlayingAudio ? "PAUSE" : "LISTEN"}`}
                   </button>
                 </div>
 
                 {/* Right-Page Literary Body: 3-State Paragraph Ink Highlighting */}
-                <div className="austen-folio-body">
+                <div
+                  className="austen-folio-body"
+                  style={
+                    fontScale !== 1
+                      ? { fontSize: `calc(clamp(20px, 1.38vw, 26px) * ${fontScale})` }
+                      : undefined
+                  }
+                >
                   {rightDisplayLines.map((line, idx) => {
                     const prevSpeaker =
                       idx > 0 ? rightDisplayLines[idx - 1]?.speaker : null;
                     const showRubric =
-                      Boolean(line.isDialogue) && line.speaker !== prevSpeaker;
+                      Boolean(line.isDialogue) &&
+                      Boolean(line.speakerLabel) &&
+                      line.speaker !== prevSpeaker;
 
-                    // Exact 3-state turn logic from render_audiobook_video.py:
-                    // - activeLineIdx === -1: pre-speech on folio -> all turns in state-future (38% ink)
-                    // - activeLineIdx === 999: post-speech on folio -> all turns in state-past (50% ink)
-                    // - idx === activeLineIdx: currently spoken turn -> state-active (100% ink + sage rubric)
-                    // - idx < activeLineIdx: completed turn -> state-past (50% ink)
-                    // - idx > activeLineIdx: upcoming turn -> state-future (38% ink)
+                    // On continuation pages, keep prose crisp 100% ink when reading silently,
+                    // and apply 3-state highlight only while audio narration is active.
                     const turnStateClass =
-                      rightDisplayActiveLineIdx === -1
+                      rightDisplayPage?.useSpeechNarration && !isPlayingAudio
+                        ? "state-active"
+                        : rightDisplayActiveLineIdx === -1
                         ? "state-future"
                         : rightDisplayActiveLineIdx === 999
                         ? "state-past"
@@ -2173,19 +2600,32 @@ export default function App() {
                         ? "state-past"
                         : "state-future";
 
+                    const showDropCap =
+                      idx === 0 &&
+                      !line.isDialogue &&
+                      rightDisplayPage?.isChapterStart !== false;
+
                     return (
                       <div
                         key={idx}
-                        onClick={() => seekToFolioAndTurn(rightDisplayPageIdx, idx)}
+                        onClick={() =>
+                          seekToFolioAndTurn(rightDisplayPageIdx, idx, { autoPlay: true })
+                        }
                         className={`austen-turn-block ${turnStateClass}`}
-                        title="Click paragraph to seek narration here"
+                        title="Click paragraph to read aloud from here"
                       >
                         {showRubric && (
                           <div className="austen-turn-rubric">
                             {line.speakerLabel || line.speaker.toUpperCase()}
                           </div>
                         )}
-                        <p className="austen-turn-text">{line.text}</p>
+                        <p
+                          className={`austen-turn-text ${
+                            showDropCap ? "has-drop-cap" : ""
+                          }`}
+                        >
+                          {line.text}
+                        </p>
                       </div>
                     );
                   })}
@@ -2300,6 +2740,60 @@ export default function App() {
               <span>·</span>
               <button
                 type="button"
+                onClick={handleToggleMusic}
+                className={`austen-margin-link ${
+                  isMusicEnabled ? "is-active" : ""
+                }`}
+                aria-pressed={isMusicEnabled}
+                title={
+                  storybook.musicAttribution
+                    ? `${storybook.musicAttribution} (automatically ducks to ${Math.round((storybook.musicDuckVolume ?? 0.18) * 100)}% during narration)`
+                    : storybook.masterAudioUrl
+                    ? "Score is mixed into the master opening recording"
+                    : "Toggle background chamber score"
+                }
+              >
+                {isMusicEnabled ? "MUSIC ON" : "MUSIC OFF"}
+              </button>
+              <label className="austen-volume-control" title="Adjust narration & music volume">
+                <span className="austen-volume-label">VOL</span>
+                <input
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.05}
+                  value={audioVolume}
+                  onChange={(e) => setAudioVolume(Number(e.target.value))}
+                  aria-label="Narration and music volume"
+                  className="austen-volume-slider"
+                />
+              </label>
+              <span>·</span>
+              <span className="austen-font-scale-controls" aria-label="Text size">
+                <button
+                  type="button"
+                  onClick={() => setFontScale((s) => Math.max(0.85, Number((s - 0.05).toFixed(2))))}
+                  disabled={fontScale <= 0.85}
+                  className="austen-margin-link"
+                  aria-label="Decrease text size"
+                  title="Decrease reading text size"
+                >
+                  A−
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFontScale((s) => Math.min(1.3, Number((s + 0.05).toFixed(2))))}
+                  disabled={fontScale >= 1.3}
+                  className="austen-margin-link"
+                  aria-label="Increase text size"
+                  title="Increase reading text size"
+                >
+                  A+
+                </button>
+              </span>
+              <span>·</span>
+              <button
+                type="button"
                 onClick={() => startBookNarration(storybook, 0, true)}
                 className="austen-margin-link"
               >
@@ -2362,22 +2856,114 @@ export default function App() {
                 &lsaquo; PREV FOLIO
               </button>
               <span>
-                {storybook.pages.map((p, pIdx) => (
-                  <React.Fragment key={p.pageNumber}>
-                    {pIdx > 0 && " · "}
-                    <button
-                      type="button"
-                      onClick={() => flipToFolio(pIdx, 0)}
-                      className={`austen-margin-link ${
-                        pIdx === currentPageIdx && !showOpeningTitleCard
-                          ? "is-active"
-                          : ""
-                      }`}
+                {isFullEdition ? (
+                  <span className="austen-fullbook-nav">
+                    <label className="austen-chapter-label" title="Jump to any chapter">
+                      <select
+                        aria-label="Jump to chapter"
+                        className="austen-chapter-select"
+                        value={
+                          chapterIndex.find(
+                            (entry) =>
+                              currentPageIdx >= entry.startPageIdx &&
+                              currentPageIdx < entry.startPageIdx + entry.pageCount
+                          )?.startPageIdx ?? 0
+                        }
+                        onChange={(e) => {
+                          const targetIdx = Number(e.target.value);
+                          if (Number.isFinite(targetIdx)) {
+                            flipToFolio(targetIdx, 0);
+                          }
+                        }}
+                      >
+                        {chapterIndex.map((entry) => (
+                          <option key={entry.chapterTitle} value={entry.startPageIdx}>
+                            {entry.chapterTitle} (p. {entry.startPageIdx + 1})
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <span>·</span>
+                    <form
+                      className="austen-page-jump-form"
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        const parsed = Number.parseInt(pageJumpDraft, 10);
+                        if (Number.isFinite(parsed)) {
+                          const target = Math.max(
+                            0,
+                            Math.min(storybook.pages.length - 1, parsed - 1)
+                          );
+                          flipToFolio(target, 0);
+                        } else {
+                          setPageJumpDraft(String(currentPageIdx + 1));
+                        }
+                      }}
                     >
-                      {`${storybook.roman || "I"}.${pIdx + 1}`}
-                    </button>
-                  </React.Fragment>
-                ))}
+                      <span>PAGE</span>
+                      <input
+                        type="number"
+                        min={1}
+                        max={storybook.pages.length}
+                        value={pageJumpDraft}
+                        onChange={(e) => setPageJumpDraft(e.target.value)}
+                        onBlur={() => {
+                          const parsed = Number.parseInt(pageJumpDraft, 10);
+                          if (Number.isFinite(parsed)) {
+                            const target = Math.max(
+                              0,
+                              Math.min(storybook.pages.length - 1, parsed - 1)
+                            );
+                            if (target !== currentPageIdx) {
+                              flipToFolio(target, 0);
+                            }
+                          } else {
+                            setPageJumpDraft(String(currentPageIdx + 1));
+                          }
+                        }}
+                        aria-label="Go to page number"
+                        className="austen-page-jump-input"
+                      />
+                      <span>/ {storybook.pages.length}</span>
+                    </form>
+                    {savedProgressPageIdx !== null &&
+                      savedProgressPageIdx > 0 &&
+                      savedProgressPageIdx < storybook.pages.length &&
+                      savedProgressPageIdx !== currentPageIdx && (
+                        <>
+                          <span>·</span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const target = savedProgressPageIdx;
+                              setSavedProgressPageIdx(null);
+                              flipToFolio(target, 0);
+                            }}
+                            className="austen-margin-link is-active"
+                          >
+                            RESUME P.{savedProgressPageIdx + 1}
+                          </button>
+                        </>
+                      )}
+                  </span>
+                ) : (
+                  storybook.pages.map((p, pIdx) => (
+                    <React.Fragment key={p.pageNumber}>
+                      {pIdx > 0 && " · "}
+                      <button
+                        type="button"
+                        onClick={() => flipToFolio(pIdx, 0)}
+                        className={`austen-margin-link ${
+                          pIdx === currentPageIdx && !showOpeningTitleCard
+                            ? "is-active"
+                            : ""
+                        }`}
+                      >
+                        {`${storybook.roman || "I"}.${pIdx + 1}`}
+                      </button>
+                    </React.Fragment>
+                  ))
+                )}
               </span>
               <button
                 type="button"
@@ -2550,7 +3136,7 @@ export default function App() {
                     src={
                       storybook.charSheetImageUrl ||
                       storybook.coverImageUrl ||
-                      "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/01_pride_and_prejudice_char_sheet.jpg"
+                      storybook.pages?.[0]?.imageUrl
                     }
                     alt={`${storybook.title} Character Reference Sheet`}
                     style={{

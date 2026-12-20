@@ -66,6 +66,19 @@ export const EDITION_PALETTES: Record<string, { label: string; palette: Storyboo
       coverSpine: "#4A281B",
     },
   },
+  levantine: {
+    label: "Cedar & Gold Foil (Kahlil Gibran)",
+    palette: {
+      paper: "#F8F4EB",
+      card: "#EFE8D8",
+      ink: "#1E1B16",
+      muted: "#756B5B",
+      accent: "#9B7424",
+      rule: "#D6CCB6",
+      coverCloth: "#1A2923",
+      coverSpine: "#101A16",
+    },
+  },
 };
 
 export const VISUAL_STYLE_PRESETS = [
@@ -211,6 +224,20 @@ export const CLASSIC_LITERATURE_PRESETS: ClassicPreset[] = [
     narratorVoice: "Charon",
     accentColor: "#B85733",
     palette: EDITION_PALETTES.americana.palette,
+  },
+  {
+    id: "06_the_prophet",
+    title: "The Prophet",
+    author: "Kahlil Gibran",
+    year: "1923",
+    gutenbergId: 58585,
+    tagline: "Book VI · Twenty-Eight Poetic Discourses — Orphalese",
+    defaultPrompt:
+      "Present the complete 1923 edition of Kahlil Gibran's The Prophet with Narrator (Kore), Almustafa (Orus), and Almitra (Aoede), paired with 1923 archival plates and fine-press watercolour folios.",
+    visualStyle: VISUAL_STYLE_PRESETS[3].value,
+    narratorVoice: "Kore",
+    accentColor: "#9B7424",
+    palette: EDITION_PALETTES.levantine.palette,
   },
 ];
 
@@ -710,7 +737,6 @@ export const BASKERVILLES_STORYBOOK: Storybook = {
   "charSheetImageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/02_hound_of_the_baskervilles_char_sheet.jpg",
   "coverImagePrompt": "221B Baker Street",
   "coverImageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/02_hound_of_the_baskervilles_diorama_scene_1.png",
-  "backgroundMusicUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/music/01_pride_and_prejudice_lyria.mp3",
   "masterAudioUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/master/02_hound_of_the_baskervilles.mp4",
   "titleCardEndSec": 2.6,
   "totalDurationSeconds": 113.6167,
@@ -1072,7 +1098,6 @@ export const ALICE_STORYBOOK: Storybook = {
   "charSheetImageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/03_alice_in_wonderland_char_sheet.jpg",
   "coverImagePrompt": "On the Sunny Riverbank",
   "coverImageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/03_alice_in_wonderland_diorama_scene_1.png",
-  "backgroundMusicUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/music/01_pride_and_prejudice_lyria.mp3",
   "masterAudioUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/master/03_alice_in_wonderland.mp4",
   "titleCardEndSec": 2.6,
   "totalDurationSeconds": 119.1983,
@@ -1386,7 +1411,6 @@ export const TIME_MACHINE_STORYBOOK: Storybook = {
   "charSheetImageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/04_the_time_machine_char_sheet.jpg",
   "coverImagePrompt": "The Firelit Smoking-Room",
   "coverImageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/04_the_time_machine_diorama_scene_1.png",
-  "backgroundMusicUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/music/01_pride_and_prejudice_lyria.mp3",
   "masterAudioUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/master/04_the_time_machine.mp4",
   "titleCardEndSec": 2.6,
   "totalDurationSeconds": 116.1795,
@@ -1764,7 +1788,6 @@ export const TOM_SAWYER_STORYBOOK: Storybook = {
   "charSheetImageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/05_tom_sawyer_char_sheet.jpg",
   "coverImagePrompt": "Inside Aunt Polly’s Cottage",
   "coverImageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/05_tom_sawyer_diorama_scene_1.png",
-  "backgroundMusicUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/music/01_pride_and_prejudice_lyria.mp3",
   "masterAudioUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/master/05_tom_sawyer.mp4",
   "titleCardEndSec": 2.6,
   "totalDurationSeconds": 101.3691,
@@ -2105,6 +2128,181 @@ export const TOM_SAWYER_STORYBOOK: Storybook = {
   ]
 };
 
+export const THE_PROPHET_STORYBOOK: Storybook = {
+  "id": "06_the_prophet",
+  "roman": "VI",
+  "bookHeaderLeft": "BOOK VI  ·  KAHLIL GIBRAN",
+  "year": "1923",
+  "genreFooterLeft": "POETIC PHILOSOPHY & WISDOM",
+  "settingFooterRight": "THE CITY OF ORPHALESE",
+  "title": "The Prophet",
+  "subtitle": "Chapter I · The Coming of the Ship",
+  "author": "Kahlil Gibran",
+  "palette": EDITION_PALETTES.levantine.palette,
+  "sourceType": "classic-adaptation",
+  "gutenbergId": 58585,
+  "visualStyle": VISUAL_STYLE_PRESETS[3].value,
+  "mood": "Serene, luminous, timelessly poetic—meditative parables of love, work, freedom, and self-knowledge.",
+  "musicPrompt": "Contemplative solo piano meditation, spacious and unhurried, echoing Mediterranean dawn light.",
+  "charSheetPrompt": "Original 1923 graphite frontispiece portrait drawing by Kahlil Gibran.",
+  "charSheetImageUrl": "./books/the-prophet-1923/img/0007.jpg",
+  "coverImagePrompt": "Original 1923 Alfred A. Knopf black cloth cover stamped in antique gold foil by Kahlil Gibran.",
+  "coverImageUrl": "./books/the-prophet-1923/img/cover.jpg",
+  "backgroundMusicUrl": "./books/the-prophet-1923/audio/meditation-impromptu.mp3",
+  "musicDuckVolume": 0.18,
+  "musicAttribution": "Meditation Impromptu 01 — Kevin MacLeod (incompetech.com) · CC BY 3.0 · Wikimedia Commons",
+  "modelsUsed": DEFAULT_MODELS_USED,
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "Narrator",
+      "role": "Poetic Narrator",
+      "description": "Warm, luminous voice guiding the listener through Orphalese and the parting discourses.",
+      "voiceName": "Kore",
+      "voiceStyle": "serene, unhurried poetic cadence"
+    },
+    {
+      "id": "almustafa",
+      "name": "Almustafa",
+      "role": "The Prophet",
+      "description": "Gentle, resonant, contemplative voice speaking the twenty-six answers to the townsfolk.",
+      "voiceName": "Orus",
+      "voiceStyle": "calm, measured philosophical warmth"
+    },
+    {
+      "id": "almitra",
+      "name": "Almitra",
+      "role": "The Seeress & Questioners",
+      "description": "Clear, reverent voice giving expression to Almitra and the seekers of Orphalese.",
+      "voiceName": "Aoede",
+      "voiceStyle": "thoughtful, tender wonder"
+    }
+  ],
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sceneIdx": 0,
+      "sceneLabel": "SCENE I",
+      "folioLabel": "FOLIO VI.1",
+      "chapterTitle": "CHAPTER I · THE COMING OF THE SHIP",
+      "dropCap": "A",
+      "narrativeText": "Almustafa, the chosen and the beloved, who was a dawn unto his own day, had waited twelve years in the city of Orphalese for his ship that was to return and bear him back to the isle of his birth.",
+      "imageUrl": "./books/the-prophet-1923/img/ship-orphalese.jpg",
+      "imageCaption": "Fine-Press Folio · The Ship of Orphalese",
+      "illustrationPrompt": "Fine-press ink and watercolour plate of a wooden sailing ship gliding toward the sunlit harbor of Orphalese.",
+      "useSpeechNarration": true,
+      "isChapterStart": true,
+      "plates": [
+        {
+          "plateNumberRoman": "I",
+          "plateLabel": "CH. I",
+          "title": "Fine-Press Folio · The Ship of Orphalese",
+          "illustrationPrompt": "Fine-press ink and watercolour plate of a wooden sailing ship gliding toward the sunlit harbor of Orphalese.",
+          "imageUrl": "./books/the-prophet-1923/img/ship-orphalese.jpg",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/58585",
+          "attribution": "Echoes in Ink Folio Edition · Paired with 1923 Public-Domain Text",
+          "isArchivalScan": true,
+          "blendMode": "normal"
+        },
+        {
+          "plateNumberRoman": "I",
+          "plateLabel": "1923 COVER",
+          "title": "Kahlil Gibran · 1923 First-Edition Cover",
+          "illustrationPrompt": "Original 1923 Alfred A. Knopf black linen cover stamped in antique gold.",
+          "imageUrl": "./books/the-prophet-1923/img/cover.jpg",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/58585",
+          "attribution": "Kahlil Gibran, 1923 · Public domain · Project Gutenberg #58585",
+          "isArchivalScan": true,
+          "blendMode": "normal"
+        }
+      ],
+      "dialogueLines": [
+        {
+          "speaker": "Narrator",
+          "speakerLabel": "NARRATOR",
+          "voiceRoleLabel": "Literary Narration",
+          "isDialogue": false,
+          "voiceName": "Kore",
+          "text": "Almustafa, the chosen and the beloved, who was a dawn unto his own day, had waited twelve years in the city of Orphalese for his ship that was to return and bear him back to the isle of his birth.",
+          "plateIndex": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "sceneIdx": 1,
+      "sceneLabel": "SCENE II",
+      "folioLabel": "FOLIO VI.2",
+      "chapterTitle": "CHAPTER I · THE COMING OF THE SHIP",
+      "narrativeText": "And in the twelfth year, on the seventh day of Ielool, the month of reaping, he climbed the hill without the city walls and looked seaward; and he beheld his ship coming with the mist.",
+      "imageUrl": "./books/the-prophet-1923/img/0007.jpg",
+      "imageCaption": "Kahlil Gibran · 1923 Frontispiece Portrait",
+      "illustrationPrompt": "Original 1923 graphite frontispiece portrait drawing by Kahlil Gibran.",
+      "useSpeechNarration": true,
+      "plates": [
+        {
+          "plateNumberRoman": "II",
+          "plateLabel": "FRONTISPIECE",
+          "title": "Kahlil Gibran · 1923 Frontispiece Portrait",
+          "illustrationPrompt": "Original 1923 graphite frontispiece portrait drawing by Kahlil Gibran.",
+          "imageUrl": "./books/the-prophet-1923/img/0007.jpg",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kahlil_Gibran_-_The_Prophet_01.png",
+          "attribution": "Kahlil Gibran, 1923 · Public domain · Project Gutenberg #58585",
+          "isArchivalScan": true,
+          "blendMode": "normal"
+        }
+      ],
+      "dialogueLines": [
+        {
+          "speaker": "Narrator",
+          "speakerLabel": "NARRATOR",
+          "voiceRoleLabel": "Literary Narration",
+          "isDialogue": false,
+          "voiceName": "Kore",
+          "text": "And in the twelfth year, on the seventh day of Ielool, the month of reaping, he climbed the hill without the city walls and looked seaward; and he beheld his ship coming with the mist.",
+          "plateIndex": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "sceneIdx": 2,
+      "sceneLabel": "SCENE III",
+      "folioLabel": "FOLIO VI.3",
+      "chapterTitle": "CHAPTER I · THE COMING OF THE SHIP",
+      "narrativeText": "Then the gates of his heart were flung open, and his joy flew far over the sea. And he closed his eyes and prayed in the silences of his soul.",
+      "imageUrl": "./books/the-prophet-1923/img/cedar-temple.jpg",
+      "imageCaption": "Fine-Press Folio · Pillars & Cedars",
+      "illustrationPrompt": "Fine-press ink and watercolour plate of Lebanese cedars beside two carved stone temple pillars standing apart.",
+      "useSpeechNarration": true,
+      "plates": [
+        {
+          "plateNumberRoman": "III",
+          "plateLabel": "PLATE II",
+          "title": "Fine-Press Folio · Pillars & Cedars",
+          "illustrationPrompt": "Fine-press ink and watercolour plate of Lebanese cedars beside two carved stone temple pillars standing apart.",
+          "imageUrl": "./books/the-prophet-1923/img/cedar-temple.jpg",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/58585",
+          "attribution": "Echoes in Ink Folio Edition · Paired with 1923 Public-Domain Text",
+          "isArchivalScan": true,
+          "blendMode": "normal"
+        }
+      ],
+      "dialogueLines": [
+        {
+          "speaker": "Narrator",
+          "speakerLabel": "NARRATOR",
+          "voiceRoleLabel": "Literary Narration",
+          "isDialogue": false,
+          "voiceName": "Kore",
+          "text": "Then the gates of his heart were flung open, and his joy flew far over the sea. And he closed his eyes and prayed in the silences of his soul.",
+          "plateIndex": 0
+        }
+      ]
+    }
+  ]
+};
+
 export const INITIAL_SHOWCASE_STORYBOOK: Storybook = PRIDE_AND_PREJUDICE_STORYBOOK;
 
 export const ALL_CLASSIC_STORYBOOKS: Storybook[] = [
@@ -2113,6 +2311,7 @@ export const ALL_CLASSIC_STORYBOOKS: Storybook[] = [
   ALICE_STORYBOOK,
   TIME_MACHINE_STORYBOOK,
   TOM_SAWYER_STORYBOOK,
+  THE_PROPHET_STORYBOOK,
 ];
 
 /**
