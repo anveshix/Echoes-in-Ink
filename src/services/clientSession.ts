@@ -31,3 +31,16 @@ export function getClientId(): string {
       : `cid-${Math.random().toString(36).slice(2)}-${Date.now().toString(36)}`;
   return memoryClientId;
 }
+
+/**
+ * Generates a fresh per-action idempotency key matching the server format
+ * (`/^[a-zA-Z0-9._-]{8,128}$/`).
+ */
+export function createIdempotencyKey(prefix = "req"): string {
+  const safePrefix = prefix.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 16) || "req";
+  const rand =
+    typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID()
+      : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+  return `${safePrefix}_${rand}`;
+}

@@ -23,6 +23,12 @@ import { synthesizeStorybookMediaOnServer } from "./server/lib/storybookSynthesi
 import { compileEpub3 } from "./server/lib/epubCompiler.ts";
 import { sanitizeExportStorybook } from "./server/lib/exportUtils.ts";
 import { compileMp4Video, type Mp4ResolutionPreset } from "./server/lib/mp4Compiler.ts";
+import {
+  buildIdempotencyScope,
+  computeRequestFingerprint,
+  IdempotencyStore,
+  normalizeIdempotencyKey,
+} from "./server/lib/idempotency.ts";
 
 const STRIPPED_KEYS = new Set([
   "httpOptions",
@@ -139,8 +145,22 @@ const SESSION_ID_RE = /^[a-zA-Z0-9_-]{4,128}$/;
 const INTERACTION_ID_RE = /^[a-zA-Z0-9_-]{1,128}$/;
 
 const activeAborts = new BoundedMap<string, { controller: AbortController; clientId: string }>(500);
+// Remembers recently cancelled session IDs (scoped to owning clientId) so repeated cancel calls are idempotent.
+const recentlyCancelled = new BoundedMap<string, string>(500);
 // Optional per-client/env response cache only (never used for authorization).
 const synthesizedStorybookCache = new BoundedMap<string, Record<string, any>>(40);
+// Bounded LRU/TTL idempotency store for expensive generation endpoints (folio, image, TTS).
+const generationIdempotencyStore = new IdempotencyStore({
+  maxEntries: 250,
+  ttlMs: 5 * 60_000,
+  maxBodyBytes: 4 * 1024 * 1024,
+});
+// In-flight idempotency registry for binary exports and SSE streams (no huge buffer caching).
+const inFlightActionKeys = new IdempotencyStore({
+  maxEntries: 200,
+  ttlMs: 2 * 60_000,
+  maxBodyBytes: 64 * 1024,
+});
 
 const TOKEN_SECRET_MISSING_MESSAGE =
   "FILE_TOKEN_SECRET is missing or shorter than 16 characters. Set a random secret (e.g. `openssl rand -hex 32`) in your environment for production deployments (see .env.example and README.md).";
@@ -575,16 +595,61 @@ function normalizeOwnedEnvId(raw: unknown): string | null {
   return /^[a-zA-Z0-9_-]{1,128}$/.test(clean) ? clean : null;
 }
 
+const MAX_GUTENDEX_BYTES = 2 * 1024 * 1024;
+const GUTENDEX_ORIGIN = "https://gutendex.com";
+
+async function fetchGutendexJson(
+  query: string,
+  opts?: { signal?: AbortSignal; timeoutMs?: number }
+): Promise<{ ok: boolean; status: number; retryAfter?: string | null; data?: any }> {
+  let currentUrl = `${GUTENDEX_ORIGIN}/books/?search=${encodeURIComponent(query)}`;
+  const signal = opts?.signal ?? AbortSignal.timeout(opts?.timeoutMs ?? 8000);
+
+  // Follow at most 2 same-origin HTTPS redirects (e.g. trailing slash normalization), never off-host.
+  for (let hop = 0; hop < 3; hop++) {
+    const resp = await fetch(currentUrl, {
+      redirect: "manual",
+      signal,
+    });
+    if (resp.status >= 300 && resp.status < 400) {
+      const loc = resp.headers.get("location");
+      if (!loc || hop === 2) {
+        return { ok: false, status: 502 };
+      }
+      const next = new URL(loc, currentUrl);
+      if (next.origin !== GUTENDEX_ORIGIN) {
+        return { ok: false, status: 502 };
+      }
+      currentUrl = next.toString();
+      continue;
+    }
+    if (!resp.ok) {
+      return {
+        ok: false,
+        status: resp.status,
+        retryAfter: resp.headers.get("retry-after"),
+      };
+    }
+    const contentLen = Number(resp.headers.get("content-length") || "0");
+    if (contentLen > MAX_GUTENDEX_BYTES) {
+      return { ok: false, status: 502 };
+    }
+    const text = await resp.text();
+    if (Buffer.byteLength(text, "utf8") > MAX_GUTENDEX_BYTES) {
+      return { ok: false, status: 502 };
+    }
+    return { ok: true, status: resp.status, data: JSON.parse(text) };
+  }
+  return { ok: false, status: 502 };
+}
+
 async function prefetchGutenbergReference(query: string, signal?: AbortSignal): Promise<string | null> {
-  const trimmed = String(query || "").trim();
+  const trimmed = String(query || "").trim().slice(0, 200);
   if (!trimmed) return null;
   try {
-    const resp = await fetch(`https://gutendex.com/books?search=${encodeURIComponent(trimmed)}`, {
-      redirect: "follow",
-      signal: signal ?? AbortSignal.timeout(4500),
-    });
-    if (!resp.ok) return null;
-    const data = (await resp.json()) as { results?: Array<Record<string, any>> };
+    const result = await fetchGutendexJson(trimmed, { signal, timeoutMs: 4500 });
+    if (!result.ok) return null;
+    const data = result.data as { results?: Array<Record<string, any>> };
     const top = Array.isArray(data?.results) ? data.results.slice(0, 3) : [];
     if (top.length === 0) return null;
     const compact = top.map((b) => ({
@@ -602,8 +667,23 @@ async function prefetchGutenbergReference(query: string, signal?: AbortSignal): 
 
 async function startServer() {
   const app = express();
+  app.disable("x-powered-by");
   app.set("trust proxy", 2);
   const PORT = Number(process.env.PORT || 3000);
+
+  // Baseline HTTP safety headers (omit X-Frame-Options so iframe preview embeds cleanly).
+  app.use((_req, res, next) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    next();
+  });
+
+  // Prevent search engines from indexing backend API endpoints.
+  app.use("/api", (_req, res, next) => {
+    res.setHeader("X-Robots-Tag", "noindex, nofollow");
+    next();
+  });
 
   const defaultJsonParser = express.json({ limit: "256kb" });
   const exportJsonParser = express.json({ limit: "32mb" });
@@ -638,12 +718,130 @@ async function startServer() {
   const gutenbergLimiter = createRateLimiter({ windowMs: 60_000, maxRequests: 30, maxInFlight: 4 });
   const exportLimiter = createRateLimiter({ windowMs: 60_000, maxRequests: 12, maxInFlight: 2 });
 
+  const withJsonIdempotency = (routeName: string): express.RequestHandler => {
+    return (req, res, next) => {
+      const rawHeader = req.headers["idempotency-key"];
+      if (rawHeader === undefined) {
+        return next();
+      }
+      const key = normalizeIdempotencyKey(rawHeader);
+      if (!key) {
+        res.status(400).json({ error: "Invalid Idempotency-Key header format." });
+        return;
+      }
+      const clientScope = getClientId(req) || String(req.ip || req.socket?.remoteAddress || "anon");
+      const scopeKey = buildIdempotencyScope(routeName, clientScope, key);
+      const fingerprint = computeRequestFingerprint(req.body);
+      const check = generationIdempotencyStore.begin(scopeKey, fingerprint);
+
+      if (check.kind === "conflict") {
+        res.status(409).json({
+          error: "Idempotency-Key was already used with a different request payload.",
+        });
+        return;
+      }
+      if (check.kind === "in_flight") {
+        res.setHeader("Retry-After", "2");
+        res.status(409).json({
+          error: "An identical request with this Idempotency-Key is already in progress.",
+        });
+        return;
+      }
+      if (check.kind === "replay" && check.record) {
+        res.setHeader("Idempotency-Replayed", "true");
+        res.status(check.record.status).json(check.record.body);
+        return;
+      }
+
+      const originalJson = res.json.bind(res);
+      let settled = false;
+      res.json = ((body: unknown) => {
+        if (!settled) {
+          settled = true;
+          generationIdempotencyStore.complete(scopeKey, fingerprint, res.statusCode, body);
+        }
+        return originalJson(body);
+      }) as typeof res.json;
+
+      res.once("close", () => {
+        if (!settled) {
+          settled = true;
+          generationIdempotencyStore.release(scopeKey, fingerprint);
+        }
+      });
+      next();
+    };
+  };
+
+  const withInFlightIdempotency = (routeName: string): express.RequestHandler => {
+    return (req, res, next) => {
+      const rawHeader = req.headers["idempotency-key"];
+      if (rawHeader === undefined) {
+        return next();
+      }
+      const key = normalizeIdempotencyKey(rawHeader);
+      if (!key) {
+        res.status(400).json({ error: "Invalid Idempotency-Key header format." });
+        return;
+      }
+      const clientScope = getClientId(req) || String(req.ip || req.socket?.remoteAddress || "anon");
+      const scopeKey = buildIdempotencyScope(routeName, clientScope, key);
+      const fingerprint = computeRequestFingerprint(
+        routeName.startsWith("/api/export/")
+          ? { id: req.body?.storybook?.id, title: req.body?.storybook?.title, options: req.body?.options }
+          : req.body
+      );
+      const check = inFlightActionKeys.begin(scopeKey, fingerprint);
+
+      if (check.kind === "conflict") {
+        res.status(409).json({
+          error: "Idempotency-Key was already used with a different request payload.",
+        });
+        return;
+      }
+      if (check.kind === "in_flight") {
+        res.setHeader("Retry-After", "2");
+        res.status(409).json({
+          error: "An identical request with this Idempotency-Key is already in progress.",
+        });
+        return;
+      }
+      if (check.kind === "replay") {
+        res.setHeader("Idempotency-Replayed", "true");
+        res.status(409).json({
+          error: "This request was already completed. Submit a new Idempotency-Key to run it again.",
+        });
+        return;
+      }
+
+      let released = false;
+      const cleanup = () => {
+        if (released) return;
+        released = true;
+        if (res.statusCode >= 500 || !res.writableEnded) {
+          inFlightActionKeys.release(scopeKey, fingerprint);
+        } else {
+          // Keep fingerprint briefly to prevent accidental immediate double-clicks.
+          inFlightActionKeys.complete(scopeKey, fingerprint, 200, { completed: true });
+        }
+      };
+      res.once("finish", cleanup);
+      res.once("close", cleanup);
+      next();
+    };
+  };
+
   app.get("/api/health", (_req, res) => {
     res.json({ status: "ok" });
   });
 
   // 1. Task-specific structured folio storybook generation (server-assembled prompt & schema)
-  app.post("/api/storybook/generate-folio", requireAllowedOrigin, folioLimiter, async (req, res): Promise<any> => {
+  app.post(
+    "/api/storybook/generate-folio",
+    requireAllowedOrigin,
+    folioLimiter,
+    withJsonIdempotency("/api/storybook/generate-folio"),
+    async (req, res): Promise<any> => {
     try {
       const rawPrompt = req.body?.prompt;
       const rawVisualStyle = req.body?.visualStyle;
@@ -763,7 +961,12 @@ async function startServer() {
   });
 
   // 2. Task-specific storybook illustration generation (server-assembled prompt & fixed framing)
-  app.post("/api/storybook/generate-image", requireAllowedOrigin, imageLimiter, async (req, res): Promise<any> => {
+  app.post(
+    "/api/storybook/generate-image",
+    requireAllowedOrigin,
+    imageLimiter,
+    withJsonIdempotency("/api/storybook/generate-image"),
+    async (req, res): Promise<any> => {
     try {
       const rawScene = req.body?.sceneDescription;
       const rawVisualStyle = req.body?.visualStyle;
@@ -853,7 +1056,12 @@ async function startServer() {
   });
 
   // 3. Task-specific TTS page audio synthesis (v1beta REST gemini-3.8-flash-tts)
-  app.post("/api/storybook/tts", requireAllowedOrigin, ttsLimiter, async (req, res): Promise<any> => {
+  app.post(
+    "/api/storybook/tts",
+    requireAllowedOrigin,
+    ttsLimiter,
+    withJsonIdempotency("/api/storybook/tts"),
+    async (req, res): Promise<any> => {
     try {
       const rawSpeakers = req.body?.speakers;
       const rawTurns = req.body?.turns;
@@ -948,6 +1156,7 @@ async function startServer() {
             "x-goog-api-key": apiKey,
           },
           redirect: "error",
+          signal: AbortSignal.timeout(30_000),
           body: JSON.stringify({
             contents: [{ role: "user", parts: validatedParts }],
             generationConfig: {
@@ -1013,19 +1222,15 @@ async function startServer() {
   app.get("/api/gutenberg/search", requireAllowedOrigin, gutenbergLimiter, async (req, res) => {
     try {
       const q = String(req.query.q || "alice in wonderland").replace(CONTROL_CHAR_RE, "").trim().slice(0, 200);
-      const resp = await fetch(`https://gutendex.com/books?search=${encodeURIComponent(q)}`, {
-        redirect: "follow",
-        signal: AbortSignal.timeout(8000),
-      });
-      if (!resp.ok) {
-        const mapped = mapUpstreamStatus(resp.status);
+      const result = await fetchGutendexJson(q, { timeoutMs: 8000 });
+      if (!result.ok) {
+        const mapped = mapUpstreamStatus(result.status);
         if (mapped === 429) {
-          res.setHeader("Retry-After", resp.headers.get("retry-after") || "15");
+          res.setHeader("Retry-After", result.retryAfter || "15");
         }
         return res.status(mapped).json({ error: `Gutendex error ${mapped}` });
       }
-      const data = await resp.json();
-      res.json(data);
+      res.json(result.data);
     } catch (err: any) {
       res.status(500).json({ error: "Failed to search Project Gutenberg" });
     }
@@ -1042,6 +1247,13 @@ async function startServer() {
     }
     const entry = activeAborts.get(rawSessionId);
     if (!entry) {
+      const prevOwner = recentlyCancelled.get(rawSessionId);
+      if (prevOwner) {
+        if (prevOwner !== clientId) {
+          return res.status(401).json({ error: "Unauthorized: session belongs to another client" });
+        }
+        return res.json({ ok: true, cancelled: rawSessionId, alreadyCancelled: true });
+      }
       return res.status(404).json({ error: "Active storybook session not found" });
     }
     if (entry.clientId !== clientId) {
@@ -1049,6 +1261,7 @@ async function startServer() {
     }
     entry.controller.abort();
     activeAborts.delete(rawSessionId);
+    recentlyCancelled.set(rawSessionId, clientId);
     return res.json({ ok: true, cancelled: rawSessionId });
   };
 
@@ -1189,7 +1402,12 @@ async function startServer() {
   });
 
   // Main Managed Agent SSE endpoint for generating a complete Illustrated Storybook & Audiobook
-  app.post("/api/generate-storybook", requireAllowedOrigin, generateStorybookLimiter, async (req, res) => {
+  app.post(
+    "/api/generate-storybook",
+    requireAllowedOrigin,
+    generateStorybookLimiter,
+    withInFlightIdempotency("/api/generate-storybook"),
+    async (req, res) => {
     const clientId = getClientId(req);
     if (!clientId) {
       return res.status(401).json({ error: "Missing or invalid x-client-id header" });
@@ -1506,6 +1724,7 @@ async function startServer() {
     requireAllowedOrigin,
     exportLimiter,
     exportJsonParser,
+    withInFlightIdempotency("/api/export/epub"),
     async (req, res): Promise<any> => {
       try {
         const cleanBook = sanitizeExportStorybook(req.body?.storybook);
@@ -1546,6 +1765,7 @@ async function startServer() {
     requireAllowedOrigin,
     exportLimiter,
     exportJsonParser,
+    withInFlightIdempotency("/api/export/mp4"),
     async (req, res): Promise<any> => {
       try {
         const cleanBook = sanitizeExportStorybook(req.body?.storybook);

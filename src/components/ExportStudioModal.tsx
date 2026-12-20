@@ -117,6 +117,7 @@ export default function ExportStudioModal({
   const totalDuration = storybook.totalDurationSeconds || 0;
 
   const handleCompile = async () => {
+    if (isCompiling) return;
     setErrorMessage(null);
     setLastResult(null);
     if (downloadUrlRef.current) {

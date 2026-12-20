@@ -1,4 +1,5 @@
 import type { Storybook } from "../types";
+import { createIdempotencyKey, getClientId } from "./clientSession";
 
 export type ExportFormat = "epub" | "mp4";
 export type ExportPlateStyle = "auto" | "diorama" | "watercolour";
@@ -74,6 +75,8 @@ export async function compileStorybookExport(
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      "x-client-id": getClientId(),
+      "Idempotency-Key": createIdempotencyKey(`exp-${options.format}`),
     },
     body: JSON.stringify(payload),
     signal,

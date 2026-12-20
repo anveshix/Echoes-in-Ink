@@ -376,7 +376,15 @@ export async function downloadEnvironmentFile(
     throw new Error(`Failed to download ${encodedPath} (${res.status})`);
   }
 
+  const MAX_SANDBOX_FILE_BYTES = 32 * 1024 * 1024;
+  const declaredLen = Number(res.headers.get("content-length") || "0");
+  if (Number.isFinite(declaredLen) && declaredLen > MAX_SANDBOX_FILE_BYTES) {
+    throw new Error("Sandbox file exceeds maximum allowed size (32 MB).");
+  }
   const arrayBuffer = await res.arrayBuffer();
+  if (arrayBuffer.byteLength > MAX_SANDBOX_FILE_BYTES) {
+    throw new Error("Sandbox file exceeds maximum allowed size (32 MB).");
+  }
   const mimeType = res.headers.get("content-type") || "application/octet-stream";
   return {
     buffer: Buffer.from(arrayBuffer),

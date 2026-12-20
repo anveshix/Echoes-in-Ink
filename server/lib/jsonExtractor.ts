@@ -56,10 +56,17 @@ export function normalizeManagedAgentStorybook(
     raw.settingFooterRight || raw.setting || "CHAMBER EDITION"
   ).toUpperCase();
 
-  const palette = {
-    ...DEFAULT_PALETTE,
-    ...(raw.palette || {}),
-  };
+  const safePalette: Record<string, string> = { ...DEFAULT_PALETTE };
+  if (raw.palette && typeof raw.palette === "object" && !Array.isArray(raw.palette)) {
+    const allowedPaletteKeys = Object.keys(DEFAULT_PALETTE);
+    for (const key of allowedPaletteKeys) {
+      const candidate = raw.palette[key];
+      if (typeof candidate === "string" && /^#[0-9a-fA-F]{6}$/.test(candidate.trim())) {
+        safePalette[key] = candidate.trim();
+      }
+    }
+  }
+  const palette = safePalette;
 
   // Resolve character sheet image from sandbox assets if present
   const charSheetKey = Object.keys(imageAssets).find(
@@ -113,7 +120,7 @@ export function normalizeManagedAgentStorybook(
   let pages: any[] = [];
 
   if (Array.isArray(raw.pages) && raw.pages.length > 0) {
-    pages = raw.pages.map((p: any, idx: number) => {
+    pages = raw.pages.slice(0, 12).map((p: any, idx: number) => {
       const pnum = p.pageNumber || idx + 1;
       const rom = ROMANS[idx] || String(pnum);
       const sceneImgKey = Object.keys(imageAssets).find(

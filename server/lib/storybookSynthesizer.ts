@@ -46,7 +46,7 @@ function isDataOrHostedAsset(url: unknown): boolean {
   return (
     url.startsWith("data:") ||
     url.startsWith("/api/environments/") ||
-    url.startsWith("https://www.gstatic.com/")
+    url.startsWith("https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/")
   );
 }
 
@@ -128,9 +128,11 @@ async function generateIllustrationDataUri(
       });
 
       const parts = response.candidates?.[0]?.content?.parts || [];
+      const ALLOWED_RASTER_MIMES = new Set(["image/png", "image/jpeg", "image/webp"]);
       for (const part of parts) {
         if (part?.inlineData?.data) {
-          const mime = part.inlineData.mimeType || "image/png";
+          const mime = String(part.inlineData.mimeType || "image/png").split(";")[0].trim().toLowerCase();
+          if (!ALLOWED_RASTER_MIMES.has(mime)) continue;
           return `data:${mime};base64,${part.inlineData.data}`;
         }
       }

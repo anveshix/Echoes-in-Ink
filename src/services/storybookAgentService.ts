@@ -8,7 +8,7 @@ import {
   DialogueLine,
   Storybook,
 } from "../types";
-import { getClientId } from "./clientSession";
+import { createIdempotencyKey, getClientId } from "./clientSession";
 import {
   DEFAULT_MANAGED_AGENT_ID,
   DEFAULT_MANAGED_AGENT_MODEL,
@@ -29,12 +29,17 @@ class StorybookApiError extends Error {
   }
 }
 
-async function postStorybookApi<T>(url: string, body: unknown): Promise<T> {
+async function postStorybookApi<T>(
+  url: string,
+  body: unknown,
+  idempotencyKey?: string
+): Promise<T> {
   const response = await fetch(url, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "x-client-id": getClientId(),
+      "Idempotency-Key": idempotencyKey || createIdempotencyKey("sb"),
     },
     body: JSON.stringify(body),
   });
@@ -240,6 +245,7 @@ export async function runManagedAgentStorybook(
       headers: {
         "Content-Type": "application/json",
         "x-client-id": clientId,
+        "Idempotency-Key": createIdempotencyKey("agent"),
       },
       body: JSON.stringify({
         prompt: opts.prompt,

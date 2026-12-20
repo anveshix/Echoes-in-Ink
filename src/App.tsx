@@ -805,6 +805,7 @@ export default function App() {
   // Commission a new Storybook via the Gemini Managed Agent (`antigravity-preview-09-2026` / `gemini-4-neon`)
   const handleCommissionStorybook = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
+    if (isRunningAgent) return;
     stopAllPlayback();
     setAgentError(null);
     setAgentLogs([]);
@@ -879,6 +880,7 @@ export default function App() {
 
   // Synthesize real Gemini Flash TTS WAV for the current Folio
   const handleSynthesizeFolioWav = async () => {
+    if (isSynthesizingAudio) return;
     setIsSynthesizingAudio(true);
     setStatusNote("Synthesizing 24 kHz WAV via Gemini Flash TTS…");
     try {
@@ -907,6 +909,10 @@ export default function App() {
 
   // Repaint current plate using `gemini-3.1-flash-lite-image`
   const handleRepaintCurrentPlate = async () => {
+    if (isRegeneratingPlate) return;
+    const targetBookId = storybook.id;
+    const targetPageIdx = currentPageIdx;
+    const targetPlateIdx = resolvedPlateIdx;
     setIsRegeneratingPlate(true);
     setStatusNote("Engraving 16:9 plate on #F6F2EA cream paper…");
     try {
@@ -916,18 +922,21 @@ export default function App() {
         storybook.visualStyle,
         "scene"
       );
-      const updatedPages = storybook.pages.map((p, idx) => {
-        if (idx !== currentPageIdx) return p;
-        const updatedPlates = (p.plates || []).map((pl, pIdx) =>
-          pIdx === resolvedPlateIdx ? { ...pl, imageUrl: newDataUrl } : pl
-        );
-        return {
-          ...p,
-          imageUrl: newDataUrl,
-          plates: updatedPlates,
-        };
+      setStorybook((prev) => {
+        if (prev.id !== targetBookId) return prev;
+        const updatedPages = prev.pages.map((p, idx) => {
+          if (idx !== targetPageIdx) return p;
+          const updatedPlates = (p.plates || []).map((pl, pIdx) =>
+            pIdx === targetPlateIdx ? { ...pl, imageUrl: newDataUrl } : pl
+          );
+          return {
+            ...p,
+            imageUrl: newDataUrl,
+            plates: updatedPlates,
+          };
+        });
+        return { ...prev, pages: updatedPages };
       });
-      setStorybook({ ...storybook, pages: updatedPages });
       setStatusNote("Plate engraved on #F6F2EA archival paper");
       setTimeout(() => setStatusNote(null), 3500);
     } catch {
