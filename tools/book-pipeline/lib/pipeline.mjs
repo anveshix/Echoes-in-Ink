@@ -1,0 +1,75 @@
+// Stage 3 (build) — Unit 4b: fetch -> split -> build -> verify, writing public/books/<id>/.
+import fs from "node:fs";
+import path from "node:path";
+import { planChapters, parsePagelist, buildPages } from "./structure.mjs";
+import { buildBook, canonicalText } from "./manifest.mjs";
+import { verifyBook, coverageReport } from "./verify.mjs";
+import { normalise, sha256 } from "./text.mjs";
+
+function writeJson(file, data) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(data, null, 2) + "\n");
+}
+
+export function readBookDir(dir) {
+  const files = [];
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const full = path.join(d, e.name);
+      if (e.isDirectory()) walk(full);
+      else files.push({ path: path.relative(dir, full).split(path.sep).join("/"), bytes: fs.statSync(full).size });
+    }
+  };
+  walk(dir);
+  const read = (p) => JSON.parse(fs.readFileSync(path.join(dir, p), "utf8"));
+  const book = read("book.json");
+  const chapters = book.chapters.map((c) => read(c.file));
+  const credits = read(book.credits || "credits.json");
+  return { book, chapters, credits, files };
+}
+
+export function runVerify(dir, { writeReport = false } = {}) {
+  const { book, chapters, credits, files } = readBookDir(dir);
+  const result = verifyBook({ book, chapters, credits, files: files.filter((f) => f.path !== "coverage-report.md") });
+  if (writeReport) fs.writeFileSync(path.join(dir, "coverage-report.md"), coverageReport(book, result));
+  return result;
+}
+
+export async function runBuild({ source, client, outDir, fetchImpl = globalThis.fetch, log = () => {} }) {
+  log(`Reading chapter pages of "${source.wikisource.title}"`);
+  const subpages = await client.chapterPages(source.wikisource.title);
+  const plan = planChapters(subpages);
+  log(`Scan: ${plan.index} · ${plan.chapters.length} chapters`);
+
+  const { pages: pageCount, scanUrl } = await client.pageCount(plan.index);
+  const indexText = await client.wikitext(`Index:${plan.index}`);
+  const labels = parsePagelist(indexText, pageCount);
+  log(`Fetching ${pageCount} scan pages`);
+  const fetched = await client.fetchPages(plan.index, pageCount);
+  const pages = buildPages({ pageCount, chapters: plan.chapters, fetched, labels });
+  const sourceSha = sha256(normalise(canonicalText(pages)));
+
+  const files = pages.flatMap((p) => p.images.map((i) => i.file));
+  const imageInfo = files.length ? await client.imageInfo(files) : new Map();
+  const { book, chapterFiles, credits, downloads } = buildBook({ source, plan, pageCount, pages, imageInfo, scanUrl });
+
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.mkdirSync(outDir, { recursive: true });
+  writeJson(path.join(outDir, "book.json"), book);
+  for (const [p, data] of Object.entries(chapterFiles)) writeJson(path.join(outDir, p), data);
+  writeJson(path.join(outDir, "credits.json"), credits);
+
+  for (const d of downloads) {
+    const res = await fetchImpl(d.url, { headers: { "User-Agent": "book-pipeline/1.0 (static site build)" } });
+    if (!res.ok) throw new Error(`Image download failed (${res.status}): ${d.url}`);
+    const target = path.join(outDir, d.path);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, Buffer.from(await res.arrayBuffer()));
+  }
+
+  const { book: b2, chapters, credits: c2, files: onDisk } = readBookDir(outDir);
+  const result = verifyBook({ book: b2, chapters, credits: c2, files: onDisk, sourceSha });
+  fs.writeFileSync(path.join(outDir, "coverage-report.md"), coverageReport(b2, result));
+  log(`Verify: ${result.errors.length} errors, ${result.warnings.length} warnings`);
+  return result;
+}

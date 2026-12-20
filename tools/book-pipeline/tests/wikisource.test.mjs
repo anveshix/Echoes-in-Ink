@@ -1,0 +1,200 @@
+// Stage 4 (unit tests, written first) for Unit 4 — Wikisource client and full build run.
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { createWikisourceClient, licenseFromMeta } from "../lib/wikisource.mjs";
+import { runBuild, runVerify, readBookDir } from "../lib/pipeline.mjs";
+
+// A tiny fake Wikisource: 4-page scan, 2 chapters, 1 Commons plate.
+function fakeApi() {
+  const calls = [];
+  const pageWikitext = {
+    1: "<noinclude>{{rh||DEMO|}}</noinclude>DEMO BOOK<noinclude></noinclude>",
+    2: "<noinclude>{{rh|1|DEMO|}}</noinclude>[[File:Plate One.png|200px]]\nFirst page.<noinclude></noinclude>",
+    3: "<noinclude></noinclude>Second page.<noinclude></noinclude>",
+    4: "<noinclude></noinclude>THE END<noinclude></noinclude>",
+  };
+  const html = {
+    "DEMO BOOK": "<p>DEMO BOOK</p>",
+    "[[File:Plate One.png|200px]]\nFirst page.":
+      '<p><a href="/wiki/File:Plate_One.png" class="mw-file-description"><img></a>\nFirst page.</p>',
+    "Second page.": "<p>Second page.</p>",
+    "THE END": "<p>THE END</p>",
+  };
+  async function fetchImpl(url, opts = {}) {
+    const u = new URL(url);
+    const params = opts.body ? new URLSearchParams(opts.body) : u.searchParams;
+    calls.push(Object.fromEntries(params));
+    let body;
+    if (params.get("action") === "parse") {
+      body = { parse: { text: html[params.get("text")] ?? "<p>?</p>" } };
+    } else if (params.get("generator") === "allpages") {
+      body = {
+        query: {
+          pages: [
+            { title: "Demo/Chapter 2", revisions: [{ slots: { main: { content: '{{header|section=Chapter II}}<pages index="Demo.djvu" from=4 to=4 />' } } }] },
+            { title: "Demo/Chapter 1", revisions: [{ slots: { main: { content: '{{header|section=Chapter I}}<pages index="Demo.djvu" from=2 to=3 />' } } }] },
+          ],
+        },
+      };
+    } else if (params.get("prop") === "imageinfo" && params.get("titles") === "File:Demo.djvu") {
+      body = { query: { pages: [{ title: "File:Demo.djvu", imageinfo: [{ pagecount: 4, descriptionurl: "https://commons.example/File:Demo.djvu" }] }] } };
+    } else if (params.get("prop") === "imageinfo") {
+      body = {
+        query: {
+          pages: [{
+            title: "File:Plate One.png",
+            imageinfo: [{
+              thumburl: "https://upload.example/plate1.png",
+              url: "https://upload.example/plate1-full.png",
+              descriptionurl: "https://commons.example/File:Plate_One.png",
+              extmetadata: {
+                LicenseShortName: { value: "Public domain" },
+                Artist: { value: '<a href="x">John Tenniel</a>' },
+              },
+            }],
+          }],
+        },
+      };
+    } else if (params.get("titles")?.startsWith("Index:")) {
+      body = { query: { pages: [{ title: "Index:Demo.djvu", revisions: [{ slots: { main: { content: "<pagelist 1=Cover 2=1 />" } } }] }] } };
+    } else if (params.get("titles")?.startsWith("Page:")) {
+      const titles = params.get("titles").split("|");
+      body = {
+        query: {
+          pages: titles.map((t) => {
+            const seq = Number(t.split("/").pop());
+            if (!pageWikitext[seq]) return { title: t, missing: true };
+            return {
+              title: t,
+              proofread: { quality: seq === 3 ? 4 : 3 },
+              revisions: [{ slots: { main: { content: pageWikitext[seq] } } }],
+            };
+          }),
+        },
+      };
+    } else if (params.get("titles") === "Demo") {
+      body = { query: { pages: [{ title: "Demo", revisions: [{ slots: { main: { content: "{{header|title=Demo}}" } } }] }] } };
+    } else {
+      body = { error: { info: "unexpected " + JSON.stringify(Object.fromEntries(params)) } };
+    }
+    return { ok: true, status: 200, json: async () => body, arrayBuffer: async () => new ArrayBuffer(8) };
+  }
+  return { fetchImpl, calls };
+}
+
+const source = {
+  id: "demo",
+  title: "Demo",
+  author: "A. Writer",
+  lang: "en",
+  year: "1866",
+  edition: "Demo Press",
+  wikisource: { site: "en.wikisource.org", title: "Demo" },
+  licence: { india: "PD", us: "PD" },
+};
+
+test("licenseFromMeta reads Commons metadata and strips HTML", () => {
+  assert.deepEqual(
+    licenseFromMeta({ LicenseShortName: { value: "CC0" }, LicenseUrl: { value: "https://cc/0" }, Artist: { value: "<b>A</b> &amp; B" } }),
+    { license: "CC0", licenseUrl: "https://cc/0", artist: "A & B" },
+  );
+  assert.deepEqual(licenseFromMeta(undefined), { license: "", licenseUrl: "", artist: "" });
+});
+
+test("client batches page fetches and reports missing pages", async () => {
+  const { fetchImpl, calls } = fakeApi();
+  const client = createWikisourceClient({ site: "en.wikisource.org", fetchImpl, delayMs: 0 });
+  const got = await client.fetchPages("Demo.djvu", 5);
+  assert.equal(got.get(5).exists, false);
+  assert.equal(got.get(2).text, "First page.");
+  assert.deepEqual(got.get(2).images, [{ file: "Plate One.png", caption: "" }]);
+  assert.equal(got.get(3).quality, 4);
+  const pageQueries = calls.filter((c) => c.titles?.startsWith("Page:"));
+  assert.equal(pageQueries.length, 1, "5 pages fit in one batch of 50");
+  assert.ok(calls.every((c) => c.format === "json"));
+});
+
+test("client surfaces API errors", async () => {
+  const client = createWikisourceClient({
+    site: "x",
+    delayMs: 0,
+    fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({ error: { info: "bad" } }) }),
+  });
+  await assert.rejects(client.pageCount("A.djvu"), /Wikisource API error: bad/);
+  const down = createWikisourceClient({
+    site: "x",
+    delayMs: 0,
+    fetchImpl: async () => ({ ok: false, status: 503, json: async () => ({}) }),
+  });
+  await assert.rejects(down.pageCount("A.djvu"), /HTTP 503/);
+});
+
+test("runBuild writes a complete, verified book folder", async () => {
+  const { fetchImpl } = fakeApi();
+  const client = createWikisourceClient({ site: "en.wikisource.org", fetchImpl, delayMs: 0 });
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "book-"));
+  const result = await runBuild({ source, client, outDir, fetchImpl });
+  assert.deepEqual(result.errors, []);
+  assert.ok(fs.existsSync(path.join(outDir, "book.json")));
+  assert.ok(fs.existsSync(path.join(outDir, "img/p0002-1.png")));
+  assert.ok(fs.existsSync(path.join(outDir, "coverage-report.md")));
+  const book = JSON.parse(fs.readFileSync(path.join(outDir, "book.json"), "utf8"));
+  assert.equal(book.edition.pages, 4);
+  assert.deepEqual(book.chapters.map((c) => c.n), [0, 1, 2]);
+  const ch1 = JSON.parse(fs.readFileSync(path.join(outDir, "chapters/01.json"), "utf8"));
+  assert.equal(ch1.pages[0].printed, "1");
+
+  // runVerify re-reads the folder from disk
+  const again = runVerify(outDir);
+  assert.deepEqual(again.errors, []);
+  assert.equal(again.stats.pages, 4);
+
+  // tamper: delete a page from a chapter file -> verify fails
+  ch1.pages.pop();
+  fs.writeFileSync(path.join(outDir, "chapters/01.json"), JSON.stringify(ch1));
+  const bad = runVerify(outDir);
+  assert.match(bad.errors.join("\n"), /page 3 is missing/);
+  const listed = readBookDir(outDir).files.map((f) => f.path).sort();
+  assert.ok(listed.includes("img/p0002-1.png"));
+});
+
+test("client follows continuation, skips files without info, and leaves empty pages unrendered", async () => {
+  const calls = [];
+  let round = 0;
+  const fetchImpl = async (url, opts = {}) => {
+    const params = opts.body ? new URLSearchParams(opts.body) : new URL(url).searchParams;
+    calls.push(Object.fromEntries(params));
+    let body;
+    if (params.get("generator") === "allpages") {
+      round++;
+      body = round === 1
+        ? { query: { pages: [{ title: "B/1", revisions: [{ content: "legacy" }] }] }, continue: { gapcontinue: "B/2" } }
+        : { query: { pages: [{ title: "B/2", revisions: [] }] } };
+    } else if (params.get("prop") === "imageinfo") {
+      body = { query: { pages: [{ title: "File:Gone.png" }, { title: "File:Has Info.png", imageinfo: [{ url: "https://u/full.png" }] }] } };
+    } else if (params.get("titles")?.startsWith("Page:")) {
+      body = { query: { pages: [{ title: "Page:B.djvu/1", revisions: [{ slots: { main: { content: "<noinclude>x</noinclude>" } } }] }] } };
+    } else {
+      body = { query: { pages: [{ title: "B" }] } };
+    }
+    return { ok: true, status: 200, json: async () => body };
+  };
+  const client = createWikisourceClient({ site: "s", fetchImpl, delayMs: 0 });
+  const subs = await client.chapterPages("B");
+  assert.deepEqual(subs.map((s) => [s.title, s.wikitext]), [["B", ""], ["B/1", "legacy"], ["B/2", ""]]);
+  assert.equal(calls.filter((c) => c.generator).at(-1).gapcontinue, "B/2");
+  const info = await client.imageInfo(["Gone.png", "Has Info.png", "Has Info.png"]);
+  assert.equal(info.has("Gone.png"), false);
+  assert.equal(info.get("Has_Info.png").thumbUrl, "https://u/full.png");
+  assert.equal(info.get("Has Info.png").license, "");
+  const pages = await client.fetchPages("B.djvu", 1);
+  assert.deepEqual(pages.get(1), { exists: true, quality: null, text: "", images: [] });
+  assert.equal(calls.some((c) => c.action === "parse"), false, "an empty body is not sent to the parser");
+  await assert.rejects(
+    createWikisourceClient({ site: "s", delayMs: 0, fetchImpl: async () => ({ ok: true, json: async () => ({ query: { pages: [{}] } }) }) }).pageCount("Z.djvu"),
+    /No page count/,
+  );
+});

@@ -1,0 +1,15 @@
+{
+  "id": "alice-1866",
+  "title": "Alice's Adventures in Wonderland",
+  "author": "Lewis Carroll",
+  "illustrator": "John Tenniel",
+  "lang": "en",
+  "year": "1865",
+  "edition": "Macmillan, London, 1866 (Wikisource scan)",
+  "wikisource": { "site": "en.wikisource.org", "title": "Alice's Adventures in Wonderland (1866)" },
+  "licence": {
+    "india": "Lewis Carroll died 1898 and John Tenniel died 1914: public domain in India (author death + 60 years)",
+    "us": "Published 1866, before 1931: public domain in the US",
+    "images": "John Tenniel's original 1866 illustrations: public domain"
+  }
+}
