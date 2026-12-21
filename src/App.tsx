@@ -61,7 +61,7 @@ import {
   saveReadingProgress,
 } from "./utils/fullBook";
 
-const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V", "VI"];
+const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 
 const PIPELINE_STAGES = [
   {
@@ -214,6 +214,7 @@ export default function App() {
     return sanitizeShelfBooksFromStorage(initial, saved);
   });
   const [addBookModalOpen, setAddBookModalOpen] = useState<boolean>(false);
+  const [addModalInitialTab, setAddModalInitialTab] = useState<"catalog" | "custom">("catalog");
   const [isScrolledPastHero, setIsScrolledPastHero] = useState<boolean>(false);
   const [currentPageIdx, setCurrentPageIdx] = useState<number>(0);
 
@@ -1114,14 +1115,30 @@ export default function App() {
       setIsPageTurning(false);
     }, 650);
 
-    // Automatically begin narrating the volume from t = 0.0s (Title Card -> Page Turn -> Highlighted Narration)
-    startBookNarration(normalized, startFromTitleCard ? 0 : 5.4, startFromTitleCard);
+    const isDynamicGutenbergBook = Boolean(
+      normalized.gutenbergId &&
+        !normalized.isFullBookLoaded &&
+        normalized.pages.length > 0 &&
+        normalized.pages.every((p) => p.useSpeechNarration)
+    );
 
-    // Lazily expand complete unabridged public-domain text (e.g., all 61 chapters of Pride and Prejudice)
+    if (!isDynamicGutenbergBook) {
+      // Automatically begin narrating the volume from t = 0.0s (Title Card -> Page Turn -> Highlighted Narration)
+      startBookNarration(normalized, startFromTitleCard ? 0 : 5.4, startFromTitleCard);
+    }
+
+    // Lazily expand complete unabridged public-domain text (bundled classics or on-demand Gutendex/Gutenberg editions)
     if (!normalized.isFullBookLoaded) {
       const openingId = normalized.id;
       loadExpandedStorybook(normalized).then((expanded) => {
-        if (!expanded.isFullBookLoaded) return;
+        if (!expanded.isFullBookLoaded) {
+          if (isDynamicGutenbergBook) {
+            setStatusNote(
+              "Could not retrieve the full Project Gutenberg text right now. Please try again in a moment."
+            );
+          }
+          return;
+        }
         setLibrary((prev) =>
           prev.map((item) => (item.id === openingId ? expanded : item))
         );
@@ -1184,7 +1201,41 @@ export default function App() {
 
   const handleAddShelfBook = (input: AddShelfBookInput) => {
     const created = createShelfBook(input);
-    setShelfBooks((prev) => [created, ...prev]);
+    setShelfBooks((prev) => {
+      const alreadyExists = prev.some(
+        (b) =>
+          b.id === created.id ||
+          (created.gutenbergId && b.gutenbergId === created.gutenbergId)
+      );
+      if (alreadyExists) return prev;
+      return [created, ...prev];
+    });
+  };
+
+  const handleAddAndReadShelfBook = (input: AddShelfBookInput) => {
+    const created = createShelfBook(input);
+    const existing = shelfBooks.find(
+      (b) =>
+        b.id === created.id ||
+        (created.gutenbergId && b.gutenbergId === created.gutenbergId)
+    );
+    const targetShelfBook = existing || created;
+    if (!existing) {
+      setShelfBooks((prev) => {
+        if (
+          prev.some(
+            (b) =>
+              b.id === created.id ||
+              (created.gutenbergId && b.gutenbergId === created.gutenbergId)
+          )
+        ) {
+          return prev;
+        }
+        return [created, ...prev];
+      });
+    }
+    setAddBookModalOpen(false);
+    handleOpenShelfBook(targetShelfBook);
   };
 
   const handleUpdateShelfBook = (
@@ -1655,9 +1706,14 @@ export default function App() {
                 compact
                 books={shelfBooks}
                 addModalOpen={addBookModalOpen}
-                onOpenAddModal={() => setAddBookModalOpen(true)}
+                addModalInitialTab={addModalInitialTab}
+                onOpenAddModal={(tab) => {
+                  setAddModalInitialTab(tab || "custom");
+                  setAddBookModalOpen(true);
+                }}
                 onCloseAddModal={() => setAddBookModalOpen(false)}
                 onAddBook={handleAddShelfBook}
+                onAddAndReadBook={handleAddAndReadShelfBook}
                 onUpdateBook={handleUpdateShelfBook}
                 onMoveBook={handleMoveShelfBook}
                 onRemoveBook={handleRemoveShelfBook}

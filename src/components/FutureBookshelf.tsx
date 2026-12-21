@@ -12,13 +12,18 @@ import {
   suggestCoverId,
 } from "../data/bookshelf";
 import { EchoesInInkMark } from "./EchoesInInkMark";
+import { GutendexCatalogPanel } from "./GutendexCatalogPanel";
+
+export type AddModalTab = "catalog" | "custom";
 
 export interface FutureBookshelfProps {
   books: ShelfBook[];
   addModalOpen: boolean;
-  onOpenAddModal: () => void;
+  addModalInitialTab?: AddModalTab;
+  onOpenAddModal: (tab?: AddModalTab) => void;
   onCloseAddModal: () => void;
   onAddBook: (input: AddShelfBookInput) => void;
+  onAddAndReadBook?: (input: AddShelfBookInput) => void;
   onUpdateBook: (
     bookId: string,
     patch: Partial<Pick<ShelfBook, "status" | "rating" | "review">>
@@ -116,9 +121,11 @@ function getSpineWidthPx(pages: number, compact = false): number {
 export function FutureBookshelf({
   books,
   addModalOpen,
+  addModalInitialTab = "catalog",
   onOpenAddModal,
   onCloseAddModal,
   onAddBook,
+  onAddAndReadBook,
   onUpdateBook,
   onMoveBook,
   onRemoveBook,
@@ -131,6 +138,23 @@ export function FutureBookshelf({
   const [arranging, setArranging] = useState(false);
   const [selectedBookId, setSelectedBookId] = useState<string | null>(null);
   const [bindingMessage, setBindingMessage] = useState<string | null>(null);
+  const [activeAddTab, setActiveAddTab] = useState<AddModalTab>(addModalInitialTab);
+
+  useEffect(() => {
+    if (addModalOpen) {
+      setActiveAddTab(addModalInitialTab);
+    }
+  }, [addModalOpen, addModalInitialTab]);
+
+  const existingGutenbergIds = useMemo(() => {
+    const ids = new Set<number>();
+    for (const b of books) {
+      if (typeof b.gutenbergId === "number" && b.gutenbergId > 0) {
+        ids.add(b.gutenbergId);
+      }
+    }
+    return ids;
+  }, [books]);
 
   // Add a book form state
   const [formTitle, setFormTitle] = useState("");
@@ -272,6 +296,14 @@ export function FutureBookshelf({
           <div className="shelf-masthead-actions">
             <button
               type="button"
+              onClick={() => onOpenAddModal("catalog")}
+              className="shelf-action-btn"
+              data-testid="open-gutendex-catalog"
+            >
+              {compact ? "Catalog" : "Browse Catalog"}
+            </button>
+            <button
+              type="button"
               onClick={handleToggleArrange}
               aria-pressed={arranging}
               className={`shelf-action-btn ${arranging ? "is-active" : ""}`}
@@ -282,7 +314,7 @@ export function FutureBookshelf({
               type="button"
               onClick={() => {
                 resetAddForm();
-                onOpenAddModal();
+                onOpenAddModal("custom");
               }}
               className="shelf-primary-btn"
             >
@@ -352,9 +384,16 @@ export function FutureBookshelf({
               )}
               <button
                 type="button"
+                onClick={() => onOpenAddModal("catalog")}
+                className="shelf-action-btn"
+              >
+                Browse Public Domain Catalog
+              </button>
+              <button
+                type="button"
                 onClick={() => {
                   resetAddForm();
-                  onOpenAddModal();
+                  onOpenAddModal("custom");
                 }}
                 className="shelf-primary-btn"
               >
@@ -548,7 +587,7 @@ export function FutureBookshelf({
                 onClick={onOpenCommission}
                 className="shelf-compact-foot-link is-accent"
               >
-                Commission Book VII →
+                Commission Book VIII →
               </button>
             )}
             {onOpenExport && (
@@ -750,7 +789,7 @@ export function FutureBookshelf({
         </div>
       )}
 
-      {/* + Add a Book Modal (PP Future Skill fields) */}
+      {/* + Add a Book & Public Domain Catalog Modal */}
       {addModalOpen && (
         <div
           className="shelf-modal-backdrop"
@@ -759,18 +798,23 @@ export function FutureBookshelf({
           aria-labelledby="add-book-title"
           onClick={onCloseAddModal}
         >
-          <form
-            className="shelf-modal-panel shelf-add-modal"
-            onSubmit={handleSubmitAdd}
+          <div
+            className={`shelf-modal-panel ${
+              activeAddTab === "catalog" ? "shelf-catalog-modal" : "shelf-add-modal"
+            }`}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="shelf-modal-head">
               <div>
                 <div className="shelf-modal-kicker">
-                  Echoes in Ink · Personal Shelf
+                  {activeAddTab === "catalog"
+                    ? "Project Gutenberg · Gutendex Public Domain Archive"
+                    : "Echoes in Ink · Personal Shelf"}
                 </div>
                 <h3 id="add-book-title" className="shelf-modal-title">
-                  Add a book
+                  {activeAddTab === "catalog"
+                    ? "Public Domain Catalog"
+                    : "Add a book"}
                 </h3>
               </div>
               <button
@@ -782,6 +826,50 @@ export function FutureBookshelf({
                 ×
               </button>
             </div>
+
+            {/* Segmented Mode Switcher: Public Domain Catalog vs Custom Entry */}
+            <div
+              className="gutendex-mode-tabs"
+              role="tablist"
+              aria-label="Add book source"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeAddTab === "catalog"}
+                onClick={() => setActiveAddTab("catalog")}
+                className={`gutendex-mode-tab ${
+                  activeAddTab === "catalog" ? "is-active" : ""
+                }`}
+              >
+                Public Domain Catalog
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeAddTab === "custom"}
+                onClick={() => setActiveAddTab("custom")}
+                className={`gutendex-mode-tab ${
+                  activeAddTab === "custom" ? "is-active" : ""
+                }`}
+              >
+                Custom Book
+              </button>
+            </div>
+
+            {activeAddTab === "catalog" ? (
+              <GutendexCatalogPanel
+                existingGutenbergIds={existingGutenbergIds}
+                onAddBook={(input) => {
+                  onAddBook(input);
+                  setBindingMessage("Added to your shelf…");
+                  setFilter("all");
+                }}
+                onAddAndReadBook={onAddAndReadBook}
+                onClose={onCloseAddModal}
+              />
+            ) : (
+            <form onSubmit={handleSubmitAdd}>
 
             <div className="shelf-add-grid">
               <div className="shelf-field">
@@ -945,7 +1033,9 @@ export function FutureBookshelf({
                 </button>
               </div>
             </div>
-          </form>
+            </form>
+            )}
+          </div>
         </div>
       )}
     </section>

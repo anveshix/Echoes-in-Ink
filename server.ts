@@ -29,6 +29,16 @@ import {
   IdempotencyStore,
   normalizeIdempotencyKey,
 } from "./server/lib/idempotency.ts";
+import {
+  CURATED_GUTENDEX_CATALOG,
+  filterCuratedCatalog,
+  type GutendexCatalogResponse,
+  normalizeGutendexBook,
+  type ParsedFullBookJson,
+  parseGutenbergPlainTextToFullBook,
+  sanitizeGutenbergCoverUrl,
+  validateGutenbergId,
+} from "./server/lib/gutendexParser.ts";
 
 const STRIPPED_KEYS = new Set([
   "httpOptions",
@@ -596,20 +606,31 @@ function normalizeOwnedEnvId(raw: unknown): string | null {
 }
 
 const MAX_GUTENDEX_BYTES = 2 * 1024 * 1024;
+const MAX_GUTENBERG_TEXT_BYTES = 6 * 1024 * 1024;
 const GUTENDEX_ORIGIN = "https://gutendex.com";
+const GUTENBERG_ALLOWED_ORIGINS = new Set(["https://www.gutenberg.org", "https://gutenberg.org"]);
+const GUTENDEX_CATALOG_CACHE_TTL_MS = 10 * 60_000;
+const GUTENBERG_BOOK_CACHE_TTL_MS = 30 * 60_000;
 
-async function fetchGutendexJson(
-  query: string,
+const gutendexCatalogCache = new BoundedMap<string, { expiresAt: number; payload: GutendexCatalogResponse }>(80);
+const gutenbergBookCache = new BoundedMap<number, { expiresAt: number; payload: ParsedFullBookJson }>(24);
+
+async function fetchGutendexEndpoint(
+  pathAndQuery: string,
   opts?: { signal?: AbortSignal; timeoutMs?: number }
 ): Promise<{ ok: boolean; status: number; retryAfter?: string | null; data?: any }> {
-  let currentUrl = `${GUTENDEX_ORIGIN}/books/?search=${encodeURIComponent(query)}`;
-  const signal = opts?.signal ?? AbortSignal.timeout(opts?.timeoutMs ?? 8000);
+  let currentUrl = `${GUTENDEX_ORIGIN}${pathAndQuery.startsWith("/") ? pathAndQuery : `/${pathAndQuery}`}`;
+  const signal = opts?.signal ?? AbortSignal.timeout(opts?.timeoutMs ?? 9000);
 
   // Follow at most 2 same-origin HTTPS redirects (e.g. trailing slash normalization), never off-host.
   for (let hop = 0; hop < 3; hop++) {
     const resp = await fetch(currentUrl, {
       redirect: "manual",
       signal,
+      headers: {
+        "User-Agent": "EchoesInInk/1.0 (+https://gutenberg.org)",
+        Accept: "application/json",
+      },
     });
     if (resp.status >= 300 && resp.status < 400) {
       const loc = resp.headers.get("location");
@@ -639,6 +660,63 @@ async function fetchGutendexJson(
       return { ok: false, status: 502 };
     }
     return { ok: true, status: resp.status, data: JSON.parse(text) };
+  }
+  return { ok: false, status: 502 };
+}
+
+async function fetchGutendexJson(
+  query: string,
+  opts?: { signal?: AbortSignal; timeoutMs?: number }
+): Promise<{ ok: boolean; status: number; retryAfter?: string | null; data?: any }> {
+  return fetchGutendexEndpoint(`/books/?search=${encodeURIComponent(query)}`, opts);
+}
+
+async function fetchGutenbergPlainText(
+  gutenbergId: number,
+  timeoutMs = 15_000
+): Promise<{ ok: boolean; status: number; text?: string }> {
+  const candidates = [
+    `https://www.gutenberg.org/cache/epub/${gutenbergId}/pg${gutenbergId}.txt`,
+    `https://www.gutenberg.org/ebooks/${gutenbergId}.txt.utf-8`,
+  ];
+
+  for (const startUrl of candidates) {
+    let currentUrl = startUrl;
+    try {
+      for (let hop = 0; hop < 4; hop++) {
+        const resp = await fetch(currentUrl, {
+          redirect: "manual",
+          signal: AbortSignal.timeout(timeoutMs),
+          headers: {
+            "User-Agent": "EchoesInInk/1.0 (+https://gutenberg.org)",
+            Accept: "text/plain; charset=utf-8, text/plain",
+          },
+        });
+        if (resp.status >= 300 && resp.status < 400) {
+          const loc = resp.headers.get("location");
+          if (!loc || hop === 3) break;
+          const next = new URL(loc, currentUrl);
+          if (!GUTENBERG_ALLOWED_ORIGINS.has(next.origin)) break;
+          currentUrl = next.toString();
+          continue;
+        }
+        if (!resp.ok) break;
+        const contentLen = Number(resp.headers.get("content-length") || "0");
+        if (contentLen > MAX_GUTENBERG_TEXT_BYTES) {
+          return { ok: false, status: 413 };
+        }
+        const text = await resp.text();
+        if (Buffer.byteLength(text, "utf8") > MAX_GUTENBERG_TEXT_BYTES) {
+          return { ok: false, status: 413 };
+        }
+        if (text.trim().length > 200) {
+          return { ok: true, status: 200, text };
+        }
+        break;
+      }
+    } catch {
+      // Try next mirror URL
+    }
   }
   return { ok: false, status: 502 };
 }
@@ -1234,6 +1312,144 @@ async function startServer() {
     } catch (err: any) {
       res.status(500).json({ error: "Failed to search Project Gutenberg" });
     }
+  });
+
+  // Gutendex Public Domain Catalog Browser (browse, search, filter by topic/language, paginate)
+  app.get("/api/gutenberg/catalog", requireAllowedOrigin, gutenbergLimiter, async (req, res) => {
+    const search = String(req.query.search || "").replace(CONTROL_CHAR_RE, "").trim().slice(0, 120);
+    const topic = String(req.query.topic || "").replace(CONTROL_CHAR_RE, "").trim().slice(0, 60);
+    const rawLang = String(req.query.languages || "en").replace(/[^a-z,]/gi, "").toLowerCase().slice(0, 12) || "en";
+    const rawPage = Number.parseInt(String(req.query.page || "1"), 10);
+    const page = Number.isFinite(rawPage) && rawPage >= 1 && rawPage <= 500 ? rawPage : 1;
+    const rawSort = String(req.query.sort || "popular").toLowerCase();
+    const sort = rawSort === "ascending" || rawSort === "descending" ? rawSort : "popular";
+
+    const cacheKey = `${rawLang}|${sort}|${topic.toLowerCase()}|${search.toLowerCase()}|${page}`;
+    const cached = gutendexCatalogCache.get(cacheKey);
+    if (cached && cached.expiresAt > Date.now()) {
+      return res.json(cached.payload);
+    }
+
+    const params = new URLSearchParams();
+    params.set("languages", rawLang);
+    params.set("copyright", "false");
+    params.set("page", String(page));
+    if (sort !== "popular") params.set("sort", sort);
+    if (search) params.set("search", search);
+    if (topic) params.set("topic", topic);
+
+    try {
+      const upstream = await fetchGutendexEndpoint(`/books/?${params.toString()}`, {
+        timeoutMs: 9000,
+      });
+      if (upstream.ok && upstream.data && Array.isArray(upstream.data.results)) {
+        const normalized = upstream.data.results
+          .map((item: any) => normalizeGutendexBook(item))
+          .filter((item: any): item is NonNullable<typeof item> => Boolean(item && item.hasPlainText));
+
+        const payload: GutendexCatalogResponse = {
+          source: "gutendex",
+          count:
+            typeof upstream.data.count === "number" && Number.isFinite(upstream.data.count)
+              ? upstream.data.count
+              : normalized.length,
+          page,
+          hasNext: Boolean(upstream.data.next),
+          hasPrev: Boolean(upstream.data.previous) || page > 1,
+          results: normalized,
+        };
+        gutendexCatalogCache.set(cacheKey, {
+          expiresAt: Date.now() + GUTENDEX_CATALOG_CACHE_TTL_MS,
+          payload,
+        });
+        return res.json(payload);
+      }
+    } catch {
+      // Fall back gracefully to curated instant catalog when Gutendex search times out
+    }
+
+    const fallback = filterCuratedCatalog({
+      search,
+      topic,
+      page,
+      notice:
+        "Live Gutendex search was slow to respond—showing instant curated public-domain classics. You can still import any book below or retry your search.",
+    });
+    return res.json(fallback);
+  });
+
+  // Fetch and parse a full public-domain Project Gutenberg text into a ready-to-read FullBookJson
+  app.get("/api/gutenberg/book/:id", requireAllowedOrigin, gutenbergLimiter, async (req, res) => {
+    const gutenbergId = validateGutenbergId(req.params.id);
+    if (!gutenbergId) {
+      return res.status(400).json({ error: "Invalid Project Gutenberg book ID." });
+    }
+
+    const cached = gutenbergBookCache.get(gutenbergId);
+    if (cached && cached.expiresAt > Date.now()) {
+      return res.json(cached.payload);
+    }
+
+    let title = String(req.query.title || "").replace(CONTROL_CHAR_RE, "").trim().slice(0, 140);
+    let author = String(req.query.author || "").replace(CONTROL_CHAR_RE, "").trim().slice(0, 100);
+    let year = String(req.query.year || "").replace(CONTROL_CHAR_RE, "").trim().slice(0, 24);
+    let coverUrl = sanitizeGutenbergCoverUrl(req.query.coverUrl);
+
+    const curatedMatch = CURATED_GUTENDEX_CATALOG.find((b) => b.gutenbergId === gutenbergId);
+    if (curatedMatch) {
+      title = title || curatedMatch.title;
+      author = author || curatedMatch.author;
+      year = year || curatedMatch.year || "";
+      coverUrl = coverUrl || curatedMatch.coverUrl;
+    }
+
+    if (!title || !author) {
+      try {
+        const metaRes = await fetchGutendexEndpoint(`/books/${gutenbergId}`, { timeoutMs: 7000 });
+        if (metaRes.ok && metaRes.data) {
+          const norm = normalizeGutendexBook(metaRes.data);
+          if (norm) {
+            title = title || norm.title;
+            author = author || norm.author;
+            year = year || norm.year || "";
+            coverUrl = coverUrl || norm.coverUrl;
+          }
+        }
+      } catch {
+        // Proceed with defaults if metadata call times out
+      }
+    }
+
+    title = title || `Project Gutenberg Volume #${gutenbergId}`;
+    author = author || "Public Domain Author";
+    coverUrl = coverUrl || `https://www.gutenberg.org/cache/epub/${gutenbergId}/pg${gutenbergId}.cover.medium.jpg`;
+
+    const fetched = await fetchGutenbergPlainText(gutenbergId, 16_000);
+    if (!fetched.ok || !fetched.text) {
+      const status = fetched.status === 413 ? 413 : 502;
+      return res.status(status).json({
+        error:
+          status === 413
+            ? "This public-domain edition exceeds the maximum size supported for instant reader import."
+            : "Could not download the plain-text edition from Project Gutenberg right now. Please try again.",
+      });
+    }
+
+    const parsed = parseGutenbergPlainTextToFullBook(fetched.text, {
+      gutenbergId,
+      title,
+      author,
+      year: year || "Public Domain",
+      coverUrl,
+    });
+
+    gutenbergBookCache.set(gutenbergId, {
+      expiresAt: Date.now() + GUTENBERG_BOOK_CACHE_TTL_MS,
+      payload: parsed,
+    });
+
+    res.setHeader("Cache-Control", "private, max-age=600");
+    return res.json(parsed);
   });
 
   // Multi-tenant cancel endpoint scoped strictly per `x-client-id`

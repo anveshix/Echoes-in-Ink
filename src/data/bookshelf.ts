@@ -62,6 +62,14 @@ export const SHELF_COVER_SWATCHES: CoverSwatch[] = [
     foil: "#efe9dc",
     ink: "#f6f2ea",
   },
+  {
+    id: "saffron",
+    label: "Sandalwood Ochre",
+    cloth: "#7a4b1e",
+    spine: "#523112",
+    foil: "#f4d58d",
+    ink: "#faf4e8",
+  },
 ];
 
 export interface ShelfBook {
@@ -81,8 +89,44 @@ export interface ShelfBook {
   durability?: number; // 1..5
   classicBookId?: string;
   libraryBookId?: string; // complete public-domain book in public/books/<id>/
+  gutenbergId?: number;   // Project Gutenberg / Gutendex public-domain book ID
+  coverImageUrl?: string; // Validated https://www.gutenberg.org/... cover plate
   year?: string;
   createdAt?: number;
+}
+
+const ALLOWED_GUTENBERG_COVER_HOSTS = new Set([
+  "www.gutenberg.org",
+  "gutenberg.org",
+]);
+
+export function sanitizeGutenbergCoverUrl(raw?: unknown): string | undefined {
+  if (typeof raw !== "string") return undefined;
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.length > 500) return undefined;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== "https:") return undefined;
+    if (!ALLOWED_GUTENBERG_COVER_HOSTS.has(parsed.hostname.toLowerCase())) {
+      return undefined;
+    }
+    return parsed.toString();
+  } catch {
+    return undefined;
+  }
+}
+
+export function normalizeGutenbergId(raw?: unknown): number | undefined {
+  if (typeof raw === "number" && Number.isSafeInteger(raw) && raw >= 1 && raw <= 9_999_999) {
+    return raw;
+  }
+  if (typeof raw === "string" && /^[1-9]\d{0,6}$/.test(raw.trim())) {
+    const parsed = Number(raw.trim());
+    if (Number.isSafeInteger(parsed) && parsed >= 1 && parsed <= 9_999_999) {
+      return parsed;
+    }
+  }
+  return undefined;
 }
 
 export const SHELF_STATUS_LABELS: Record<ShelfStatus, string> = {
@@ -115,7 +159,7 @@ export function formatStarString(rating: number, max = 5): string {
 }
 
 export function buildClassicShelfEntries(library: Storybook[]): ShelfBook[] {
-  const coverMap = ["sage", "ochre", "rose", "prussian", "viridian", "overprint"];
+  const coverMap = ["sage", "ochre", "rose", "prussian", "viridian", "overprint", "saffron"];
   return library.map((book, idx) => ({
     id: `classic-${book.id}`,
     title: book.title,
@@ -135,6 +179,7 @@ export function buildClassicShelfEntries(library: Storybook[]): ShelfBook[] {
     evidence: `${book.pages?.length || 3} folios · audio scored`,
     durability: 5,
     classicBookId: book.id,
+    gutenbergId: normalizeGutenbergId(book.gutenbergId),
     year: book.year || "1813",
   }));
 }
@@ -152,6 +197,10 @@ export interface AddShelfBookInput {
   rating?: number;
   review?: string;
   summary?: string;
+  gutenbergId?: number;
+  coverImageUrl?: string;
+  year?: string;
+  tier?: string;
 }
 
 export function createShelfBook(input: AddShelfBookInput): ShelfBook {
@@ -160,10 +209,14 @@ export function createShelfBook(input: AddShelfBookInput): ShelfBook {
     throw new Error("A book title is required.");
   }
   const author = (input.author || "").trim().slice(0, 80) || "Unknown Author";
+  const gutenbergId = normalizeGutenbergId(input.gutenbergId);
+  const coverImageUrl = sanitizeGutenbergCoverUrl(input.coverImageUrl);
   const parsedPages = Number(input.pages);
   const pages =
     Number.isFinite(parsedPages) && parsedPages > 0
       ? Math.min(5000, Math.round(parsedPages))
+      : gutenbergId
+      ? 240
       : 160;
   const rating = Math.max(0, Math.min(5, Math.round(Number(input.rating) || 0)));
   const status: ShelfStatus =
@@ -175,10 +228,16 @@ export function createShelfBook(input: AddShelfBookInput): ShelfBook {
   const summary =
     (input.summary || "").trim().slice(0, 220) ||
     review.slice(0, 120) ||
-    `Added to your shelf by ${author}.`;
+    (gutenbergId
+      ? `Complete public-domain edition by ${author} via Project Gutenberg (#${gutenbergId}).`
+      : `Added to your shelf by ${author}.`);
+  const year = (input.year || "").trim().slice(0, 32) || (gutenbergId ? "Public Domain" : String(new Date().getFullYear()));
+  const tier = (input.tier || "").trim().slice(0, 60) || (gutenbergId ? "Public Domain · Gutenberg" : "Personal Shelf");
 
   return {
-    id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    id: gutenbergId
+      ? `gutenberg-${gutenbergId}`
+      : `custom-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     title,
     author,
     pages,
@@ -188,11 +247,13 @@ export function createShelfBook(input: AddShelfBookInput): ShelfBook {
     review,
     coverId,
     summary,
-    tier: "Personal Shelf",
-    numberLabel: `${pages} pp`,
-    evidence: SHELF_STATUS_LABELS[status],
-    durability: rating > 0 ? rating : 4,
-    year: String(new Date().getFullYear()),
+    tier,
+    numberLabel: gutenbergId ? `PG #${gutenbergId}` : `${pages} pp`,
+    evidence: gutenbergId ? "Full unabridged text · Gutendex" : SHELF_STATUS_LABELS[status],
+    durability: rating > 0 ? rating : gutenbergId ? 5 : 4,
+    gutenbergId,
+    coverImageUrl,
+    year,
     createdAt: Date.now(),
   };
 }
@@ -261,10 +322,18 @@ function buildCustomSkillScript(book: ShelfBook, stars: string): SkillFolioScrip
   const reviewNote =
     book.review.trim() ||
     "No margin review has been inscribed yet. Return to The Bookshelf anytime to add your reflection, rating, and status.";
+  const isGutenberg = Boolean(book.gutenbergId);
+  const openingNarrative = isGutenberg
+    ? `Preparing the complete unabridged Project Gutenberg edition (#${book.gutenbergId}) of ${book.title} by ${book.author}. Full chapters, narration, and chamber ambience will open momentarily.`
+    : book.summary;
   return {
-    subtitle: book.tier || "Personal Library Edition",
+    subtitle: isGutenberg
+      ? `Project Gutenberg #${book.gutenbergId} · Unabridged Edition`
+      : book.tier || "Personal Library Edition",
     genreFooterLeft: (book.evidence || SHELF_STATUS_LABELS[book.status]).toUpperCase(),
-    settingFooterRight: `${book.pages} PAGES  ·  ${stars}`,
+    settingFooterRight: isGutenberg
+      ? `PUBLIC DOMAIN  ·  PG #${book.gutenbergId}`
+      : `${book.pages} PAGES  ·  ${stars}`,
     captions: [
       `Plate I — ${book.title} Study Desk`,
       `Plate II — Archival Folio Diagram`,
@@ -272,19 +341,21 @@ function buildCustomSkillScript(book: ShelfBook, stars: string): SkillFolioScrip
     ],
     chapters: [
       {
-        chapterTitle: "CHAPTER I · OVERVIEW",
+        chapterTitle: isGutenberg ? "PREPARING EDITION" : "CHAPTER I · OVERVIEW",
         sceneLabel: "SCENE I",
         folioLabel: "FOLIO I.1",
         imageCaption: book.title,
-        narrativeText: book.summary,
+        narrativeText: openingNarrative,
         turns: [
           {
             speaker: "Narrator",
             speakerLabel: "NARRATOR",
-            voiceRoleLabel: "Library Introduction",
+            voiceRoleLabel: isGutenberg ? "Public Domain Edition" : "Library Introduction",
             isDialogue: false,
             voiceName: "Kore",
-            text: `${book.title} by ${book.author}. ${book.summary}`,
+            text: isGutenberg
+              ? openingNarrative
+              : `${book.title} by ${book.author}. ${book.summary}`,
             durationSeconds: 6.0,
           },
           {
@@ -381,31 +452,35 @@ export function shelfBookToStorybook(
 
   const sceneUrls = [art.scene1Url, art.scene2Url, art.scene3Url];
 
+  const validatedGutenbergId = normalizeGutenbergId(book.gutenbergId);
+  const validatedCoverUrl = sanitizeGutenbergCoverUrl(book.coverImageUrl);
+
   return {
     id: `shelf-reader-${book.id}`,
     roman: book.numberLabel || "I",
     bookHeaderLeft: `${(book.tier || "LIBRARY EDITION").toUpperCase()}  ·  ${book.author.toUpperCase()}`,
-    year: book.year || "2026",
+    year: book.year || (validatedGutenbergId ? "Public Domain" : "2026"),
     genreFooterLeft: script.genreFooterLeft,
     settingFooterRight: script.settingFooterRight,
     title: book.title,
     subtitle: script.subtitle,
     author: book.author,
     palette,
+    gutenbergId: validatedGutenbergId,
     charSheetImageUrl: art.charSheetImageUrl,
-    coverImageUrl: art.scene1Url,
+    coverImageUrl: validatedCoverUrl || art.scene1Url,
     // Intentionally omit masterAudioUrl & backgroundMusicUrl so this edition never
     // inherits Pride & Prejudice's MP4/MP3 and instead uses speechSynthesis + its
     // own distinct Web Audio chamber score.
-    sourceType: "original-story",
+    sourceType: validatedGutenbergId ? "classic-adaptation" : "original-story",
     visualStyle: "Fine-press pen-and-ink & archival watercolour engraving",
     mood: book.summary,
     musicPrompt: `Gentle acoustic chamber ambience tailored to ${book.title}`,
     coverImagePrompt: `Editorial fine-press ink engraving representing ${book.title}`,
     modelsUsed: {
       orchestrator: "echoes-in-ink-folio",
-      cli: "local-edition",
-      writer: "editorial-archive",
+      cli: validatedGutenbergId ? "gutendex-public-domain" : "local-edition",
+      writer: validatedGutenbergId ? "project-gutenberg" : "editorial-archive",
       illustrator: "fine-press-engraving",
       narrator: "browser-speech-synthesis",
       composer: "chamber-web-audio",
@@ -517,6 +592,7 @@ export function shelfBookToStorybook(
           },
         ],
         dialogueLines,
+        useSpeechNarration: validatedGutenbergId ? true : undefined,
       };
     }),
   };
@@ -534,6 +610,13 @@ export function resolveShelfBookStorybook(
   if (book.category === "classic" && book.classicBookId) {
     const matched = library.find((item) => item.id === book.classicBookId);
     if (matched) return matched;
+  }
+  const normalizedGid = normalizeGutenbergId(book.gutenbergId);
+  if (normalizedGid) {
+    const curatedByGutenberg = library.find(
+      (item) => normalizeGutenbergId(item.gutenbergId) === normalizedGid
+    );
+    if (curatedByGutenberg) return curatedByGutenberg;
   }
   return shelfBookToStorybook(book);
 }
@@ -576,15 +659,42 @@ export function sanitizeShelfBooksFromStorage(
     }
   }
 
+  const curatedGutenbergToId = new Map<number, string>();
+  for (const book of initial) {
+    const gid = normalizeGutenbergId(book.gutenbergId);
+    if (gid) curatedGutenbergToId.set(gid, book.id);
+  }
+
   for (const rawCustom of saved.customBooks || []) {
     if (!rawCustom || typeof rawCustom.id !== "string" || typeof rawCustom.title !== "string") {
       continue;
     }
     if (mergedMap.has(rawCustom.id)) continue; // Never shadow built-in books
+    const validGutenbergId = normalizeGutenbergId(rawCustom.gutenbergId);
+    // If a curated Classic now covers this Project Gutenberg ID (e.g. Siddhartha #2500),
+    // automatically upgrade to the curated Classic instead of keeping a stale SVG duplicate.
+    if (validGutenbergId && curatedGutenbergToId.has(validGutenbergId)) {
+      const curatedId = curatedGutenbergToId.get(validGutenbergId)!;
+      const existingCurated = mergedMap.get(curatedId);
+      if (existingCurated && !saved.overrides?.[curatedId]) {
+        mergedMap.set(curatedId, {
+          ...existingCurated,
+          status: isValidStatus(rawCustom.status) ? rawCustom.status : existingCurated.status,
+          review:
+            typeof rawCustom.review === "string" && rawCustom.review.trim()
+              ? rawCustom.review.slice(0, 600)
+              : existingCurated.review,
+        });
+      }
+      continue;
+    }
+    const validCoverUrl = sanitizeGutenbergCoverUrl(rawCustom.coverImageUrl);
     mergedMap.set(rawCustom.id, {
       ...rawCustom,
       category: "custom",
       classicBookId: undefined,
+      gutenbergId: validGutenbergId,
+      coverImageUrl: validCoverUrl,
       status: isValidStatus(rawCustom.status) ? rawCustom.status : "to-read",
       rating:
         typeof rawCustom.rating === "number" && Number.isFinite(rawCustom.rating)

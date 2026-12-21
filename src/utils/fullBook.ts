@@ -215,10 +215,18 @@ export function expandFullBookPages(
 
     for (let pIdx = 0; pIdx < chapter.pages.length; pIdx++) {
       const compactPage = chapter.pages[pIdx];
+      const hasPerPagePlate = Boolean(compactPage.illustration?.url);
       const pageArchivalPlate =
         buildArchivalPlate(compactPage.illustration) || chapterArchivalPlate;
+      const isDedicatedScenePlate =
+        hasPerPagePlate || Boolean(chapter.illustration?.isChapterSpecific);
+      const fallbackPlates = (plateSet?.plates || []).filter(
+        (pl) => pl.imageUrl && !pl.imageUrl.startsWith("data:image/svg+xml")
+      );
       const pagePlates: StoryPlate[] | undefined = pageArchivalPlate
-        ? [pageArchivalPlate, ...(plateSet?.plates || [])]
+        ? isDedicatedScenePlate
+          ? [pageArchivalPlate]
+          : [pageArchivalPlate, ...fallbackPlates]
         : plateSet?.plates;
       const pageCaption = pageArchivalPlate
         ? pageArchivalPlate.title

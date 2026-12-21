@@ -83,11 +83,11 @@ test("moveShelfBook reorders entries and respects shelf boundaries", () => {
   assert.equal(movedRight[0].id, sample[1].id);
 });
 
-test("buildInitialShelfBooks contains strictly the 6 curated Classics with zero added books", () => {
+test("buildInitialShelfBooks contains strictly the 7 curated Classics with zero added books", () => {
   assert.equal(FUTURE_SKILLS_DEFAULT_BOOKS.length, 0);
   const shelf = buildInitialShelfBooks(ALL_CLASSIC_STORYBOOKS);
-  assert.equal(shelf.length, 6);
-  assert.equal(new Set(shelf.map((b) => b.id)).size, 6);
+  assert.equal(shelf.length, 7);
+  assert.equal(new Set(shelf.map((b) => b.id)).size, 7);
   assert.ok(shelf.every((b) => b.category === "classic"));
   assert.deepEqual(
     shelf.map((b) => b.title),
@@ -98,17 +98,18 @@ test("buildInitialShelfBooks contains strictly the 6 curated Classics with zero 
       "The Time Machine",
       "The Adventures of Tom Sawyer",
       "The Prophet",
+      "Siddhartha",
     ]
   );
 
-  assert.equal(filterShelfBooks(shelf, "all").length, 6);
-  assert.equal(filterShelfBooks(shelf, "classic").length, 6);
+  assert.equal(filterShelfBooks(shelf, "all").length, 7);
+  assert.equal(filterShelfBooks(shelf, "classic").length, 7);
   assert.equal(filterShelfBooks(shelf, "future-skill").length, 0);
 
   const toRead = filterShelfBooks(shelf, "to-read");
   const reading = filterShelfBooks(shelf, "reading");
   const read = filterShelfBooks(shelf, "read");
-  assert.equal(toRead.length + reading.length + read.length, 6);
+  assert.equal(toRead.length + reading.length + read.length, 7);
 
   const custom = createShelfBook({
     title: "My Notes",
@@ -120,7 +121,7 @@ test("buildInitialShelfBooks contains strictly the 6 curated Classics with zero 
   assert.ok(filterShelfBooks(withCustom, "read").some((b) => b.id === custom.id));
 });
 
-test("resolveShelfBookStorybook strictly routes all 6 curated Classics accurately", () => {
+test("resolveShelfBookStorybook strictly routes all 7 curated Classics accurately", () => {
   const shelf = buildInitialShelfBooks(ALL_CLASSIC_STORYBOOKS);
   for (const shelfBook of shelf) {
     const resolved = resolveShelfBookStorybook(shelfBook, ALL_CLASSIC_STORYBOOKS);
@@ -183,7 +184,7 @@ test("sanitizeShelfBooksFromStorage blocks ID/routing overrides while keeping us
   };
 
   const merged = sanitizeShelfBooksFromStorage(initial, tampered);
-  assert.equal(merged.length, 6);
+  assert.equal(merged.length, 7);
   assert.equal(merged[0].id, "classic-03_alice_in_wonderland");
   assert.equal(merged[0].title, "Alice’s Adventures in Wonderland");
   assert.equal(merged[0].category, "classic");

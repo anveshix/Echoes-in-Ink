@@ -79,6 +79,19 @@ export const EDITION_PALETTES: Record<string, { label: string; palette: Storyboo
       coverSpine: "#101A16",
     },
   },
+  saffronRiver: {
+    label: "Sandalwood & River Ochre (Hermann Hesse)",
+    palette: {
+      paper: "#F6F2EA",
+      card: "#EDE5D6",
+      ink: "#211C17",
+      muted: "#756A5C",
+      accent: "#A46224",
+      rule: "#D5C8B2",
+      coverCloth: "#7A4B1E",
+      coverSpine: "#523112",
+    },
+  },
 };
 
 export const VISUAL_STYLE_PRESETS = [
@@ -2303,6 +2316,189 @@ export const THE_PROPHET_STORYBOOK: Storybook = {
   ]
 };
 
+export const SIDDHARTHA_STORYBOOK: Storybook = {
+  "id": "07_siddhartha",
+  "roman": "VII",
+  "bookHeaderLeft": "BOOK VII  ·  HERMANN HESSE",
+  "year": "1922",
+  "genreFooterLeft": "PHILOSOPHICAL RIVER NOVEL",
+  "settingFooterRight": "ANCIENT INDIA  ·  BY THE SACRED RIVER",
+  "title": "Siddhartha",
+  "subtitle": "Chapter I · The Son of the Brahman",
+  "author": "Hermann Hesse",
+  "palette": EDITION_PALETTES.saffronRiver.palette,
+  "sourceType": "classic-adaptation",
+  "gutenbergId": 2500,
+  "visualStyle": VISUAL_STYLE_PRESETS[3].value,
+  "mood": "Luminous, contemplative, unhurried—a spiritual pilgrimage from the shade of the banyan to the timeless voice of the river.",
+  "musicPrompt": "Serene meditative piano and soft harmonic contemplation flowing like sunlit river water, lyric-free.",
+  "charSheetPrompt": "Fine-press archival pen-and-ink and watercolour plate of young Siddhartha and Govinda beside the sacred river beneath a banyan tree at dawn.",
+  "charSheetImageUrl": "./books/siddhartha-1922/img/01-brahmin-son.jpg",
+  "coverImagePrompt": "Fine-press archival pen-and-ink and watercolour plate of Vasudeva’s wooden ferryboat crossing the golden sacred river at dusk.",
+  "coverImageUrl": "./books/siddhartha-1922/img/09-ferryman-river.jpg",
+  "backgroundMusicUrl": "./books/siddhartha-1922/audio/meditation-impromptu-02.mp3",
+  "musicDuckVolume": 0.18,
+  "musicAttribution": "Meditation Impromptu 02 — Kevin MacLeod (incompetech.com) · CC BY 3.0 · Wikimedia Commons",
+  "modelsUsed": DEFAULT_MODELS_USED,
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "Narrator",
+      "role": "Literary Narrator",
+      "description": "Calm, luminous storyteller tracing Siddhartha’s pilgrimage across forest, city, and river.",
+      "voiceName": "Kore",
+      "voiceStyle": "unhurried, contemplative literary cadence"
+    },
+    {
+      "id": "siddhartha",
+      "name": "Siddhartha",
+      "role": "The Seeker",
+      "description": "Clear, searching philosophical voice evolving from young Brahman to serene ferryman.",
+      "voiceName": "Orus",
+      "voiceStyle": "measured, resonant, inward clarity"
+    },
+    {
+      "id": "kamala",
+      "name": "Kamala & Seekers",
+      "role": "Dialogue Voices",
+      "description": "Warm, articulate voice bringing Kamala, Govinda, and riverside encounters to life.",
+      "voiceName": "Aoede",
+      "voiceStyle": "expressive, poised warmth"
+    },
+    {
+      "id": "vasudeva",
+      "name": "Vasudeva",
+      "role": "The Ferryman",
+      "description": "Gentle, deeply rooted voice of the listener by the river.",
+      "voiceName": "Charon",
+      "voiceStyle": "quiet, affectionate stillness"
+    }
+  ],
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sceneIdx": 0,
+      "sceneLabel": "SCENE I",
+      "folioLabel": "FOLIO VII.1",
+      "chapterTitle": "CHAPTER I · THE SON OF THE BRAHMAN",
+      "dropCap": "I",
+      "narrativeText": "In the shade of the house, in the sunshine of the riverbank near the boats, in the shade of the Sal-wood forest, in the shade of the fig tree is where Siddhartha grew up, the handsome son of the Brahman, the young falcon, together with his friend Govinda, son of a Brahman.",
+      "imageUrl": "./books/siddhartha-1922/img/01-brahmin-son.jpg",
+      "imageCaption": "Fine-Press Folio · The Son of the Brahman by the River",
+      "illustrationPrompt": "Archival pen-and-ink and watercolour folio plate of young Siddhartha and Govinda beside the sacred river beneath a banyan tree at dawn.",
+      "useSpeechNarration": true,
+      "isChapterStart": true,
+      "plates": [
+        {
+          "plateNumberRoman": "I",
+          "plateLabel": "CH. I",
+          "title": "Fine-Press Folio · The Son of the Brahman by the River",
+          "illustrationPrompt": "Archival pen-and-ink and watercolour folio plate of young Siddhartha and Govinda beside the sacred river beneath a banyan tree at dawn.",
+          "imageUrl": "./books/siddhartha-1922/img/01-brahmin-son.jpg",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/2500",
+          "attribution": "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Public-Domain Text (PG #2500)",
+          "isArchivalScan": true,
+          "blendMode": "normal"
+        },
+        {
+          "plateNumberRoman": "IX",
+          "plateLabel": "RIVER FOLIO",
+          "title": "Fine-Press Folio · Vasudeva’s Wooden Ferry",
+          "illustrationPrompt": "Archival pen-and-ink and watercolour folio plate of Vasudeva and Siddhartha poling a wooden ferryboat across the wide sacred river.",
+          "imageUrl": "./books/siddhartha-1922/img/09-ferryman-river.jpg",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/2500",
+          "attribution": "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Public-Domain Text (PG #2500)",
+          "isArchivalScan": true,
+          "blendMode": "normal"
+        }
+      ],
+      "dialogueLines": [
+        {
+          "speaker": "Narrator",
+          "speakerLabel": "NARRATOR",
+          "voiceRoleLabel": "Literary Narration",
+          "isDialogue": false,
+          "voiceName": "Kore",
+          "text": "In the shade of the house, in the sunshine of the riverbank near the boats, in the shade of the Sal-wood forest, in the shade of the fig tree is where Siddhartha grew up, the handsome son of the Brahman, the young falcon, together with his friend Govinda, son of a Brahman.",
+          "plateIndex": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "sceneIdx": 1,
+      "sceneLabel": "SCENE II",
+      "folioLabel": "FOLIO VII.2",
+      "chapterTitle": "CHAPTER I · THE SON OF THE BRAHMAN",
+      "narrativeText": "The sun tanned his light shoulders by the banks of the river when bathing, performing the sacred ablutions, the sacred offerings. In the mango grove, shade poured into his black eyes, when playing as a boy, when his mother sang, when the sacred offerings were made.",
+      "imageUrl": "./books/siddhartha-1922/img/02-samanas-forest.jpg",
+      "imageCaption": "Fine-Press Folio · Wandering with the Samanas",
+      "illustrationPrompt": "Archival pen-and-ink and watercolour folio plate of Samana wanderers passing along a sunlit forest path.",
+      "useSpeechNarration": true,
+      "plates": [
+        {
+          "plateNumberRoman": "II",
+          "plateLabel": "CH. II",
+          "title": "Fine-Press Folio · Wandering with the Samanas",
+          "illustrationPrompt": "Archival pen-and-ink and watercolour folio plate of Samana wanderers passing along a sunlit forest path.",
+          "imageUrl": "./books/siddhartha-1922/img/02-samanas-forest.jpg",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/2500",
+          "attribution": "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Public-Domain Text (PG #2500)",
+          "isArchivalScan": true,
+          "blendMode": "normal"
+        }
+      ],
+      "dialogueLines": [
+        {
+          "speaker": "Narrator",
+          "speakerLabel": "NARRATOR",
+          "voiceRoleLabel": "Literary Narration",
+          "isDialogue": false,
+          "voiceName": "Kore",
+          "text": "The sun tanned his light shoulders by the banks of the river when bathing, performing the sacred ablutions, the sacred offerings. In the mango grove, shade poured into his black eyes, when playing as a boy, when his mother sang, when the sacred offerings were made.",
+          "plateIndex": 0
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "sceneIdx": 2,
+      "sceneLabel": "SCENE III",
+      "folioLabel": "FOLIO VII.3",
+      "chapterTitle": "CHAPTER I · THE SON OF THE BRAHMAN",
+      "narrativeText": "For a long time, Siddhartha had been taking part in the discussions of the wise men, practising debate with Govinda, practising with Govinda the art of reflection, the service of meditation. He already knew how to speak the Om silently, the word of words.",
+      "imageUrl": "./books/siddhartha-1922/img/09-ferryman-river.jpg",
+      "imageCaption": "Fine-Press Folio · Vasudeva’s Wooden Ferry",
+      "illustrationPrompt": "Archival pen-and-ink and watercolour folio plate of Vasudeva and Siddhartha poling a wooden ferryboat across the golden sacred river.",
+      "useSpeechNarration": true,
+      "plates": [
+        {
+          "plateNumberRoman": "III",
+          "plateLabel": "CH. IX",
+          "title": "Fine-Press Folio · Vasudeva’s Wooden Ferry",
+          "illustrationPrompt": "Archival pen-and-ink and watercolour folio plate of Vasudeva and Siddhartha poling a wooden ferryboat across the golden sacred river.",
+          "imageUrl": "./books/siddhartha-1922/img/09-ferryman-river.jpg",
+          "sourceUrl": "https://www.gutenberg.org/ebooks/2500",
+          "attribution": "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Public-Domain Text (PG #2500)",
+          "isArchivalScan": true,
+          "blendMode": "normal"
+        }
+      ],
+      "dialogueLines": [
+        {
+          "speaker": "Narrator",
+          "speakerLabel": "NARRATOR",
+          "voiceRoleLabel": "Literary Narration",
+          "isDialogue": false,
+          "voiceName": "Kore",
+          "text": "For a long time, Siddhartha had been taking part in the discussions of the wise men, practising debate with Govinda, practising with Govinda the art of reflection, the service of meditation. He already knew how to speak the Om silently, the word of words.",
+          "plateIndex": 0
+        }
+      ]
+    }
+  ]
+};
+
 export const INITIAL_SHOWCASE_STORYBOOK: Storybook = PRIDE_AND_PREJUDICE_STORYBOOK;
 
 export const ALL_CLASSIC_STORYBOOKS: Storybook[] = [
@@ -2312,6 +2508,7 @@ export const ALL_CLASSIC_STORYBOOKS: Storybook[] = [
   TIME_MACHINE_STORYBOOK,
   TOM_SAWYER_STORYBOOK,
   THE_PROPHET_STORYBOOK,
+  SIDDHARTHA_STORYBOOK,
 ];
 
 /**

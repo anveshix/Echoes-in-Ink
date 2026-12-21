@@ -10,6 +10,7 @@ export type ScoreMoodId =
   | "timemachine"
   | "tomsawyer"
   | "prophet"
+  | "siddhartha"
   | "classic";
 
 interface MoodPreset {
@@ -133,6 +134,16 @@ const MOOD_PRESETS: Record<ScoreMoodId, MoodPreset> = {
     filterHz: 740,
     sequence: [0, 4, 2, 5, 3, 4, 1, 0],
   },
+  siddhartha: {
+    // Serene C# / D raga-inspired pentatonic tanpura drone & flowing river resonance
+    rootHz: 138.59,
+    ratios: [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2, 9 / 4, 5 / 2],
+    tempoMs: 2650,
+    waveform: "sine",
+    padWaveform: "sine",
+    filterHz: 710,
+    sequence: [0, 3, 2, 4, 5, 3, 1, 0],
+  },
   classic: {
     // Warm D major salon accompaniment
     rootHz: 146.83,
@@ -152,6 +163,7 @@ export function resolveScoreMoodForBookId(bookId: string): ScoreMoodId {
   if (id.includes("time_machine") || id.includes("time-machine")) return "timemachine";
   if (id.includes("tom_sawyer") || id.includes("tom-sawyer")) return "tomsawyer";
   if (id.includes("prophet") || id.includes("gibran")) return "prophet";
+  if (id.includes("siddhartha") || id.includes("hesse") || id.includes("gutenberg-2500")) return "siddhartha";
   if (id.includes("ai-literacy")) return "ai-literacy";
   if (id.includes("pedagogical")) return "pedagogy";
   if (id.includes("epistemic")) return "epistemic";

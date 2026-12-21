@@ -2,7 +2,7 @@ import React from "react";
 import type { Storybook, StorybookPage } from "../types";
 import type { FlipDirection } from "../utils/flipbook";
 
-const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V", "VI"];
+const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 
 interface FlipbookTurningLeafProps {
   direction: FlipDirection;
@@ -47,7 +47,11 @@ function renderMiniPlateFace(storybook: Storybook, page: StorybookPage, pageIdx:
           )}
         </div>
         <div className="austen-plate-caption-row">
-          <span className="austen-plate-number">{`PLATE ${sceneRoman} OF ${totalScenesRoman}`}</span>
+          <span className="austen-plate-number">
+            {page.plates?.[0]?.isArchivalScan && page.plates[0].plateLabel
+              ? page.plates[0].plateLabel
+              : `PLATE ${sceneRoman} OF ${totalScenesRoman}`}
+          </span>
           <span className="austen-plate-caption">{page.imageCaption || storybook.title}</span>
         </div>
       </div>
