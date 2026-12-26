@@ -23,4 +23,4 @@ Result (परिणाम): **PASS** · 0 errors · 8 warnings
 - Chapter 15 (Chapter XIII: Fixing the Nets) has no illustration (image gap)
 - Chapter 17 (Chapter XV: A Retrospection) has no illustration (image gap)
 - Chapter 18 (End matter) has no illustration (image gap)
-- page 5 has no narration yet (and 380 more pages)
+- 381 pages read by the device voice (no recording, or the recording didn't match well)
