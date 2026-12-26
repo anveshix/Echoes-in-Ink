@@ -4,7 +4,7 @@ Pages, images, music and narration for every book on the shelf. Built by `npm ru
 
 | Book | Result |
 |---|---|
-| Alice's Adventures in Wonderland (complete edition) | 1 gap |
+| Alice's Adventures in Wonderland (complete edition) | ✓ complete |
 | Pride and Prejudice (classic reader) | 2 gaps |
 | The Hound of the Baskervilles (classic reader) | 4 gaps |
 | Alice’s Adventures in Wonderland (classic reader) | 2 gaps |
@@ -12,10 +12,6 @@ Pages, images, music and narration for every book on the shelf. Built by `npm ru
 | The Adventures of Tom Sawyer (classic reader) | 2 gaps |
 | The Prophet (classic reader) | 4 gaps |
 | Siddhartha (classic reader) | 1 gap |
-
-### Alice's Adventures in Wonderland (complete edition)
-
-- music: no music bed
 
 ### Pride and Prejudice (classic reader)
 

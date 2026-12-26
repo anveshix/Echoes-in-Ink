@@ -341,3 +341,14 @@ test("runBuild: a music search that matches names the file, then the build goes 
   await assert.rejects(runBuild({ source, client, commons, outDir: "/nonexistent", log: (m) => logs.push(m) }), /stop here/);
   assert.ok(logs.includes("Music: M (ISRC 1).mp3"));
 });
+
+test("client waits and tries again when search is too busy", async () => {
+  const replies = [
+    { ok: true, status: 200, json: async () => ({ error: { code: "search-too-busy", info: "Search is currently too busy. Please try again later." } }) },
+    { ok: true, status: 200, json: async () => ({ query: { search: [{ title: "File:M (ISRC 1).mp3" }] } }) },
+  ];
+  let n = 0;
+  const client = createWikisourceClient({ site: "s", delayMs: 0, retryBaseMs: 0, fetchImpl: async () => replies[n++] });
+  assert.equal(await client.findFile("q", "^M"), "M (ISRC 1).mp3");
+  assert.equal(n, 2);
+});

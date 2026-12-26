@@ -7,7 +7,6 @@ import assert from "node:assert/strict";
 import { runShelfAudit } from "../scripts/shelf-audit.mjs";
 
 const KNOWN_GAPS = [
-  "alice-1866 · music: no music bed",
   "01_pride_and_prejudice · images: 35 pictures linked from another site, not stored in the app",
   "01_pride_and_prejudice · narration: device voice only",
   "02_hound_of_the_baskervilles · images: 15 chapters without a picture",

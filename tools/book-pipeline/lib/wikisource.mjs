@@ -34,7 +34,7 @@ export function createWikisourceClient({ site, fetchImpl = globalThis.fetch, del
       const res = await once(params, post);
       const busy = res.status === 429 || res.status === 503 || res.status === 0;
       const json = busy ? null : res.ok ? await res.json() : null;
-      const lag = json?.error?.code === "maxlag";
+      const lag = json?.error?.code === "maxlag" || /busy|ratelimited/i.test(json?.error?.code || ""); // busy search counts too
       if ((busy || lag) && attempt < maxTries) {
         log(`  Wikisource busy (${res.status || "timeout"}), waiting before try ${attempt + 1}`);
         const after = Number(res.headers?.get?.("retry-after"));
