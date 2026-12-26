@@ -140,11 +140,14 @@ export function createWikisourceClient({ site, fetchImpl = globalThis.fetch, del
 
   /** Map(file -> { thumbUrl, descriptionUrl, license, licenseUrl, artist }) from Commons/local. */
   // 1280 is a standard Wikimedia thumbnail width: served from cache, so it is throttled less.
-  /** Unit C3a: the first File: page whose name matches `pattern` in a Commons search, or null. */
-  async function findFile(query, pattern) {
-    const j = await call({ action: "query", list: "search", srsearch: query, srnamespace: "6", srlimit: "20" });
+  /**
+   * Unit C3a: the first file whose name starts with `prefix` and matches `pattern`, or null.
+   * Lists files by name (list=allimages) instead of using search, which Commons often turns away.
+   */
+  async function findFile(prefix, pattern) {
+    const j = await call({ action: "query", list: "allimages", aiprefix: String(prefix).replace(/ /g, "_"), ailimit: "50" });
     const re = new RegExp(pattern, "i");
-    const hit = (j.query?.search || []).map((r) => String(r.title).replace(/^File:/, "")).find((t) => re.test(t));
+    const hit = (j.query?.allimages || []).map((r) => String(r.name || r.title).replace(/^File:/, "").replace(/_/g, " ")).find((t) => re.test(t));
     return hit || null;
   }
 
