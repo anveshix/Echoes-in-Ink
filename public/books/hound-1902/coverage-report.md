@@ -1,0 +1,26 @@
+# Coverage report (पूर्णता रिपोर्ट): The Hound of the Baskervilles
+
+Edition (संस्करण): George Newnes, London, 1902 (Wikisource scan) · scan Hound of Baskervilles.djvu
+
+| Check | Value |
+|---|---|
+| Pages (पन्ने) | 408 |
+| Pages with text | 381 |
+| Illustrations (चित्र) | 17 |
+| Words (शब्द) | 61147 |
+| Narrated pages (वाचन) | 0 |
+| Size | 23.9 MB |
+| Text SHA-256 | `514bb0fa23e04b9108488dd029e45178cfbcaccb8480dc3aa80ddee08cc4e75f` |
+
+Result (परिणाम): **PASS** · 0 errors · 8 warnings
+
+## Warnings (चेतावनी)
+
+- Chapter 3 (Chapter I: Mr. Sherlock Holmes) has no illustration (image gap)
+- Chapter 5 (Chapter III: The Problem) has no illustration (image gap)
+- Chapter 9 (Chapter VII: The Stapletons of Merripit House) has no illustration (image gap)
+- Chapter 12 (Chapter X: Extract from the Diary of Dr. Watson) has no illustration (image gap)
+- Chapter 15 (Chapter XIII: Fixing the Nets) has no illustration (image gap)
+- Chapter 17 (Chapter XV: A Retrospection) has no illustration (image gap)
+- Chapter 18 (End matter) has no illustration (image gap)
+- page 5 has no narration yet (and 380 more pages)
