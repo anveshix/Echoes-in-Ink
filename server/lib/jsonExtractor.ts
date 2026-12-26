@@ -341,7 +341,7 @@ export function normalizeManagedAgentStorybook(
         (sceneImgKey ? imageAssets[sceneImgKey] : undefined) ||
         sceneObj.imageUrl ||
         sceneObj.image_url ||
-        "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/01_pride_and_prejudice_diorama_scene_1.png";
+        "https://upload.wikimedia.org/wikipedia/commons/1/17/Thomson-PP01.jpg";
 
       const folioTurns = allTurns.filter((t, tIdx) => {
         const tf = getTurnFolioIdx(t);
@@ -467,7 +467,7 @@ export function normalizeManagedAgentStorybook(
     backgroundMusicUrl:
       backgroundMusicDataUrl ||
       raw.backgroundMusicUrl ||
-      "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/music/01_pride_and_prejudice_lyria.mp3",
+      "./books/pride-and-prejudice/audio/pillow-waltz.mp3",
     backgroundMusicDataUrl,
     fullAudiobookDataUrl,
     titleCardEndSec,

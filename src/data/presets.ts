@@ -293,11 +293,11 @@ export const PRIDE_AND_PREJUDICE_STORYBOOK: Storybook = {
   "mood": "Regency Social Satire — Longbourn, Hertfordshire",
   "musicPrompt": "Acoustic chamber score for Pride and Prejudice (1813)",
   "charSheetPrompt": "Anonymous period character reference sheet for Pride and Prejudice",
-  "charSheetImageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/01_pride_and_prejudice_char_sheet.jpg",
+  "charSheetImageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Thomson-PP03.jpg",
   "coverImagePrompt": "Longbourn Morning Room",
-  "coverImageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/01_pride_and_prejudice_diorama_scene_1.png",
-  "backgroundMusicUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/music/01_pride_and_prejudice_lyria.mp3",
-  "masterAudioUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/master/01_pride_and_prejudice.mp4",
+  "coverImageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Thomson-PP01.jpg",
+  "backgroundMusicUrl": "./books/pride-and-prejudice/audio/pillow-waltz.mp3",
+  "musicAttribution": "Pillow Waltz — DURU-AI, CC0 1.0; attribution not required, credited here for provenance.",
   "titleCardEndSec": 2.6,
   "totalDurationSeconds": 113.2516,
   "modelsUsed": {
@@ -346,29 +346,35 @@ export const PRIDE_AND_PREJUDICE_STORYBOOK: Storybook = {
       "narrativeText": "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife. However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he is considered as the rightful property of some one or other of their daughters. “My dear Mr. Bennet,” said his lady to him one day, “have you heard that Netherfield Park is let at last?” Mr. Bennet replied that he had not.",
       "illustrationPrompt": "Longbourn Morning Room",
       "imageCaption": "Longbourn Morning Room",
-      "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/01_pride_and_prejudice_diorama_scene_1.png",
-      "dioramaUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/01_pride_and_prejudice_diorama_scene_1.png",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Thomson-PP01.jpg",
+      "dioramaUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Thomson-PP01.jpg",
       "plates": [
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "Longbourn Morning Room",
           "illustrationPrompt": "3D Multi-Plane Pop-Up Diorama — Longbourn Morning Room",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/01_pride_and_prejudice_diorama_scene_1.png"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Thomson-PP01.jpg",
+
+          "attribution": "Hugh Thomson (1860–1920), 1894 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "Longbourn Morning Room (2D Archival Watercolour Plate)",
           "illustrationPrompt": "2D Archival Watercolour Plate — Longbourn Morning Room",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/01_pride_and_prejudice_scene_1.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Thomson-PP02.jpg",
+
+          "attribution": "Hugh Thomson (1860–1920), 1894 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "CHARACTER SHEET",
           "title": "Pride and Prejudice — Anonymous Period Character Sheet",
           "illustrationPrompt": "16:9 Character & Style Reference Sheet",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/01_pride_and_prejudice_char_sheet.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Thomson-PP03.jpg",
+
+          "attribution": "Hugh Thomson (1860–1920), 1894 · Public domain · Wikimedia Commons"
         }
       ],
       "dialogueLines": [
@@ -469,29 +475,35 @@ export const PRIDE_AND_PREJUDICE_STORYBOOK: Storybook = {
       "narrativeText": "“But it is,” returned she; “for Mrs. Long has just been here, and she told me all about it.” Mr. Bennet made no answer. “Do not you want to know who has taken it?” cried his wife, impatiently. “You want to tell me, and I have no objection to hearing it.” This was invitation enough.",
       "illustrationPrompt": "Longbourn Morning Room",
       "imageCaption": "Longbourn Morning Room",
-      "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/01_pride_and_prejudice_diorama_scene_1.png",
-      "dioramaUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/01_pride_and_prejudice_diorama_scene_1.png",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Thomson-PP01.jpg",
+      "dioramaUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Thomson-PP01.jpg",
       "plates": [
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "Longbourn Morning Room",
           "illustrationPrompt": "3D Multi-Plane Pop-Up Diorama — Longbourn Morning Room",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/01_pride_and_prejudice_diorama_scene_1.png"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Thomson-PP01.jpg",
+
+          "attribution": "Hugh Thomson (1860–1920), 1894 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "Longbourn Morning Room (2D Archival Watercolour Plate)",
           "illustrationPrompt": "2D Archival Watercolour Plate — Longbourn Morning Room",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/01_pride_and_prejudice_scene_1.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Thomson-PP02.jpg",
+
+          "attribution": "Hugh Thomson (1860–1920), 1894 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "CHARACTER SHEET",
           "title": "Pride and Prejudice — Anonymous Period Character Sheet",
           "illustrationPrompt": "16:9 Character & Style Reference Sheet",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/01_pride_and_prejudice_char_sheet.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Thomson-PP03.jpg",
+
+          "attribution": "Hugh Thomson (1860–1920), 1894 · Public domain · Wikimedia Commons"
         }
       ],
       "dialogueLines": [
@@ -592,29 +604,35 @@ export const PRIDE_AND_PREJUDICE_STORYBOOK: Storybook = {
       "narrativeText": "“Why, my dear, you must know, Mrs. Long says that Netherfield is taken by a young man of large fortune from the north of England; that he came down on Monday in a chaise and four to see the place, and was so much delighted with it that he agreed with Mr. Morris immediately.” “What is his name?” “Bingley.” “Is he married or single?” “Oh, single, my dear, to be sure! A single man of large fortune; four or five thousand a year. What a fine thing for our girls!” “How so? How can it affect them?” “My dear Mr. Bennet, how can you be so tiresome? You must know that I am thinking of his marrying one of them.”",
       "illustrationPrompt": "Longbourn Morning Room",
       "imageCaption": "Longbourn Morning Room",
-      "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/01_pride_and_prejudice_diorama_scene_1.png",
-      "dioramaUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/01_pride_and_prejudice_diorama_scene_1.png",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Thomson-PP01.jpg",
+      "dioramaUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Thomson-PP01.jpg",
       "plates": [
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "Longbourn Morning Room",
           "illustrationPrompt": "3D Multi-Plane Pop-Up Diorama — Longbourn Morning Room",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/01_pride_and_prejudice_diorama_scene_1.png"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/Thomson-PP01.jpg",
+
+          "attribution": "Hugh Thomson (1860–1920), 1894 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "Longbourn Morning Room (2D Archival Watercolour Plate)",
           "illustrationPrompt": "2D Archival Watercolour Plate — Longbourn Morning Room",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/01_pride_and_prejudice_scene_1.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Thomson-PP02.jpg",
+
+          "attribution": "Hugh Thomson (1860–1920), 1894 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "CHARACTER SHEET",
           "title": "Pride and Prejudice — Anonymous Period Character Sheet",
           "illustrationPrompt": "16:9 Character & Style Reference Sheet",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/01_pride_and_prejudice_char_sheet.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Thomson-PP03.jpg",
+
+          "attribution": "Hugh Thomson (1860–1920), 1894 · Public domain · Wikimedia Commons"
         }
       ],
       "dialogueLines": [
@@ -747,10 +765,12 @@ export const BASKERVILLES_STORYBOOK: Storybook = {
   "mood": "Victorian Detective Mystery — 221B Baker Street, London",
   "musicPrompt": "Acoustic chamber score for The Hound of the Baskervilles (1902)",
   "charSheetPrompt": "Anonymous period character reference sheet for The Hound of the Baskervilles",
-  "charSheetImageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/02_hound_of_the_baskervilles_char_sheet.jpg",
+  "charSheetImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Houn-29.jpg",
+  "backgroundMusicUrl": "./books/time-machine-1895/audio/dreamer.mp3",
+  "musicAttribution": "Dreamer — Kevin MacLeod (incompetech.com) · CC BY 3.0 · Wikimedia Commons",
+  "musicDuckVolume": 0.18,
   "coverImagePrompt": "221B Baker Street",
-  "coverImageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/02_hound_of_the_baskervilles_diorama_scene_1.png",
-  "masterAudioUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/master/02_hound_of_the_baskervilles.mp4",
+  "coverImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Houn-29.jpg",
   "titleCardEndSec": 2.6,
   "totalDurationSeconds": 113.6167,
   "modelsUsed": {
@@ -791,29 +811,35 @@ export const BASKERVILLES_STORYBOOK: Storybook = {
       "narrativeText": "Mr. Sherlock Holmes, who was usually very late in the mornings, save upon those not infrequent occasions when he was up all night, was seated at the breakfast table. I stood upon the hearth-rug and picked up the stick which our visitor had left behind him the night before. It was a fine, thick piece of wood, bulbous-headed, of the sort which is known as a “Penang lawyer.” Just under the head was a broad silver band nearly an inch across. “To James Mortimer, M.R.C.S., from his friends of the C.C.H.,” was engraved upon it, with the date “1884.” “Well, Watson, what do you make of it?”",
       "illustrationPrompt": "221B Baker Street",
       "imageCaption": "221B Baker Street",
-      "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/02_hound_of_the_baskervilles_diorama_scene_1.png",
-      "dioramaUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/02_hound_of_the_baskervilles_diorama_scene_1.png",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Houn-29.jpg",
+      "dioramaUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Houn-29.jpg",
       "plates": [
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "221B Baker Street",
           "illustrationPrompt": "3D Multi-Plane Pop-Up Diorama — 221B Baker Street",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/02_hound_of_the_baskervilles_diorama_scene_1.png"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Houn-29.jpg",
+
+          "attribution": "Sidney Paget (1860–1908), The Strand Magazine, 1901 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "221B Baker Street (2D Archival Watercolour Plate)",
           "illustrationPrompt": "2D Archival Watercolour Plate — 221B Baker Street",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/02_hound_of_the_baskervilles_scene_1.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Houn-29.jpg",
+
+          "attribution": "Sidney Paget (1860–1908), The Strand Magazine, 1901 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "CHARACTER SHEET",
           "title": "The Hound of the Baskervilles — Anonymous Period Character Sheet",
           "illustrationPrompt": "16:9 Character & Style Reference Sheet",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/02_hound_of_the_baskervilles_char_sheet.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Houn-29.jpg",
+
+          "attribution": "Sidney Paget (1860–1908), The Strand Magazine, 1901 · Public domain · Wikimedia Commons"
         }
       ],
       "dialogueLines": [
@@ -886,29 +912,35 @@ export const BASKERVILLES_STORYBOOK: Storybook = {
       "narrativeText": "Holmes was sitting with his back to me, and I had given him no sign of my occupation. “How did you know what I was doing? I believe you have eyes in the back of your head.” “I have, at least, a well-polished, silver-plated coffee-pot in front of me. But, tell me, Watson, what do you make of our visitor’s stick? Let me hear you reconstruct the man by an examination of it.”",
       "illustrationPrompt": "221B Baker Street",
       "imageCaption": "221B Baker Street",
-      "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/02_hound_of_the_baskervilles_diorama_scene_1.png",
-      "dioramaUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/02_hound_of_the_baskervilles_diorama_scene_1.png",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Houn-29.jpg",
+      "dioramaUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Houn-29.jpg",
       "plates": [
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "221B Baker Street",
           "illustrationPrompt": "3D Multi-Plane Pop-Up Diorama — 221B Baker Street",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/02_hound_of_the_baskervilles_diorama_scene_1.png"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Houn-29.jpg",
+
+          "attribution": "Sidney Paget (1860–1908), The Strand Magazine, 1901 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "221B Baker Street (2D Archival Watercolour Plate)",
           "illustrationPrompt": "2D Archival Watercolour Plate — 221B Baker Street",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/02_hound_of_the_baskervilles_scene_1.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Houn-29.jpg",
+
+          "attribution": "Sidney Paget (1860–1908), The Strand Magazine, 1901 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "CHARACTER SHEET",
           "title": "The Hound of the Baskervilles — Anonymous Period Character Sheet",
           "illustrationPrompt": "16:9 Character & Style Reference Sheet",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/02_hound_of_the_baskervilles_char_sheet.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Houn-29.jpg",
+
+          "attribution": "Sidney Paget (1860–1908), The Strand Magazine, 1901 · Public domain · Wikimedia Commons"
         }
       ],
       "dialogueLines": [
@@ -967,29 +999,35 @@ export const BASKERVILLES_STORYBOOK: Storybook = {
       "narrativeText": "“I think that Dr. Mortimer is a successful, elderly medical man, well-esteemed since those who know him give him this mark of their appreciation.” “Good!” said Holmes. “Excellent!” “I think also that the probability is in favour of his being a country practitioner who does a great deal of his visiting on foot.” “Why so?” “Because this stick, though originally a very handsome one, has been so knocked about that I can hardly imagine a town practitioner carrying it. The thick-iron ferrule is worn down, so it is evident that he has done a great amount of walking with it.” “Perfectly sound!” said Holmes.",
       "illustrationPrompt": "221B Baker Street",
       "imageCaption": "221B Baker Street",
-      "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/02_hound_of_the_baskervilles_diorama_scene_1.png",
-      "dioramaUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/02_hound_of_the_baskervilles_diorama_scene_1.png",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Houn-29.jpg",
+      "dioramaUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Houn-29.jpg",
       "plates": [
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "221B Baker Street",
           "illustrationPrompt": "3D Multi-Plane Pop-Up Diorama — 221B Baker Street",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/02_hound_of_the_baskervilles_diorama_scene_1.png"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Houn-29.jpg",
+
+          "attribution": "Sidney Paget (1860–1908), The Strand Magazine, 1901 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "221B Baker Street (2D Archival Watercolour Plate)",
           "illustrationPrompt": "2D Archival Watercolour Plate — 221B Baker Street",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/02_hound_of_the_baskervilles_scene_1.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Houn-29.jpg",
+
+          "attribution": "Sidney Paget (1860–1908), The Strand Magazine, 1901 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "CHARACTER SHEET",
           "title": "The Hound of the Baskervilles — Anonymous Period Character Sheet",
           "illustrationPrompt": "16:9 Character & Style Reference Sheet",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/02_hound_of_the_baskervilles_char_sheet.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Houn-29.jpg",
+
+          "attribution": "Sidney Paget (1860–1908), The Strand Magazine, 1901 · Public domain · Wikimedia Commons"
         }
       ],
       "dialogueLines": [
@@ -1108,10 +1146,12 @@ export const ALICE_STORYBOOK: Storybook = {
   "mood": "Surreal Victorian Fantasy — The Riverbank & The Deep Well",
   "musicPrompt": "Acoustic chamber score for Alice’s Adventures in Wonderland (1865)",
   "charSheetPrompt": "Anonymous period character reference sheet for Alice’s Adventures in Wonderland",
-  "charSheetImageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/03_alice_in_wonderland_char_sheet.jpg",
+  "charSheetImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Alice-white-rabbit.jpg",
+  "backgroundMusicUrl": "./books/alice-1866/audio/fairytale-waltz.mp3",
+  "musicAttribution": "Fairytale Waltz — Kevin MacLeod (incompetech.com) · CC BY 3.0 · Wikimedia Commons",
+  "musicDuckVolume": 0.18,
   "coverImagePrompt": "On the Sunny Riverbank",
-  "coverImageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/03_alice_in_wonderland_diorama_scene_1.png",
-  "masterAudioUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/master/03_alice_in_wonderland.mp4",
+  "coverImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Alice-white-rabbit.jpg",
   "titleCardEndSec": 2.6,
   "totalDurationSeconds": 119.1983,
   "modelsUsed": {
@@ -1160,29 +1200,35 @@ export const ALICE_STORYBOOK: Storybook = {
       "narrativeText": "Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice, “without pictures or conversations?” So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.",
       "illustrationPrompt": "On the Sunny Riverbank",
       "imageCaption": "On the Sunny Riverbank",
-      "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/03_alice_in_wonderland_diorama_scene_1.png",
-      "dioramaUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/03_alice_in_wonderland_diorama_scene_1.png",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Alice-white-rabbit.jpg",
+      "dioramaUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Alice-white-rabbit.jpg",
       "plates": [
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "On the Sunny Riverbank",
           "illustrationPrompt": "3D Multi-Plane Pop-Up Diorama — On the Sunny Riverbank",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/03_alice_in_wonderland_diorama_scene_1.png"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Alice-white-rabbit.jpg",
+
+          "attribution": "Sir John Tenniel (1820–1914), 1866 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "On the Sunny Riverbank (2D Archival Watercolour Plate)",
           "illustrationPrompt": "2D Archival Watercolour Plate — On the Sunny Riverbank",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/03_alice_in_wonderland_scene_1.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Alice_par_John_Tenniel_03.png",
+
+          "attribution": "Sir John Tenniel (1820–1914), 1866 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "CHARACTER SHEET",
           "title": "Alice’s Adventures in Wonderland — Anonymous Period Character Sheet",
           "illustrationPrompt": "16:9 Character & Style Reference Sheet",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/03_alice_in_wonderland_char_sheet.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Alice-white-rabbit.jpg",
+
+          "attribution": "Sir John Tenniel (1820–1914), 1866 · Public domain · Wikimedia Commons"
         }
       ],
       "dialogueLines": [
@@ -1269,29 +1315,35 @@ export const ALICE_STORYBOOK: Storybook = {
       "narrativeText": "There was nothing so very remarkable in that; nor did Alice think it so very much out of the way to hear the Rabbit say to itself, “Oh dear! Oh dear! I shall be late!” But when the Rabbit actually took a watch out of its waistcoat-pocket, and looked at it, and then hurried on, Alice started to her feet, for it flashed across her mind that she had never before seen a rabbit with either a waistcoat-pocket, or a watch to take out of it, and burning with curiosity, she ran across the field after it, and fortunately was just in time to see it pop down a large rabbit-hole under the hedge.",
       "illustrationPrompt": "On the Sunny Riverbank",
       "imageCaption": "On the Sunny Riverbank",
-      "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/03_alice_in_wonderland_diorama_scene_1.png",
-      "dioramaUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/03_alice_in_wonderland_diorama_scene_1.png",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Alice-white-rabbit.jpg",
+      "dioramaUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Alice-white-rabbit.jpg",
       "plates": [
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "On the Sunny Riverbank",
           "illustrationPrompt": "3D Multi-Plane Pop-Up Diorama — On the Sunny Riverbank",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/03_alice_in_wonderland_diorama_scene_1.png"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Alice-white-rabbit.jpg",
+
+          "attribution": "Sir John Tenniel (1820–1914), 1866 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "On the Sunny Riverbank (2D Archival Watercolour Plate)",
           "illustrationPrompt": "2D Archival Watercolour Plate — On the Sunny Riverbank",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/03_alice_in_wonderland_scene_1.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Alice_par_John_Tenniel_03.png",
+
+          "attribution": "Sir John Tenniel (1820–1914), 1866 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "CHARACTER SHEET",
           "title": "Alice’s Adventures in Wonderland — Anonymous Period Character Sheet",
           "illustrationPrompt": "16:9 Character & Style Reference Sheet",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/03_alice_in_wonderland_char_sheet.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Alice-white-rabbit.jpg",
+
+          "attribution": "Sir John Tenniel (1820–1914), 1866 · Public domain · Wikimedia Commons"
         }
       ],
       "dialogueLines": [
@@ -1350,29 +1402,35 @@ export const ALICE_STORYBOOK: Storybook = {
       "narrativeText": "In another moment down went Alice after it, never once considering how in the world she was to get out again. The rabbit-hole went straight on like a tunnel for some way, and then dipped suddenly down, so suddenly that Alice had not a moment to think about stopping herself before she found herself falling down a very deep well.",
       "illustrationPrompt": "Down the Deep Well",
       "imageCaption": "Down the Deep Well",
-      "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/03_alice_in_wonderland_diorama_scene_3.png",
-      "dioramaUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/03_alice_in_wonderland_diorama_scene_3.png",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Alice_par_John_Tenniel_05.png",
+      "dioramaUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Alice_par_John_Tenniel_05.png",
       "plates": [
         {
           "plateNumberRoman": "II",
           "plateLabel": "PLATE II OF III",
           "title": "Down the Deep Well",
           "illustrationPrompt": "3D Multi-Plane Pop-Up Diorama — Down the Deep Well",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/03_alice_in_wonderland_diorama_scene_3.png"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Alice_par_John_Tenniel_05.png",
+
+          "attribution": "Sir John Tenniel (1820–1914), 1866 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "II",
           "plateLabel": "PLATE II OF III",
           "title": "Down the Deep Well (2D Archival Watercolour Plate)",
           "illustrationPrompt": "2D Archival Watercolour Plate — Down the Deep Well",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/03_alice_in_wonderland_scene_2.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/Alice_par_John_Tenniel_04.png",
+
+          "attribution": "Sir John Tenniel (1820–1914), 1866 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "CHARACTER SHEET",
           "title": "Alice’s Adventures in Wonderland — Anonymous Period Character Sheet",
           "illustrationPrompt": "16:9 Character & Style Reference Sheet",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/03_alice_in_wonderland_char_sheet.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Alice-white-rabbit.jpg",
+
+          "attribution": "Sir John Tenniel (1820–1914), 1866 · Public domain · Wikimedia Commons"
         }
       ],
       "dialogueLines": [
@@ -1421,10 +1479,12 @@ export const TIME_MACHINE_STORYBOOK: Storybook = {
   "mood": "Philosophical Science Fiction — The Time Traveller’s Smoking-Room, London",
   "musicPrompt": "Acoustic chamber score for The Time Machine (1895)",
   "charSheetPrompt": "Anonymous period character reference sheet for The Time Machine",
-  "charSheetImageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/04_the_time_machine_char_sheet.jpg",
+  "charSheetImageUrl": "./books/time-machine-1895/img/heinemann-1895-title.jpg",
+  "backgroundMusicUrl": "./books/time-machine-1895/audio/dreamer.mp3",
+  "musicAttribution": "Dreamer — Kevin MacLeod (incompetech.com) · CC BY 3.0 · Wikimedia Commons",
+  "musicDuckVolume": 0.18,
   "coverImagePrompt": "The Firelit Smoking-Room",
-  "coverImageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/04_the_time_machine_diorama_scene_1.png",
-  "masterAudioUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/master/04_the_time_machine.mp4",
+  "coverImageUrl": "./books/time-machine-1895/img/heinemann-1895-cover.jpg",
   "titleCardEndSec": 2.6,
   "totalDurationSeconds": 116.1795,
   "modelsUsed": {
@@ -1481,29 +1541,35 @@ export const TIME_MACHINE_STORYBOOK: Storybook = {
       "narrativeText": "The Time Traveller (for so it will be convenient to speak of him) was expounding a recondite matter to us. His grey eyes shone and twinkled, and his usually pale face was flushed and animated. The fire burnt brightly, and the soft radiance of the incandescent lights in the lilies of silver caught the bubbles that flashed and passed in our glasses. And he put it to us in this way—marking the points with a lean forefinger. “You must follow me carefully. I shall have to controvert one or two ideas that are almost universally accepted. The geometry, for instance, they taught you at school is founded on a misconception.”",
       "illustrationPrompt": "The Firelit Smoking-Room",
       "imageCaption": "The Firelit Smoking-Room",
-      "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/04_the_time_machine_diorama_scene_1.png",
-      "dioramaUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/04_the_time_machine_diorama_scene_1.png",
+      "imageUrl": "./books/time-machine-1895/img/heinemann-1895-cover.jpg",
+      "dioramaUrl": "./books/time-machine-1895/img/heinemann-1895-cover.jpg",
       "plates": [
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "The Firelit Smoking-Room",
           "illustrationPrompt": "3D Multi-Plane Pop-Up Diorama — The Firelit Smoking-Room",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/04_the_time_machine_diorama_scene_1.png"
+          "imageUrl": "./books/time-machine-1895/img/heinemann-1895-cover.jpg",
+
+          "attribution": "William Heinemann, London, 1895 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "The Firelit Smoking-Room (2D Archival Watercolour Plate)",
           "illustrationPrompt": "2D Archival Watercolour Plate — The Firelit Smoking-Room",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/04_the_time_machine_scene_1.jpg"
+          "imageUrl": "./books/time-machine-1895/img/heinemann-1895-title.jpg",
+
+          "attribution": "William Heinemann, London, 1895 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "CHARACTER SHEET",
           "title": "The Time Machine — Anonymous Period Character Sheet",
           "illustrationPrompt": "16:9 Character & Style Reference Sheet",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/04_the_time_machine_char_sheet.jpg"
+          "imageUrl": "./books/time-machine-1895/img/heinemann-1895-title.jpg",
+
+          "attribution": "William Heinemann, London, 1895 · Public domain · Wikimedia Commons"
         }
       ],
       "dialogueLines": [
@@ -1562,29 +1628,35 @@ export const TIME_MACHINE_STORYBOOK: Storybook = {
       "narrativeText": "“Is not that rather a large thing to expect us to begin upon?” said Filby, an argumentative person with red hair. “I do not mean to ask you to accept anything without reasonable ground for it. You know of course that a mathematical line, a line of thickness nil, has no real existence. Neither has a mathematical plane. These things are mere abstractions.” “That is all right,” said the Psychologist.",
       "illustrationPrompt": "The Firelit Smoking-Room",
       "imageCaption": "The Firelit Smoking-Room",
-      "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/04_the_time_machine_diorama_scene_1.png",
-      "dioramaUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/04_the_time_machine_diorama_scene_1.png",
+      "imageUrl": "./books/time-machine-1895/img/heinemann-1895-cover.jpg",
+      "dioramaUrl": "./books/time-machine-1895/img/heinemann-1895-cover.jpg",
       "plates": [
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "The Firelit Smoking-Room",
           "illustrationPrompt": "3D Multi-Plane Pop-Up Diorama — The Firelit Smoking-Room",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/04_the_time_machine_diorama_scene_1.png"
+          "imageUrl": "./books/time-machine-1895/img/heinemann-1895-cover.jpg",
+
+          "attribution": "William Heinemann, London, 1895 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "The Firelit Smoking-Room (2D Archival Watercolour Plate)",
           "illustrationPrompt": "2D Archival Watercolour Plate — The Firelit Smoking-Room",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/04_the_time_machine_scene_1.jpg"
+          "imageUrl": "./books/time-machine-1895/img/heinemann-1895-title.jpg",
+
+          "attribution": "William Heinemann, London, 1895 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "CHARACTER SHEET",
           "title": "The Time Machine — Anonymous Period Character Sheet",
           "illustrationPrompt": "16:9 Character & Style Reference Sheet",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/04_the_time_machine_char_sheet.jpg"
+          "imageUrl": "./books/time-machine-1895/img/heinemann-1895-title.jpg",
+
+          "attribution": "William Heinemann, London, 1895 · Public domain · Wikimedia Commons"
         }
       ],
       "dialogueLines": [
@@ -1671,29 +1743,35 @@ export const TIME_MACHINE_STORYBOOK: Storybook = {
       "narrativeText": "“Nor, having only length, breadth, and thickness, can a cube have a real existence.” “There I object,” said Filby. “Of course a solid body may exist. All real things—” “So most people think. But wait a moment. Can an instantaneous cube exist? Can a cube that does not last for any time at all, have a real existence?” Filby became pensive. “Clearly,” the Time Traveller proceeded, “any real body must have extension in four directions: it must have Length, Breadth, Thickness, and—Duration.”",
       "illustrationPrompt": "The Firelit Smoking-Room",
       "imageCaption": "The Firelit Smoking-Room",
-      "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/04_the_time_machine_diorama_scene_1.png",
-      "dioramaUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/04_the_time_machine_diorama_scene_1.png",
+      "imageUrl": "./books/time-machine-1895/img/heinemann-1895-cover.jpg",
+      "dioramaUrl": "./books/time-machine-1895/img/heinemann-1895-cover.jpg",
       "plates": [
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "The Firelit Smoking-Room",
           "illustrationPrompt": "3D Multi-Plane Pop-Up Diorama — The Firelit Smoking-Room",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/04_the_time_machine_diorama_scene_1.png"
+          "imageUrl": "./books/time-machine-1895/img/heinemann-1895-cover.jpg",
+
+          "attribution": "William Heinemann, London, 1895 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "The Firelit Smoking-Room (2D Archival Watercolour Plate)",
           "illustrationPrompt": "2D Archival Watercolour Plate — The Firelit Smoking-Room",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/04_the_time_machine_scene_1.jpg"
+          "imageUrl": "./books/time-machine-1895/img/heinemann-1895-title.jpg",
+
+          "attribution": "William Heinemann, London, 1895 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "CHARACTER SHEET",
           "title": "The Time Machine — Anonymous Period Character Sheet",
           "illustrationPrompt": "16:9 Character & Style Reference Sheet",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/04_the_time_machine_char_sheet.jpg"
+          "imageUrl": "./books/time-machine-1895/img/heinemann-1895-title.jpg",
+
+          "attribution": "William Heinemann, London, 1895 · Public domain · Wikimedia Commons"
         }
       ],
       "dialogueLines": [
@@ -1798,10 +1876,12 @@ export const TOM_SAWYER_STORYBOOK: Storybook = {
   "mood": "Mississippi River Americana — St. Petersburg, Missouri",
   "musicPrompt": "Acoustic chamber score for The Adventures of Tom Sawyer (1876)",
   "charSheetPrompt": "Anonymous period character reference sheet for The Adventures of Tom Sawyer",
-  "charSheetImageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/05_tom_sawyer_char_sheet.jpg",
+  "charSheetImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/88/Adventures_of_Tom_Sawyer-pg042.png",
+  "backgroundMusicUrl": "./books/tom-sawyer-1876/audio/porch-swing-days.mp3",
+  "musicAttribution": "Porch Swing Days (slower) — Kevin MacLeod (incompetech.com) · CC BY 3.0 · Wikimedia Commons",
+  "musicDuckVolume": 0.18,
   "coverImagePrompt": "Inside Aunt Polly’s Cottage",
-  "coverImageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/05_tom_sawyer_diorama_scene_1.png",
-  "masterAudioUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/master/05_tom_sawyer.mp4",
+  "coverImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Adventure_of_Tom_Sawyer-pg014.png",
   "titleCardEndSec": 2.6,
   "totalDurationSeconds": 101.3691,
   "modelsUsed": {
@@ -1850,29 +1930,35 @@ export const TOM_SAWYER_STORYBOOK: Storybook = {
       "narrativeText": "“TOM!” No answer. “What’s gone with that boy, I wonder? You TOM!” No answer. The old lady pulled her spectacles down and looked over them about the room; then she put them up and looked out under them. She seldom or never looked through them for so small a thing as a boy; they were her state pair, the pride of her heart, and were built for “style,” not service—she could have seen through a pair of stove-lids just as well.",
       "illustrationPrompt": "Inside Aunt Polly’s Cottage",
       "imageCaption": "Inside Aunt Polly’s Cottage",
-      "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/05_tom_sawyer_diorama_scene_1.png",
-      "dioramaUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/05_tom_sawyer_diorama_scene_1.png",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Adventure_of_Tom_Sawyer-pg014.png",
+      "dioramaUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Adventure_of_Tom_Sawyer-pg014.png",
       "plates": [
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "Inside Aunt Polly’s Cottage",
           "illustrationPrompt": "3D Multi-Plane Pop-Up Diorama — Inside Aunt Polly’s Cottage",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/05_tom_sawyer_diorama_scene_1.png"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Adventure_of_Tom_Sawyer-pg014.png",
+
+          "attribution": "True Williams (1839–1897), 1876 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "Inside Aunt Polly’s Cottage (2D Archival Watercolour Plate)",
           "illustrationPrompt": "2D Archival Watercolour Plate — Inside Aunt Polly’s Cottage",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/05_tom_sawyer_scene_1.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Adventure_of_Tom_Sawyer-pg014.png",
+
+          "attribution": "True Williams (1839–1897), 1876 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "CHARACTER SHEET",
           "title": "The Adventures of Tom Sawyer — Anonymous Period Character Sheet",
           "illustrationPrompt": "16:9 Character & Style Reference Sheet",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/05_tom_sawyer_char_sheet.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/88/Adventures_of_Tom_Sawyer-pg042.png",
+
+          "attribution": "True Williams (1839–1897), 1876 · Public domain · Wikimedia Commons"
         }
       ],
       "dialogueLines": [
@@ -1945,29 +2031,35 @@ export const TOM_SAWYER_STORYBOOK: Storybook = {
       "narrativeText": "There was a slight noise behind her and she turned just in time to seize a small boy by the slack of his roundabout and arrest his flight. “There! I might ’a’ thought of that closet. What you been doing in there?” “Nothing.” “Nothing! Look at your hands. And look at your mouth. What is that truck?” “I don’t know, aunt.” “Well, I know. It’s jam—that’s what it is. Forty times I’ve said if you didn’t let that jam alone I’d skin you. Hand me that switch.”",
       "illustrationPrompt": "Inside Aunt Polly’s Cottage",
       "imageCaption": "Inside Aunt Polly’s Cottage",
-      "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/05_tom_sawyer_diorama_scene_1.png",
-      "dioramaUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/05_tom_sawyer_diorama_scene_1.png",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Adventure_of_Tom_Sawyer-pg014.png",
+      "dioramaUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Adventure_of_Tom_Sawyer-pg014.png",
       "plates": [
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "Inside Aunt Polly’s Cottage",
           "illustrationPrompt": "3D Multi-Plane Pop-Up Diorama — Inside Aunt Polly’s Cottage",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/05_tom_sawyer_diorama_scene_1.png"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Adventure_of_Tom_Sawyer-pg014.png",
+
+          "attribution": "True Williams (1839–1897), 1876 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "PLATE I OF III",
           "title": "Inside Aunt Polly’s Cottage (2D Archival Watercolour Plate)",
           "illustrationPrompt": "2D Archival Watercolour Plate — Inside Aunt Polly’s Cottage",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/05_tom_sawyer_scene_1.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Adventure_of_Tom_Sawyer-pg014.png",
+
+          "attribution": "True Williams (1839–1897), 1876 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "CHARACTER SHEET",
           "title": "The Adventures of Tom Sawyer — Anonymous Period Character Sheet",
           "illustrationPrompt": "16:9 Character & Style Reference Sheet",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/05_tom_sawyer_char_sheet.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/88/Adventures_of_Tom_Sawyer-pg042.png",
+
+          "attribution": "True Williams (1839–1897), 1876 · Public domain · Wikimedia Commons"
         }
       ],
       "dialogueLines": [
@@ -2068,29 +2160,35 @@ export const TOM_SAWYER_STORYBOOK: Storybook = {
       "narrativeText": "The switch hovered in the air—the peril was desperate— “My! Look behind you, aunt!” The old lady whirled round, and snatched her skirts out of danger. The lad fled on the instant, scrambled up the high board-fence, and disappeared over it. His aunt Polly stood surprised a moment, and then broke into a gentle laugh.",
       "illustrationPrompt": "Over the High Board-Fence",
       "imageCaption": "Over the High Board-Fence",
-      "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/05_tom_sawyer_diorama_scene_3.png",
-      "dioramaUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/05_tom_sawyer_diorama_scene_3.png",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Adventure_of_Tom_Sawyer-pg035.png",
+      "dioramaUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Adventure_of_Tom_Sawyer-pg035.png",
       "plates": [
         {
           "plateNumberRoman": "II",
           "plateLabel": "PLATE II OF III",
           "title": "Over the High Board-Fence",
           "illustrationPrompt": "3D Multi-Plane Pop-Up Diorama — Over the High Board-Fence",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/dioramas/05_tom_sawyer_diorama_scene_3.png"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Adventure_of_Tom_Sawyer-pg035.png",
+
+          "attribution": "True Williams (1839–1897), 1876 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "II",
           "plateLabel": "PLATE II OF III",
           "title": "Over the High Board-Fence (2D Archival Watercolour Plate)",
           "illustrationPrompt": "2D Archival Watercolour Plate — Over the High Board-Fence",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/05_tom_sawyer_scene_2.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Adventure_of_Tom_Sawyer-pg035.png",
+
+          "attribution": "True Williams (1839–1897), 1876 · Public domain · Wikimedia Commons"
         },
         {
           "plateNumberRoman": "I",
           "plateLabel": "CHARACTER SHEET",
           "title": "The Adventures of Tom Sawyer — Anonymous Period Character Sheet",
           "illustrationPrompt": "16:9 Character & Style Reference Sheet",
-          "imageUrl": "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/illustrations/05_tom_sawyer_char_sheet.jpg"
+          "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/88/Adventures_of_Tom_Sawyer-pg042.png",
+
+          "attribution": "True Williams (1839–1897), 1876 · Public domain · Wikimedia Commons"
         }
       ],
       "dialogueLines": [
@@ -2709,7 +2807,8 @@ export function createBespokeFairytaleStorybook(
     charSheetImageUrl: charSheetUri,
     coverImagePrompt: cleanPrompt,
     coverImageUrl: scene1Uri,
-    backgroundMusicUrl: "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/music/01_pride_and_prejudice_lyria.mp3",
+    backgroundMusicUrl: "./books/pride-and-prejudice/audio/pillow-waltz.mp3",
+    musicAttribution: "Pillow Waltz — DURU-AI, CC0 1.0; attribution not required, credited here for provenance.",
     totalDurationSeconds: 92.4,
     modelsUsed: DEFAULT_MODELS_USED,
     characters: [

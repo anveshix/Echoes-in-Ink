@@ -92,9 +92,11 @@ test("expandFullBookPages preserves studio opening folios and builds 61 chapter 
   assert.equal(expanded.totalChapters, 61);
   assert.equal(expanded.pages.length, 3 + full.continuationPages);
 
-  // Original 3 studio opening folios retain MP4 playback
+  // Original 3 opening folios keep their order and timings
   for (let i = 0; i < 3; i++) {
-    assert.equal(pageUsesStudioAudio(expanded, expanded.pages[i]), true);
+    // Dec 26: Google's demo recording is gone; the opening keeps its timeline and the device voice reads it.
+    assert.equal(pageUsesStudioAudio(expanded, expanded.pages[i]), false);
+    assert.equal(typeof expanded.pages[i].startSec, "number");
     assert.equal(expanded.pages[i].pageNumber, i + 1);
   }
 
@@ -190,7 +192,9 @@ test("Hound expansion preserves studio openings, Fenrir/Orus voices, D-minor sco
 
   // Studio opening pages keep MP4 playback
   for (let i = 0; i < 3; i++) {
-    assert.equal(pageUsesStudioAudio(expanded, expanded.pages[i]), true);
+    // Dec 26: Google's demo recording is gone; the opening keeps its timeline and the device voice reads it.
+    assert.equal(pageUsesStudioAudio(expanded, expanded.pages[i]), false);
+    assert.equal(typeof expanded.pages[i].startSec, "number");
   }
   // Continuation pages keep Watson (Fenrir) & Holmes (Orus) voices + no MP4 startSec
   const firstCont = expanded.pages[3];
@@ -277,7 +281,9 @@ test("Alice expansion preserves studio openings, Kore/Leda/Puck voices, Fairytal
 
   // Studio opening pages keep MP4 playback
   for (let i = 0; i < 3; i++) {
-    assert.equal(pageUsesStudioAudio(expanded, expanded.pages[i]), true);
+    // Dec 26: Google's demo recording is gone; the opening keeps its timeline and the device voice reads it.
+    assert.equal(pageUsesStudioAudio(expanded, expanded.pages[i]), false);
+    assert.equal(typeof expanded.pages[i].startSec, "number");
   }
   // Continuation pages switch to speechSynthesis, keep Kore/Leda/Puck voices & Tenniel archival plate
   const firstCont = expanded.pages[3];
@@ -370,7 +376,9 @@ test("The Time Machine expansion preserves studio openings, voices, blendMode, D
   assert.equal(resolveScoreMoodForBookId(expanded.id), "timemachine");
 
   for (let i = 0; i < 3; i++) {
-    assert.equal(pageUsesStudioAudio(expanded, expanded.pages[i]), true);
+    // Dec 26: Google's demo recording is gone; the opening keeps its timeline and the device voice reads it.
+    assert.equal(pageUsesStudioAudio(expanded, expanded.pages[i]), false);
+    assert.equal(typeof expanded.pages[i].startSec, "number");
   }
   const firstCont = expanded.pages[3];
   assert.equal(pageUsesStudioAudio(expanded, firstCont), false);
@@ -454,7 +462,9 @@ test("The Adventures of Tom Sawyer expansion preserves studio openings, voices, 
   assert.equal(resolveScoreMoodForBookId(expanded.id), "tomsawyer");
 
   for (let i = 0; i < 3; i++) {
-    assert.equal(pageUsesStudioAudio(expanded, expanded.pages[i]), true);
+    // Dec 26: Google's demo recording is gone; the opening keeps its timeline and the device voice reads it.
+    assert.equal(pageUsesStudioAudio(expanded, expanded.pages[i]), false);
+    assert.equal(typeof expanded.pages[i].startSec, "number");
   }
   const firstCont = expanded.pages[3];
   assert.equal(pageUsesStudioAudio(expanded, firstCont), false);

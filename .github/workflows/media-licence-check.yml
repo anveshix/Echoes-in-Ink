@@ -1,0 +1,24 @@
+# Licence clean-up (Dec 26) — every Wikimedia Commons file the app links to must exist and be
+# public domain, CC0 or CC BY. Runs on pull requests and licence/** branches; never deploys.
+name: Media licence check
+
+on:
+  pull_request:
+  push:
+    branches: ["licence/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  commons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check Commons licences (सार्वजनिक डोमेन जाँच)
+        run: node tools/media-check/cli.mjs src/data/presets.ts server/lib/jsonExtractor.ts public/assets/books/*.json

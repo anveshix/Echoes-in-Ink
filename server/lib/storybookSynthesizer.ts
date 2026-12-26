@@ -46,7 +46,8 @@ function isDataOrHostedAsset(url: unknown): boolean {
   return (
     url.startsWith("data:") ||
     url.startsWith("/api/environments/") ||
-    url.startsWith("https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/")
+    url.startsWith("https://upload.wikimedia.org/wikipedia/commons/") ||
+    url.startsWith("./books/")
   );
 }
 

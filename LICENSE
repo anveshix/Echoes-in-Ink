@@ -3,15 +3,28 @@ PROPRIETARY LICENCE — ALL RIGHTS RESERVED
 
 Copyright © 2026 PP Developers · Paras Pranav (the "Proprietor"). All rights reserved.
 
-This repository ("Story-Tler") — its source code, text, question banks and answer keys,
-lesson content, simulations and models, graphics, audio, data, design, structure, selection
-and arrangement, and the names and marks "PP Developers" and "PP Creations" — is the
-original work of the Proprietor. It is published for viewing and for learning through the
-official website only. No licence is granted except as stated here.
+This repository ("Story-Tler", now published as Echoes in Ink) contains the Proprietor's own
+work and the work of others. This licence covers ONLY the Proprietor's own work: the code,
+text, lesson content, graphics, audio, data, design, structure, selection and arrangement
+that the Proprietor wrote or made, and the names and marks "PP Developers" and
+"PP Creations" (together, "the Proprietor's work"). It is published for viewing and for
+learning through the official website only. No licence is granted except as stated here.
+
+This licence does NOT cover, and the Proprietor claims no ownership of, the following
+(see NOTICE for the list and credits):
+  (a) Code that comes from Google AI Studio's "audio-storybooks" starter app. That code stays
+      under the Apache License, Version 2.0 (LICENSES/Apache-2.0.txt). Anyone may use it on
+      the terms of that licence. The Proprietor's own changes to it are covered here.
+  (b) Public-domain books, texts and illustrations (for example Lewis Carroll's text and
+      John Tenniel's 1865-66 drawings from Wikisource and Wikimedia Commons). These belong to
+      everyone and may be copied freely from their sources.
+  (c) Music and other media under their own licences, such as Kevin MacLeod's tracks under
+      Creative Commons Attribution 3.0 (CC BY 3.0) and CC0 tracks. Their licences apply as
+      stated in NOTICE and in each book's credits.json.
 
 1. WITHOUT THE PRIOR WRITTEN PERMISSION OF THE PROPRIETOR, YOU MAY NOT: copy, clone, fork for
    redistribution, mirror, host, re-publish, re-brand, translate, adapt, sell, sub-license or
-   frame this work or any part of it; extract or scrape its content; use it, or any output
+   frame the Proprietor's work or any part of it; extract or scrape its content; use it, or any output
    derived from it, to train, fine-tune, evaluate or retrieve for any machine-learning or AI
    system; or remove, hide or alter any copyright notice, fingerprint, watermark or
    attribution that it carries.
@@ -21,8 +34,9 @@ official website only. No licence is granted except as stated here.
    it names and does not transfer.
 3. Students and teachers may use the official deployed website for personal, non-commercial
    study and classroom teaching.
-4. Third-party components keep their own licences (see THIRD_PARTY_NOTICES.md or the
-   vendor/licences folder, where present). Nothing here changes those licences.
+4. Third-party components keep their own licences (see NOTICE and the LICENSES folder).
+   Nothing here changes those licences, and clauses 1, 2 and 6 apply only to the
+   Proprietor's work.
 5. Content marked "teacher review needed" is a draft and must not be relied on for assessment.
 6. This work carries invisible and visible markers that identify its origin. Their removal or
    defeat is itself a breach of this licence and, in India, may be an offence under the

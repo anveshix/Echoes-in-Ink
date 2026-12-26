@@ -4705,3 +4705,13 @@ body,
   }
 }
 
+
+/* On-screen music credit (संगीत श्रेय), licence clean-up Dec 26 */
+.austen-music-credit {
+  font-size: 0.78em;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--folio-muted, #72767d);
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
