@@ -5,9 +5,9 @@ Pages, images, music and narration for every book on the shelf. Built by `npm ru
 | Book | Result |
 |---|---|
 | Alice's Adventures in Wonderland (complete edition) | 1 gap |
-| Pride and Prejudice (classic reader) | 3 gaps |
+| Pride and Prejudice (classic reader) | 2 gaps |
 | The Hound of the Baskervilles (classic reader) | 4 gaps |
-| Alice’s Adventures in Wonderland (classic reader) | 3 gaps |
+| Alice’s Adventures in Wonderland (classic reader) | 2 gaps |
 | The Time Machine (classic reader) | 2 gaps |
 | The Adventures of Tom Sawyer (classic reader) | 2 gaps |
 | The Prophet (classic reader) | 4 gaps |
@@ -19,8 +19,7 @@ Pages, images, music and narration for every book on the shelf. Built by `npm ru
 
 ### Pride and Prejudice (classic reader)
 
-- images: 12 links to thumb.wikimedia.org, which doesn't serve images
-- images: 23 pictures linked from another site, not stored in the app
+- images: 35 pictures linked from another site, not stored in the app
 - narration: device voice only
 
 ### The Hound of the Baskervilles (classic reader)
@@ -32,8 +31,7 @@ Pages, images, music and narration for every book on the shelf. Built by `npm ru
 
 ### Alice’s Adventures in Wonderland (classic reader)
 
-- images: 6 links to thumb.wikimedia.org, which doesn't serve images
-- images: 35 pictures linked from another site, not stored in the app
+- images: 41 pictures linked from another site, not stored in the app
 - narration: device voice only
 
 ### The Time Machine (classic reader)

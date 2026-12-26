@@ -8,15 +8,13 @@ import { runShelfAudit } from "../scripts/shelf-audit.mjs";
 
 const KNOWN_GAPS = [
   "alice-1866 · music: no music bed",
-  "01_pride_and_prejudice · images: 12 links to thumb.wikimedia.org, which doesn't serve images",
-  "01_pride_and_prejudice · images: 23 pictures linked from another site, not stored in the app",
+  "01_pride_and_prejudice · images: 35 pictures linked from another site, not stored in the app",
   "01_pride_and_prejudice · narration: device voice only",
   "02_hound_of_the_baskervilles · images: 15 chapters without a picture",
   "02_hound_of_the_baskervilles · images: 1 picture linked from another site, not stored in the app",
   "02_hound_of_the_baskervilles · music: shared with 04_the_time_machine",
   "02_hound_of_the_baskervilles · narration: device voice only",
-  "03_alice_in_wonderland · images: 6 links to thumb.wikimedia.org, which doesn't serve images",
-  "03_alice_in_wonderland · images: 35 pictures linked from another site, not stored in the app",
+  "03_alice_in_wonderland · images: 41 pictures linked from another site, not stored in the app",
   "03_alice_in_wonderland · narration: device voice only",
   "04_the_time_machine · music: shared with 02_hound_of_the_baskervilles",
   "04_the_time_machine · narration: device voice only",
