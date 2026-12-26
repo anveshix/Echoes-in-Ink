@@ -1,5 +1,12 @@
 # Changelog (परिवर्तन सूची)
 
+## Unreleased — every book complete (हर पुस्तक पूरी)
+
+### Added
+- Shelf completeness check (C1): `npm run books:shelf` lists, for every book on the shelf, what is
+  missing among pages, pictures, music and narration, and writes `docs/shelf-completeness.md`.
+  `test/shelfCompleteness.test.mjs` keeps the list true as each book is finished.
+
 ## v1.4.0 — Alice read aloud by a person (Dec 26, 2026)
 
 ### Added
