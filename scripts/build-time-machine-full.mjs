@@ -13,13 +13,13 @@ const CHAPTER_DEFS = [
   { key: "VI.", roman: "VI", title: "CHAPTER VI · THE SUNSET OF MANKIND", plate: "heinemannCover" },
   { key: "VII.", roman: "VII", title: "CHAPTER VII · A SUDDEN SHOCK", plate: "whiteSphinx" },
   { key: "VIII.", roman: "VIII", title: "CHAPTER VIII · EXPLANATION", plate: "heinemannTitle" },
-  { key: "IX.", roman: "IX", title: "CHAPTER IX · THE MORLOCKS", plate: "finlay1" },
-  { key: "X.", roman: "X", title: "CHAPTER X · WHEN NIGHT CAME", plate: "saunders" },
+  { key: "IX.", roman: "IX", title: "CHAPTER IX · THE MORLOCKS", plate: "morlockRuins" },
+  { key: "X.", roman: "X", title: "CHAPTER X · WHEN NIGHT CAME", plate: "escapeThroughTime" },
   { key: "XI.", roman: "XI", title: "CHAPTER XI · THE PALACE OF GREEN PORCELAIN", plate: "holt" },
-  { key: "XII.", roman: "XII", title: "CHAPTER XII · IN THE DARKNESS", plate: "finlay2" },
+  { key: "XII.", roman: "XII", title: "CHAPTER XII · IN THE DARKNESS", plate: "underworldWell" },
   { key: "XIII.", roman: "XIII", title: "CHAPTER XIII · THE TRAP OF THE WHITE SPHINX", plate: "whiteSphinx" },
-  { key: "XIV.", roman: "XIV", title: "CHAPTER XIV · THE FURTHER VISION", plate: "saunders" },
-  { key: "XV.", roman: "XV", title: "CHAPTER XV · THE TIME TRAVELLER’S RETURN", plate: "finlay1" },
+  { key: "XIV.", roman: "XIV", title: "CHAPTER XIV · THE FURTHER VISION", plate: "escapeThroughTime" },
+  { key: "XV.", roman: "XV", title: "CHAPTER XV · THE TIME TRAVELLER’S RETURN", plate: "morlockRuins" },
   { key: "XVI.", roman: "XVI", title: "CHAPTER XVI · AFTER THE STORY", plate: "wells" },
   { key: "Epilogue", roman: "XVII", title: "EPILOGUE", plate: "heinemannCover" },
 ];
@@ -70,31 +70,31 @@ const PLATES = {
     blendMode: "multiply",
     isChapterSpecific: true,
   },
-  finlay1: {
-    url: "./books/time-machine-1895/img/virgil-finlay-1.png",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:The_Time_Machine_by_Virgil_Finlay_1.png",
-    title: "Virgil Finlay · A Morlock in the Ruins",
-    alt: "Classic pen-and-ink illustration of a Morlock peering from the ruins by Virgil Finlay.",
-    attribution: "Virgil Finlay, 1950 · Public domain (US) · Wikimedia Commons",
+  morlockRuins: {
+    // Dec 26: replaced a 1950 illustration that is not public domain in India with our own drawing.
+    url: "./books/time-machine-1895/img/morlock-in-the-ruins.svg",
+    title: "Echoes in Ink · A Morlock in the Ruins",
+    alt: "Pen-and-ink style drawing: two pale eyes in a dark arch among broken columns under the moon.",
+    attribution: "Original drawing for Echoes in Ink, 2026 · © PP Creations - Paras Pranav",
     blendMode: "multiply",
     isChapterSpecific: true,
   },
-  finlay2: {
-    url: "./books/time-machine-1895/img/virgil-finlay-2.png",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:The_Time_Machine_by_Virgil_Finlay_2.png",
-    title: "Virgil Finlay · Morlock & the Eloi",
-    alt: "Classic stipple ink illustration of a Morlock carrying an Eloi in darkness by Virgil Finlay.",
-    attribution: "Virgil Finlay, 1950 · Public domain (US) · Wikimedia Commons",
+  underworldWell: {
+    // Dec 26: replaced a 1950 illustration that is not public domain in India with our own drawing.
+    url: "./books/time-machine-1895/img/well-of-the-underworld.svg",
+    title: "Echoes in Ink · The Well of the Underworld",
+    alt: "Pen-and-ink style drawing: a round well tower in a valley at dusk with small robed Eloi on the grass.",
+    attribution: "Original drawing for Echoes in Ink, 2026 · © PP Creations - Paras Pranav",
     blendMode: "multiply",
     isChapterSpecific: true,
   },
-  saunders: {
-    url: "./books/time-machine-1895/img/norman-saunders.jpg",
-    sourceUrl: "https://commons.wikimedia.org/wiki/File:The_Time_Machine_by_Norman_Saunders.jpg",
-    title: "Norman Saunders · Escape Through Time",
-    alt: "Painted classic science fiction cover showing the Time Traveller battling Morlocks at the Time Machine by Norman Saunders.",
-    attribution: "Norman Saunders (1907–1989), 1950 · Public domain (US) · Wikimedia Commons",
-    blendMode: "normal",
+  escapeThroughTime: {
+    // Dec 26: replaced a 1950 illustration that is not public domain in India with our own drawing.
+    url: "./books/time-machine-1895/img/escape-through-time.svg",
+    title: "Echoes in Ink · Escape Through Time",
+    alt: "Pen-and-ink style drawing: the Time Machine on its plinth inside spinning rings of years.",
+    attribution: "Original drawing for Echoes in Ink, 2026 · © PP Creations - Paras Pranav",
+    blendMode: "multiply",
     isChapterSpecific: true,
   },
 };
@@ -297,7 +297,7 @@ const payload = {
   author: "H. G. Wells",
   year: "1895",
   gutenbergId: 35,
-  sourceNote: "Complete unabridged 1895 public-domain edition (Chapters I–XVI & Epilogue, Project Gutenberg #35) with authentic Heinemann 1895, Virgil Finlay, Norman Saunders, and Mayall & Newman plates.",
+  sourceNote: "Complete unabridged 1895 public-domain edition (Chapters I–XVI & Epilogue, Project Gutenberg #35) with Heinemann 1895, Henry Holt 1895 and Mayall & Newman public-domain plates and original Echoes in Ink drawings.",
   narratorVoiceName: "Fenrir",
   dialogueVoices: ["Orus", "Iapetus", "Charon"],
   music: {

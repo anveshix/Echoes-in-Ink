@@ -8,11 +8,10 @@ const CHAPTER_GALLERIES = [
   [
     {
       url: "./books/siddhartha-1922/img/01-brahmin-son.jpg",
-      sourceUrl: "https://www.gutenberg.org/ebooks/2500",
       label: "CH. I · I",
       title: "Fine-Press Folio · The Son of the Brahman by the River",
       alt: "Archival pen-and-ink and watercolour folio plate of young Siddhartha beside the sacred river beneath a banyan tree at dawn.",
-      attribution: "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Text (PG #2500)",
+      attribution: "Illustration made for Echoes in Ink (not from the 1922 book)",
       blendMode: "normal",
       isChapterSpecific: true,
     },
@@ -28,11 +27,10 @@ const CHAPTER_GALLERIES = [
     },
     {
       url: "./books/siddhartha-1922/img/01c-father-farewell.jpg",
-      sourceUrl: "https://www.gutenberg.org/ebooks/2500",
       label: "CH. I · III",
       title: "Fine-Press Folio · Standing Silent Before His Father at Dawn",
       alt: "Archival pen-and-ink and watercolour folio plate of young Siddhartha standing motionless with folded hands before his seated Brahman father by an oil lamp.",
-      attribution: "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Text (PG #2500)",
+      attribution: "Illustration made for Echoes in Ink (not from the 1922 book)",
       blendMode: "normal",
       isChapterSpecific: true,
     },
@@ -41,11 +39,10 @@ const CHAPTER_GALLERIES = [
   [
     {
       url: "./books/siddhartha-1922/img/02-samanas-forest.jpg",
-      sourceUrl: "https://www.gutenberg.org/ebooks/2500",
       label: "CH. II · I",
       title: "Fine-Press Folio · Wandering with the Samanas",
       alt: "Archival pen-and-ink and watercolour folio plate of ascetic Samana wanderers passing along a sunlit forest path.",
-      attribution: "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Text (PG #2500)",
+      attribution: "Illustration made for Echoes in Ink (not from the 1922 book)",
       blendMode: "normal",
       isChapterSpecific: true,
     },
@@ -74,11 +71,10 @@ const CHAPTER_GALLERIES = [
   [
     {
       url: "./books/siddhartha-1922/img/03a-gotama-grove.jpg",
-      sourceUrl: "https://www.gutenberg.org/ebooks/2500",
       label: "CH. III · I",
       title: "Fine-Press Folio · Gotama Walking in the Jetavana Grove",
       alt: "Archival pen-and-ink and watercolour folio plate of the serene Gotama walking beneath mango trees while Siddhartha and Govinda listen in reverence.",
-      attribution: "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Text (PG #2500)",
+      attribution: "Illustration made for Echoes in Ink (not from the 1922 book)",
       blendMode: "normal",
       isChapterSpecific: true,
     },
@@ -88,7 +84,7 @@ const CHAPTER_GALLERIES = [
       label: "CH. III · II",
       title: "Sarnath Tradition · Gotama Teaching in the Deer Park",
       alt: "Historical painting of Gautama Buddha teaching serenely beneath a flowering tree surrounded by attentive monks and deer.",
-      attribution: "Wikimedia Commons · CC BY-SA 3.0 · Gautama Buddha Delivering His First Sermon (Sarnath)",
+      attribution: "Gautama Buddha delivering his first sermon — photo by Aliva Sahoo · CC BY-SA 3.0 · Wikimedia Commons",
       blendMode: "normal",
       isChapterSpecific: true,
     },
@@ -98,7 +94,7 @@ const CHAPTER_GALLERIES = [
       label: "CH. III · III",
       title: "5th-Century Sarnath · The Preaching Buddha (Dharmachakra Mudra)",
       alt: "Classical Gupta-era sandstone sculpture of the serene preaching Buddha from Sarnath Museum.",
-      attribution: "Sarnath Museum (5th century CE) · CC BY-SA 3.0 via Wikimedia Commons",
+      attribution: "Buddha in Sarnath Museum — photo by พระมหาเทวประภาส วชิรญาณเมธี · CC BY-SA 3.0 · Wikimedia Commons",
       blendMode: "normal",
       isChapterSpecific: true,
     },
@@ -107,11 +103,10 @@ const CHAPTER_GALLERIES = [
   [
     {
       url: "./books/siddhartha-1922/img/04a-awakening-path.jpg",
-      sourceUrl: "https://www.gutenberg.org/ebooks/2500",
       label: "CH. IV · I",
       title: "Fine-Press Folio · Awakening on the Sunlit Road",
       alt: "Archival pen-and-ink and watercolour folio plate of Siddhartha pausing on a sunlit country road, beholding a blue bird and sunlit hills as if for the first time.",
-      attribution: "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Text (PG #2500)",
+      attribution: "Illustration made for Echoes in Ink (not from the 1922 book)",
       blendMode: "normal",
       isChapterSpecific: true,
     },
@@ -131,7 +126,7 @@ const CHAPTER_GALLERIES = [
       label: "CH. IV · III",
       title: "Sacred Lotus · Nelumbo Nucifera Opening to the Sun",
       alt: "Luminous rose-pink sacred lotus blossom open in warm daylight above still water.",
-      attribution: "Wikimedia Commons · CC BY-SA 4.0 · Sacred Lotus (Nelumbo nucifera)",
+      attribution: "Sacred lotus (Nelumbo nucifera) — photo by Peripitus · CC BY-SA 4.0 · Wikimedia Commons",
       blendMode: "normal",
       isChapterSpecific: true,
     },
@@ -140,11 +135,10 @@ const CHAPTER_GALLERIES = [
   [
     {
       url: "./books/siddhartha-1922/img/05-kamala-garden.jpg",
-      sourceUrl: "https://www.gutenberg.org/ebooks/2500",
       label: "CH. V · I",
       title: "Fine-Press Folio · Kamala’s Pleasure Grove",
       alt: "Archival pen-and-ink and watercolour folio plate of Kamala’s serene walled lotus garden with arched pavilion and flowering trees.",
-      attribution: "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Text (PG #2500)",
+      attribution: "Illustration made for Echoes in Ink (not from the 1922 book)",
       blendMode: "normal",
       isChapterSpecific: true,
     },
@@ -196,11 +190,10 @@ const CHAPTER_GALLERIES = [
   [
     {
       url: "./books/siddhartha-1922/img/07-samsara-songbird.jpg",
-      sourceUrl: "https://www.gutenberg.org/ebooks/2500",
       label: "CH. VII · I",
       title: "Fine-Press Folio · The Golden Cage & Sansara",
       alt: "Archival pen-and-ink and watercolour folio plate of a gilded songbird cage beside an ornate merchant courtyard, dice, and falling autumn leaves.",
-      attribution: "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Text (PG #2500)",
+      attribution: "Illustration made for Echoes in Ink (not from the 1922 book)",
       blendMode: "normal",
       isChapterSpecific: true,
     },
@@ -229,11 +222,10 @@ const CHAPTER_GALLERIES = [
   [
     {
       url: "./books/siddhartha-1922/img/08a-river-despair.jpg",
-      sourceUrl: "https://www.gutenberg.org/ebooks/2500",
       label: "CH. VIII · I",
       title: "Fine-Press Folio · Beneath the Coconut Palm by the River",
       alt: "Archival pen-and-ink and watercolour folio plate of a weary Siddhartha beneath a leaning coconut palm gazing into his reflection in the dark green river.",
-      attribution: "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Text (PG #2500)",
+      attribution: "Illustration made for Echoes in Ink (not from the 1922 book)",
       blendMode: "normal",
       isChapterSpecific: true,
     },
@@ -262,11 +254,10 @@ const CHAPTER_GALLERIES = [
   [
     {
       url: "./books/siddhartha-1922/img/09-ferryman-river.jpg",
-      sourceUrl: "https://www.gutenberg.org/ebooks/2500",
       label: "CH. IX · I",
       title: "Fine-Press Folio · Vasudeva’s Wooden Ferry",
       alt: "Archival pen-and-ink and watercolour folio plate of Vasudeva and Siddhartha poling a weathered wooden ferryboat across the wide golden river.",
-      attribution: "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Text (PG #2500)",
+      attribution: "Illustration made for Echoes in Ink (not from the 1922 book)",
       blendMode: "normal",
       isChapterSpecific: true,
     },
@@ -305,11 +296,10 @@ const CHAPTER_GALLERIES = [
     },
     {
       url: "./books/siddhartha-1922/img/10b-son-crossing.jpg",
-      sourceUrl: "https://www.gutenberg.org/ebooks/2500",
       label: "CH. X · II",
       title: "Fine-Press Folio · The Boy Departing Across the River",
       alt: "Archival pen-and-ink and watercolour folio plate of an older Siddhartha outside the ferryman’s hut watching his young son climb into a skiff bound for the city.",
-      attribution: "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Text (PG #2500)",
+      attribution: "Illustration made for Echoes in Ink (not from the 1922 book)",
       blendMode: "normal",
       isChapterSpecific: true,
     },
@@ -328,11 +318,10 @@ const CHAPTER_GALLERIES = [
   [
     {
       url: "./books/siddhartha-1922/img/11-om-river.jpg",
-      sourceUrl: "https://www.gutenberg.org/ebooks/2500",
       label: "CH. XI · I",
       title: "Fine-Press Folio · Listening to the River’s Om",
       alt: "Archival pen-and-ink and watercolour folio plate of Vasudeva and Siddhartha seated beside luminous flowing river ripples reflecting sky and lotus.",
-      attribution: "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Text (PG #2500)",
+      attribution: "Illustration made for Echoes in Ink (not from the 1922 book)",
       blendMode: "normal",
       isChapterSpecific: true,
     },
@@ -361,11 +350,10 @@ const CHAPTER_GALLERIES = [
   [
     {
       url: "./books/siddhartha-1922/img/12a-govinda-vision.jpg",
-      sourceUrl: "https://www.gutenberg.org/ebooks/2500",
       label: "CH. XII · I",
       title: "Fine-Press Folio · Govinda Bowing Before Siddhartha’s Smile",
       alt: "Archival pen-and-ink and watercolour folio plate of elderly Govinda in a yellow monk’s robe bowing before the serene smiling Siddhartha by the luminous dusk river.",
-      attribution: "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Text (PG #2500)",
+      attribution: "Illustration made for Echoes in Ink (not from the 1922 book)",
       blendMode: "normal",
       isChapterSpecific: true,
     },

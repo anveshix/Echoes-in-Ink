@@ -2493,8 +2493,7 @@ export const SIDDHARTHA_STORYBOOK: Storybook = {
           "title": "Fine-Press Folio · The Son of the Brahman by the River",
           "illustrationPrompt": "Archival pen-and-ink and watercolour folio plate of young Siddhartha and Govinda beside the sacred river beneath a banyan tree at dawn.",
           "imageUrl": "./books/siddhartha-1922/img/01-brahmin-son.jpg",
-          "sourceUrl": "https://www.gutenberg.org/ebooks/2500",
-          "attribution": "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Public-Domain Text (PG #2500)",
+          "attribution": "Illustration made for Echoes in Ink (not from the 1922 book)",
           "isArchivalScan": true,
           "blendMode": "normal"
         },
@@ -2504,8 +2503,7 @@ export const SIDDHARTHA_STORYBOOK: Storybook = {
           "title": "Fine-Press Folio · Vasudeva’s Wooden Ferry",
           "illustrationPrompt": "Archival pen-and-ink and watercolour folio plate of Vasudeva and Siddhartha poling a wooden ferryboat across the wide sacred river.",
           "imageUrl": "./books/siddhartha-1922/img/09-ferryman-river.jpg",
-          "sourceUrl": "https://www.gutenberg.org/ebooks/2500",
-          "attribution": "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Public-Domain Text (PG #2500)",
+          "attribution": "Illustration made for Echoes in Ink (not from the 1922 book)",
           "isArchivalScan": true,
           "blendMode": "normal"
         }
@@ -2540,8 +2538,7 @@ export const SIDDHARTHA_STORYBOOK: Storybook = {
           "title": "Fine-Press Folio · Wandering with the Samanas",
           "illustrationPrompt": "Archival pen-and-ink and watercolour folio plate of Samana wanderers passing along a sunlit forest path.",
           "imageUrl": "./books/siddhartha-1922/img/02-samanas-forest.jpg",
-          "sourceUrl": "https://www.gutenberg.org/ebooks/2500",
-          "attribution": "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Public-Domain Text (PG #2500)",
+          "attribution": "Illustration made for Echoes in Ink (not from the 1922 book)",
           "isArchivalScan": true,
           "blendMode": "normal"
         }
@@ -2576,8 +2573,7 @@ export const SIDDHARTHA_STORYBOOK: Storybook = {
           "title": "Fine-Press Folio · Vasudeva’s Wooden Ferry",
           "illustrationPrompt": "Archival pen-and-ink and watercolour folio plate of Vasudeva and Siddhartha poling a wooden ferryboat across the golden sacred river.",
           "imageUrl": "./books/siddhartha-1922/img/09-ferryman-river.jpg",
-          "sourceUrl": "https://www.gutenberg.org/ebooks/2500",
-          "attribution": "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Public-Domain Text (PG #2500)",
+          "attribution": "Illustration made for Echoes in Ink (not from the 1922 book)",
           "isArchivalScan": true,
           "blendMode": "normal"
         }

@@ -55,6 +55,8 @@ import {
 } from "./utils/sceneDirector";
 import { loadExpandedStorybook } from "./data/fullBookLoader";
 import { musicCredit } from "./utils/musicCredit";
+import { plateCreditText } from "./utils/credits";
+import { CreditsPanel } from "./components/CreditsPanel";
 import {
   buildChapterIndex,
   loadReadingProgress,
@@ -215,6 +217,7 @@ export default function App() {
     return sanitizeShelfBooksFromStorage(initial, saved);
   });
   const [addBookModalOpen, setAddBookModalOpen] = useState<boolean>(false);
+  const [creditsOpen, setCreditsOpen] = useState<boolean>(false);
   const [addModalInitialTab, setAddModalInitialTab] = useState<"catalog" | "custom">("catalog");
   const [isScrolledPastHero, setIsScrolledPastHero] = useState<boolean>(false);
   const [currentPageIdx, setCurrentPageIdx] = useState<number>(0);
@@ -1678,7 +1681,15 @@ export default function App() {
               >
                 Commission
               </button>
+              <button
+                type="button"
+                onClick={() => setCreditsOpen(true)}
+                className="stir-nav-link"
+              >
+                Credits
+              </button>
             </nav>
+            <CreditsPanel open={creditsOpen} onClose={() => setCreditsOpen(false)} />
 
             <div className="stir-topbar-actions">
               <button
@@ -2546,6 +2557,9 @@ export default function App() {
                         </a>
                       ) : (
                         leftDisplayPlate?.title || leftDisplayPage?.imageCaption
+                      )}
+                      {plateCreditText(leftDisplayPlate) && (
+                        <span className="austen-plate-licence"> · {plateCreditText(leftDisplayPlate)}</span>
                       )}
                     </span>
                   </div>
