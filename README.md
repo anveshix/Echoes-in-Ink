@@ -53,5 +53,6 @@ Spec: [`docs/specs/book-pipeline.md`](docs/specs/book-pipeline.md). Review check
 | Unit tests | `npm run test:books` (coverage gate 80%) |
 
 Output lives in `public/books/<id>/`: `book.json`, `chapters/NN.json`, `img/`, `credits.json` and
-`coverage-report.md`. The reader opens these from the Bookshelf. The pipeline uses Node's standard
+`coverage-report.md`. Music beds or other files added by hand stay through rebuilds if they have a
+`credits.json` entry. The reader opens these from the Bookshelf. The pipeline uses Node's standard
 library only and never sends book text through an AI model.
