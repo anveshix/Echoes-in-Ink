@@ -1,0 +1,28 @@
+{
+  "id": "the-prophet-1926",
+  "title": "The Prophet",
+  "author": "Kahlil Gibran",
+  "illustrator": "Kahlil Gibran",
+  "lang": "en",
+  "year": "1923",
+  "edition": "Alfred A. Knopf, New York, 1926 printing (Wikisource scan)",
+  "wikisource": {
+    "site": "en.wikisource.org",
+    "title": "The Prophet (Gibran)"
+  },
+  "licence": {
+    "india": "Kahlil Gibran died 1931: public domain in India (author death + 60 years)",
+    "us": "First published 1923 and this printing 1926, before 1931: public domain in the US",
+    "images": "Kahlil Gibran's own drawings for the book (he died 1931): public domain"
+  },
+  "music": {
+    "file": "audio/meditation-impromptu-01.mp3",
+    "title": "Meditation Impromptu 01",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "duckVolume": 0.18,
+    "search": {
+      "query": "Meditation Impromptu 01 Kevin MacLeod",
+      "match": "^Meditation Impromptu 01 \\("
+    }
+  }
+}

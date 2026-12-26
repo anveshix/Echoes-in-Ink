@@ -75,7 +75,14 @@ function handAddedCredits(outDir, pipelineFiles) {
   );
 }
 
-export async function runBuild({ source, client, outDir, fetchImpl = globalThis.fetch, log = () => {}, download = {} }) {
+export async function runBuild({ source, client, commons = client, outDir, fetchImpl = globalThis.fetch, log = () => {}, download = {} }) {
+  // Unit C3a: a music bed named by a Commons search is resolved to its file name first.
+  if (source.music?.search && !source.music.commons) {
+    const name = await commons.findFile(source.music.search.query, source.music.search.match);
+    if (!name) throw new Error(`No Commons file matches the music search "${source.music.search.query}"`);
+    log(`Music: ${name}`);
+    source = { ...source, music: { ...source.music, commons: name } };
+  }
   log(`Reading chapter pages of "${source.wikisource.title}"`);
   const subpages = await client.chapterPages(source.wikisource.title);
   const plan = planChapters(subpages);
@@ -90,6 +97,7 @@ export async function runBuild({ source, client, outDir, fetchImpl = globalThis.
   const sourceSha = sha256(normalise(canonicalText(pages)));
 
   const files = pages.flatMap((p) => p.images.map((i) => i.file));
+  if (source.music?.commons) files.push(source.music.commons); // Unit C3a
   const imageInfo = files.length ? await client.imageInfo(files) : new Map();
   const { book, chapterFiles, credits, downloads } = buildBook({ source, plan, pageCount, pages, imageInfo, scanUrl });
 

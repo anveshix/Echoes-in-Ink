@@ -311,3 +311,33 @@ test("runBuild keeps hand-added files that have a credit entry, with their credi
   assert.deepEqual(again.errors, []);
   assert.equal(fs.existsSync(path.join(outDir, "audio/waltz.mp3")), false);
 });
+
+// Unit C3a: find a music file on Commons by search when its exact file name isn't known.
+test("client.findFile returns the first File: title that matches, or null", async () => {
+  const seen = [];
+  const fetchImpl = async (url) => {
+    const u = new URL(url);
+    seen.push(Object.fromEntries(u.searchParams));
+    return { ok: true, status: 200, json: async () => ({ query: { search: [{ title: "File:Meditation Impromptu 02 (ISRC USUAN1100162).mp3" }, { title: "File:Meditation Impromptu 01 (ISRC USUAN1100161).mp3" }] } }) };
+  };
+  const client = createWikisourceClient({ site: "commons.wikimedia.org", fetchImpl, delayMs: 0 });
+  assert.equal(await client.findFile("Meditation Impromptu 01 Kevin MacLeod", "^Meditation Impromptu 01 \\(ISRC"), "Meditation Impromptu 01 (ISRC USUAN1100161).mp3");
+  assert.equal(seen[0].list, "search");
+  assert.equal(seen[0].srnamespace, "6");
+  assert.equal(await client.findFile("x", "^Nothing"), null);
+});
+
+test("runBuild: a music search that finds nothing stops the build before any fetching", async () => {
+  const source = { id: "x", title: "X", wikisource: { title: "X" }, music: { file: "audio/m.mp3", title: "M", search: { query: "q", match: "^M" } } };
+  const commons = { findFile: async () => null };
+  await assert.rejects(runBuild({ source, client: {}, commons, outDir: "/nonexistent" }), /No Commons file matches the music search "q"/);
+});
+
+test("runBuild: a music search that matches names the file, then the build goes on", async () => {
+  const source = { id: "x", title: "X", wikisource: { title: "X" }, music: { file: "audio/m.mp3", title: "M", search: { query: "q", match: "^M" } } };
+  const logs = [];
+  const commons = { findFile: async () => "M (ISRC 1).mp3" };
+  const client = { chapterPages: async () => { throw new Error("stop here"); } };
+  await assert.rejects(runBuild({ source, client, commons, outDir: "/nonexistent", log: (m) => logs.push(m) }), /stop here/);
+  assert.ok(logs.includes("Music: M (ISRC 1).mp3"));
+});

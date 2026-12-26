@@ -23,7 +23,8 @@ function show(name, r) {
 if (cmd === "build" && id) {
   const source = JSON.parse(fs.readFileSync(path.join(here, "sources", `${id}.json`), "utf8"));
   const client = createWikisourceClient({ site: source.wikisource.site, log: (m) => console.log(m) });
-  const result = await runBuild({ source, client, outDir: path.join(booksDir, id), log: (m) => console.log(m) });
+  const commons = createWikisourceClient({ site: "commons.wikimedia.org", log: (m) => console.log(m) });
+  const result = await runBuild({ source, client, commons, outDir: path.join(booksDir, id), log: (m) => console.log(m) });
   show(id, result);
   process.exit(result.errors.length ? 1 : 0);
 } else if (cmd === "narrate" && id) {

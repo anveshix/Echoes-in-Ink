@@ -140,6 +140,14 @@ export function createWikisourceClient({ site, fetchImpl = globalThis.fetch, del
 
   /** Map(file -> { thumbUrl, descriptionUrl, license, licenseUrl, artist }) from Commons/local. */
   // 1280 is a standard Wikimedia thumbnail width: served from cache, so it is throttled less.
+  /** Unit C3a: the first File: page whose name matches `pattern` in a Commons search, or null. */
+  async function findFile(query, pattern) {
+    const j = await call({ action: "query", list: "search", srsearch: query, srnamespace: "6", srlimit: "20" });
+    const re = new RegExp(pattern, "i");
+    const hit = (j.query?.search || []).map((r) => String(r.title).replace(/^File:/, "")).find((t) => re.test(t));
+    return hit || null;
+  }
+
   async function imageInfo(files, width = 1280) {
     const out = new Map();
     const list = [...new Set(files)];
@@ -158,6 +166,7 @@ export function createWikisourceClient({ site, fetchImpl = globalThis.fetch, del
         const file = p.title.replace(/^File:/, "");
         const rec = {
           thumbUrl: info.thumburl || info.url,
+          url: info.url || "", // the file itself (audio has an icon as its thumbnail)
           descriptionUrl: info.descriptionurl || "",
           ...licenseFromMeta(info.extmetadata),
         };
@@ -168,5 +177,5 @@ export function createWikisourceClient({ site, fetchImpl = globalThis.fetch, del
     return out;
   }
 
-  return { call, wikitext, chapterPages, pageCount, fetchPages, imageInfo };
+  return { call, wikitext, chapterPages, pageCount, fetchPages, imageInfo, findFile };
 }
