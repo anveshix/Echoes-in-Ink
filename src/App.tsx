@@ -28,11 +28,9 @@ import { FutureBookshelf } from "./components/FutureBookshelf";
 import {
   type AddShelfBookInput,
   type ShelfBook,
-  buildInitialShelfBooks,
   createShelfBook,
   loadPersistedShelfState,
   moveShelfBook,
-  resolveShelfBookStorybook,
   sanitizeShelfBooksFromStorage,
   savePersistedShelfState,
 } from "./data/bookshelf";
@@ -58,6 +56,7 @@ import { musicCredit } from "./utils/musicCredit";
 import { plateCreditText } from "./utils/credits";
 import { CreditsPanel } from "./components/CreditsPanel";
 import { PageNarrationButton } from "./components/PageNarrationButton";
+import { initialShelfBooks, openShelfBook } from "./utils/libraryShelf";
 import {
   buildChapterIndex,
   loadReadingProgress,
@@ -213,7 +212,7 @@ export default function App() {
     ALL_CLASSIC_STORYBOOKS.map(ensureBookTimeline)
   );
   const [shelfBooks, setShelfBooks] = useState<ShelfBook[]>(() => {
-    const initial = buildInitialShelfBooks(ALL_CLASSIC_STORYBOOKS);
+    const initial = initialShelfBooks(ALL_CLASSIC_STORYBOOKS);
     const saved = loadPersistedShelfState();
     return sanitizeShelfBooksFromStorage(initial, saved);
   });
@@ -1261,9 +1260,13 @@ export default function App() {
   };
 
   const handleOpenShelfBook = (book: ShelfBook) => {
-    const targetBook = resolveShelfBookStorybook(book, library);
-    const openWithTitleCard = book.category === "classic" && Boolean(book.classicBookId);
-    handleOpenExistingBook(targetBook, openWithTitleCard);
+    // Complete public-domain books load page by page from public/books/<id>/.
+    openShelfBook(book, library)
+      .then(({ storybook: target, titleCard }) => handleOpenExistingBook(target, titleCard))
+      .catch((err) => {
+        console.error(err);
+        window.alert(`This book didn't open (पुस्तक नहीं खुली). Check your connection and try again.`);
+      });
   };
 
   // Toggle Pause / Resume Narration
