@@ -56,6 +56,10 @@ jobs:
             echo "::group::Build $id"
             # stop after 40 min so the commit step still saves progress; the next run resumes
             timeout 40m node tools/book-pipeline/cli.mjs build "$id" || status=1
+            # Unit 5b: a rebuild writes fresh pages, so add the cached narration timings again.
+            if grep -q '"narration"' "tools/book-pipeline/sources/$id.json"; then
+              node tools/book-pipeline/cli.mjs narrate "$id" || status=1
+            fi
             echo "::endgroup::"
             if [ -f "public/books/$id/coverage-report.md" ]; then
               cat "public/books/$id/coverage-report.md" >> "$GITHUB_STEP_SUMMARY"
