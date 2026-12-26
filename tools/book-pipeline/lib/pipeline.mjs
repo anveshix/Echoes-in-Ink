@@ -5,6 +5,7 @@ import { planChapters, parsePagelist, buildPages } from "./structure.mjs";
 import { buildBook, canonicalText } from "./manifest.mjs";
 import { verifyBook, coverageReport } from "./verify.mjs";
 import { normalise, sha256 } from "./text.mjs";
+import { applyNarration } from "./narration.mjs";
 
 function writeJson(file, data) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -124,4 +125,24 @@ export async function runBuild({ source, client, outDir, fetchImpl = globalThis.
   fs.writeFileSync(path.join(outDir, "coverage-report.md"), coverageReport(b2, result));
   log(`Verify: ${result.errors.length} errors, ${result.warnings.length} warnings`);
   return result;
+}
+
+/**
+ * Unit 5a: add narration timings from cached transcripts (cacheDir/words-<rec>.json, made by
+ * align/transcribe.py in CI). Rewrites book.json and the chapter files, then verifies.
+ */
+export function runNarrate({ source, outDir, cacheDir, log = () => {} }) {
+  if (!source.narration) throw new Error("source has no narration block");
+  const { book, chapters } = readBookDir(outDir);
+  const transcripts = {};
+  for (const r of source.narration.recordings) {
+    const f = path.join(cacheDir, `words-${r.id}.json`);
+    transcripts[r.id] = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null;
+  }
+  const res = applyNarration({ book, chapters, narration: source.narration, transcripts });
+  writeJson(path.join(outDir, "book.json"), book);
+  book.chapters.forEach((c, i) => writeJson(path.join(outDir, c.file), chapters[i]));
+  log(`Narration: ${res.narrated} pages timed; recordings not yet transcribed: ${res.missing.join(", ") || "none"}`);
+  const result = runVerify(outDir, { writeReport: true });
+  return { ...res, result };
 }

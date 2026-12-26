@@ -221,3 +221,27 @@ test("verifyBook fails when a page's illustration file is missing from the folde
   const skipped = verifyBook({ book: out.book, chapters: Object.values(out.chapterFiles), credits: out.credits });
   assert.deepEqual(skipped.errors, []);
 });
+
+// Unit 5a (Dec 26): narrated books — device-voice pages are allowed (a warning), overlap is per recording.
+test("verifyBook: narration with device-voice pages and several recordings", () => {
+  const out = build();
+  const chapters = structuredClone(Object.values(out.chapterFiles));
+  const pages = chapters.flatMap((c) => c.pages).filter((p) => p.text).sort((a, b) => a.seq - b.seq);
+  pages[0].audio = { rec: "01", start: 0, end: 10, conf: 0.95 };
+  pages[1].voice = "device";
+  pages[2].audio = { rec: "02", start: 0, end: 5, conf: 0.9 }; // a new recording restarts at 0: no overlap
+  const book = { ...out.book, narration: { kind: "librivox", recordings: { "01": "u1", "02": "u2" } } };
+  const files = [...Object.keys(out.chapterFiles), "book.json", "credits.json", "img/p0002-1.png", "img/p0004-1.jpg"].map((p) => ({ path: p, bytes: 1 }));
+  const r = verifyBook({ book, chapters, credits: out.credits, files });
+  assert.deepEqual(r.errors, []);
+  assert.ok(r.warnings.some((w) => /1 page read by the device voice/.test(w)));
+  assert.equal(r.stats.narratedPages, 2);
+  // an unknown recording id, or the same recording going backwards, is an error
+  pages[2].audio = { rec: "01", start: 5, end: 8 };
+  pages[0].audio.rec = "01";
+  const bad = verifyBook({ book: { ...book, narration: { recordings: { "01": "u1" } } }, chapters, credits: out.credits, files });
+  assert.match(bad.errors.join("\n"), /starts before page/);
+  pages[2].audio = { rec: "09", start: 20, end: 30 };
+  const bad2 = verifyBook({ book, chapters, credits: out.credits, files });
+  assert.match(bad2.errors.join("\n"), /unknown recording 09/);
+});
