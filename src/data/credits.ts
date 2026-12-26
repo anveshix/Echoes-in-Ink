@@ -21,6 +21,7 @@ export const APP_CREDITS: AppCredit[] = [
   { what: "Buddha in Sarnath Museum (photo)", who: "พระมหาเทวประภาส วชิรญาณเมธี", licence: "CC BY-SA 3.0", use: "Siddhartha, chapter 3", url: "https://creativecommons.org/licenses/by-sa/3.0/" },
   { what: "Sacred lotus (photo)", who: "Peripitus", licence: "CC BY-SA 4.0", use: "Siddhartha, chapter 4", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
   { what: "Fairytale Waltz, Dreamer, Porch Swing Days, Meditation Impromptu 01 and 02", who: "Kevin MacLeod (incompetech.com)", licence: "CC BY 3.0", use: "Background music", url: "https://creativecommons.org/licenses/by/3.0/" },
+  { what: "Alice's Adventures in Wonderland (LibriVox, version 3)", who: "read by Peter Yearsley", licence: "Public domain (LibriVox)", use: "Alice narration: the Listen (सुनें) button plays each page's part", url: "https://librivox.org/900" },
   { what: "Pillow Waltz", who: "DURU-AI", licence: "CC0 1.0", use: "Background music for Pride and Prejudice", url: "https://creativecommons.org/publicdomain/zero/1.0/" },
   { what: "React, React DOM, Scheduler and Tailwind CSS", who: "Meta Platforms, Inc. and affiliates; Tailwind Labs", licence: "MIT", use: "The app's interface code and styles (see THIRD_PARTY_LICENSES.md)", url: "https://github.com/facebook/react" },
   { what: "Fonts", who: "Google Fonts designers", licence: "SIL Open Font License 1.1", use: "Headings and reading text", url: "https://fonts.google.com/" },

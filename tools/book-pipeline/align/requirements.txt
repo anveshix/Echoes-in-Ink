@@ -1,0 +1,2 @@
+# Unit 5b — the aligner Paras approved on Dec 26, 2026 (CI only, not shipped to the site).
+stable-ts>=2.17,<3

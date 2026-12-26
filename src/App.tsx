@@ -57,6 +57,7 @@ import { loadExpandedStorybook } from "./data/fullBookLoader";
 import { musicCredit } from "./utils/musicCredit";
 import { plateCreditText } from "./utils/credits";
 import { CreditsPanel } from "./components/CreditsPanel";
+import { PageNarrationButton } from "./components/PageNarrationButton";
 import {
   buildChapterIndex,
   loadReadingProgress,
@@ -2826,6 +2827,14 @@ export default function App() {
               >
                 {isMusicEnabled ? "MUSIC ON" : "MUSIC OFF"}
               </button>
+              <PageNarrationButton
+                pages={activeBookPages}
+                pageIdx={currentPageIdx}
+                narrationCredit={storybook.narrationCredit}
+                volume={audioVolume}
+                onBeforePlay={stopAllPlayback}
+                onTurnTo={(idx) => flipToFolio(idx)}
+              />
               {(() => {
                 // CC BY music must be credited where readers can see it (licence clean-up, Dec 26).
                 const credit = storybook.backgroundMusicUrl ? musicCredit(storybook.musicAttribution) : null;

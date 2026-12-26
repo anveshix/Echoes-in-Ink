@@ -25,7 +25,7 @@ test("the credits list names every outside source, and NOTICE lists the same", (
   const notice = read("NOTICE");
   const must = ["audio-storybooks", "Swarm", "My Bookshelf", "Gutendex", "Project Gutenberg", "Wikisource",
     "Kevin MacLeod", "DURU-AI", "Aliva Sahoo", "Peripitus", "John Tenniel", "Hugh Thomson", "Sidney Paget",
-    "True Williams", "Thomas Daniell", "Rijksmuseum", "React", "Google Fonts"];
+    "True Williams", "LibriVox", "Peter Yearsley", "Thomas Daniell", "Rijksmuseum", "React", "Google Fonts"];
   const all = JSON.stringify(APP_CREDITS);
   for (const m of must) {
     assert.ok(all.includes(m), `credits screen misses ${m}`);
