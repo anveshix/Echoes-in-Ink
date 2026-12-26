@@ -1,0 +1,384 @@
+{
+  "id": "tom-sawyer-1876",
+  "title": "The Adventures of Tom Sawyer",
+  "author": "Mark Twain",
+  "illustrator": "True W. Williams",
+  "lang": "en",
+  "year": "1876",
+  "edition": {
+    "label": "American Publishing Company, Hartford, 1876 (Wikisource scan)",
+    "scan": "The Adventures of Tom Sawyer.djvu",
+    "scanUrl": "https://commons.wikimedia.org/wiki/File:The_Adventures_of_Tom_Sawyer.djvu",
+    "pages": 300
+  },
+  "pagination": "original",
+  "textSha256": "229e98042bf8aa07f6f82307b8866f6ee0f5fd41af845701891b2ba4d9addd60",
+  "charCount": 483734,
+  "wordCount": 74452,
+  "chapters": [
+    {
+      "n": 0,
+      "title": "Front matter",
+      "file": "chapters/00.json",
+      "firstSeq": 1,
+      "lastSeq": 20,
+      "pageCount": 20,
+      "plate": "img/p0001-1.jpg"
+    },
+    {
+      "n": 1,
+      "title": "Opening pages",
+      "file": "chapters/01.json",
+      "firstSeq": 21,
+      "lastSeq": 26,
+      "pageCount": 6,
+      "plate": null
+    },
+    {
+      "n": 2,
+      "title": "Chapter I",
+      "file": "chapters/02.json",
+      "firstSeq": 27,
+      "lastSeq": 35,
+      "pageCount": 9,
+      "plate": "img/p0027-1.png"
+    },
+    {
+      "n": 3,
+      "title": "Chapter II",
+      "file": "chapters/03.json",
+      "firstSeq": 36,
+      "lastSeq": 42,
+      "pageCount": 7,
+      "plate": "img/p0036-1.png"
+    },
+    {
+      "n": 4,
+      "title": "Chapter III",
+      "file": "chapters/04.json",
+      "firstSeq": 43,
+      "lastSeq": 51,
+      "pageCount": 9,
+      "plate": "img/p0043-1.png"
+    },
+    {
+      "n": 5,
+      "title": "Chapter IV",
+      "file": "chapters/05.json",
+      "firstSeq": 52,
+      "lastSeq": 62,
+      "pageCount": 11,
+      "plate": "img/p0052-1.png"
+    },
+    {
+      "n": 6,
+      "title": "Chapter V",
+      "file": "chapters/06.json",
+      "firstSeq": 63,
+      "lastSeq": 69,
+      "pageCount": 7,
+      "plate": "img/p0063-1.png"
+    },
+    {
+      "n": 7,
+      "title": "Chapter VI",
+      "file": "chapters/07.json",
+      "firstSeq": 70,
+      "lastSeq": 81,
+      "pageCount": 12,
+      "plate": "img/p0070-1.png"
+    },
+    {
+      "n": 8,
+      "title": "Chapter VII",
+      "file": "chapters/08.json",
+      "firstSeq": 82,
+      "lastSeq": 88,
+      "pageCount": 7,
+      "plate": "img/p0082-1.png"
+    },
+    {
+      "n": 9,
+      "title": "Chapter VIII",
+      "file": "chapters/09.json",
+      "firstSeq": 89,
+      "lastSeq": 94,
+      "pageCount": 6,
+      "plate": "img/p0089-1.png"
+    },
+    {
+      "n": 10,
+      "title": "Chapter IX",
+      "file": "chapters/10.json",
+      "firstSeq": 95,
+      "lastSeq": 102,
+      "pageCount": 8,
+      "plate": "img/p0095-1.png"
+    },
+    {
+      "n": 11,
+      "title": "Chapter X",
+      "file": "chapters/11.json",
+      "firstSeq": 103,
+      "lastSeq": 110,
+      "pageCount": 8,
+      "plate": "img/p0103-1.png"
+    },
+    {
+      "n": 12,
+      "title": "Chapter XI",
+      "file": "chapters/12.json",
+      "firstSeq": 111,
+      "lastSeq": 116,
+      "pageCount": 6,
+      "plate": "img/p0111-1.png"
+    },
+    {
+      "n": 13,
+      "title": "Chapter XII",
+      "file": "chapters/13.json",
+      "firstSeq": 117,
+      "lastSeq": 122,
+      "pageCount": 6,
+      "plate": "img/p0117-1.png"
+    },
+    {
+      "n": 14,
+      "title": "Chapter XIII",
+      "file": "chapters/14.json",
+      "firstSeq": 123,
+      "lastSeq": 130,
+      "pageCount": 8,
+      "plate": "img/p0123-1.png"
+    },
+    {
+      "n": 15,
+      "title": "Chapter XIV",
+      "file": "chapters/15.json",
+      "firstSeq": 131,
+      "lastSeq": 137,
+      "pageCount": 7,
+      "plate": "img/p0131-1.png"
+    },
+    {
+      "n": 16,
+      "title": "Chapter XV",
+      "file": "chapters/16.json",
+      "firstSeq": 138,
+      "lastSeq": 143,
+      "pageCount": 6,
+      "plate": "img/p0138-1.png"
+    },
+    {
+      "n": 17,
+      "title": "Chapter XVI",
+      "file": "chapters/17.json",
+      "firstSeq": 144,
+      "lastSeq": 153,
+      "pageCount": 10,
+      "plate": "img/p0144-1.png"
+    },
+    {
+      "n": 18,
+      "title": "Chapter XVII",
+      "file": "chapters/18.json",
+      "firstSeq": 154,
+      "lastSeq": 157,
+      "pageCount": 4,
+      "plate": "img/p0154-1.png"
+    },
+    {
+      "n": 19,
+      "title": "Chapter XVIII",
+      "file": "chapters/19.json",
+      "firstSeq": 158,
+      "lastSeq": 167,
+      "pageCount": 10,
+      "plate": "img/p0158-1.png"
+    },
+    {
+      "n": 20,
+      "title": "Chapter XIX",
+      "file": "chapters/20.json",
+      "firstSeq": 168,
+      "lastSeq": 170,
+      "pageCount": 3,
+      "plate": "img/p0168-1.png"
+    },
+    {
+      "n": 21,
+      "title": "Chapter XX",
+      "file": "chapters/21.json",
+      "firstSeq": 171,
+      "lastSeq": 176,
+      "pageCount": 6,
+      "plate": "img/p0171-1.png"
+    },
+    {
+      "n": 22,
+      "title": "Chapter XXI",
+      "file": "chapters/22.json",
+      "firstSeq": 177,
+      "lastSeq": 185,
+      "pageCount": 9,
+      "plate": "img/p0177-1.png"
+    },
+    {
+      "n": 23,
+      "title": "Chapter XXII",
+      "file": "chapters/23.json",
+      "firstSeq": 186,
+      "lastSeq": 190,
+      "pageCount": 5,
+      "plate": "img/p0186-1.png"
+    },
+    {
+      "n": 24,
+      "title": "Chapter XXIII",
+      "file": "chapters/24.json",
+      "firstSeq": 191,
+      "lastSeq": 198,
+      "pageCount": 8,
+      "plate": "img/p0191-1.png"
+    },
+    {
+      "n": 25,
+      "title": "Chapter XXIV",
+      "file": "chapters/25.json",
+      "firstSeq": 199,
+      "lastSeq": 200,
+      "pageCount": 2,
+      "plate": "img/p0199-1.png"
+    },
+    {
+      "n": 26,
+      "title": "Chapter XXV",
+      "file": "chapters/26.json",
+      "firstSeq": 201,
+      "lastSeq": 208,
+      "pageCount": 8,
+      "plate": "img/p0201-1.png"
+    },
+    {
+      "n": 27,
+      "title": "Chapter XXVI",
+      "file": "chapters/27.json",
+      "firstSeq": 209,
+      "lastSeq": 217,
+      "pageCount": 9,
+      "plate": "img/p0209-1.png"
+    },
+    {
+      "n": 28,
+      "title": "Chapter XXVII",
+      "file": "chapters/28.json",
+      "firstSeq": 218,
+      "lastSeq": 221,
+      "pageCount": 4,
+      "plate": "img/p0218-1.png"
+    },
+    {
+      "n": 29,
+      "title": "Chapter XXVIII",
+      "file": "chapters/29.json",
+      "firstSeq": 222,
+      "lastSeq": 226,
+      "pageCount": 5,
+      "plate": "img/p0222-1.png"
+    },
+    {
+      "n": 30,
+      "title": "Chapter XXIX",
+      "file": "chapters/30.json",
+      "firstSeq": 227,
+      "lastSeq": 235,
+      "pageCount": 9,
+      "plate": "img/p0227-1.png"
+    },
+    {
+      "n": 31,
+      "title": "Chapter XXX",
+      "file": "chapters/31.json",
+      "firstSeq": 236,
+      "lastSeq": 245,
+      "pageCount": 10,
+      "plate": "img/p0236-1.png"
+    },
+    {
+      "n": 32,
+      "title": "Chapter XXXI",
+      "file": "chapters/32.json",
+      "firstSeq": 246,
+      "lastSeq": 256,
+      "pageCount": 11,
+      "plate": "img/p0246-1.png"
+    },
+    {
+      "n": 33,
+      "title": "Chapter XXXII",
+      "file": "chapters/33.json",
+      "firstSeq": 257,
+      "lastSeq": 261,
+      "pageCount": 5,
+      "plate": "img/p0257-1.png"
+    },
+    {
+      "n": 34,
+      "title": "Chapter XXXIII",
+      "file": "chapters/34.json",
+      "firstSeq": 262,
+      "lastSeq": 273,
+      "pageCount": 12,
+      "plate": "img/p0262-1.png"
+    },
+    {
+      "n": 35,
+      "title": "Chapter XXXIV",
+      "file": "chapters/35.json",
+      "firstSeq": 274,
+      "lastSeq": 277,
+      "pageCount": 4,
+      "plate": "img/p0274-1.png"
+    },
+    {
+      "n": 36,
+      "title": "Chapter XXXV",
+      "file": "chapters/36.json",
+      "firstSeq": 278,
+      "lastSeq": 286,
+      "pageCount": 9,
+      "plate": "img/p0278-1.png"
+    },
+    {
+      "n": 37,
+      "title": "Advertisements",
+      "file": "chapters/37.json",
+      "firstSeq": 287,
+      "lastSeq": 290,
+      "pageCount": 4,
+      "plate": null
+    },
+    {
+      "n": 38,
+      "title": "End matter",
+      "file": "chapters/38.json",
+      "firstSeq": 291,
+      "lastSeq": 300,
+      "pageCount": 10,
+      "plate": "img/p0300-1.png"
+    }
+  ],
+  "narration": null,
+  "music": {
+    "url": "audio/porch-swing-days.mp3",
+    "title": "Porch Swing Days",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Porch_Swing_Days_-_slower_(ISRC_USUAN1100715).mp3",
+    "loop": true,
+    "duckVolume": 0.18
+  },
+  "credits": "credits.json",
+  "pipeline": "1"
+}

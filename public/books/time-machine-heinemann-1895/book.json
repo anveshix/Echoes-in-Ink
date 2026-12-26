@@ -1,0 +1,204 @@
+{
+  "id": "time-machine-heinemann-1895",
+  "title": "The Time Machine",
+  "author": "H. G. Wells",
+  "illustrator": "",
+  "lang": "en",
+  "year": "1895",
+  "edition": {
+    "label": "William Heinemann, London, 1895 (Wikisource scan)",
+    "scan": "The Time Machine (H. G. Wells, William Heinemann, 1895).djvu",
+    "scanUrl": "https://commons.wikimedia.org/wiki/File:The_Time_Machine_(H._G._Wells,_William_Heinemann,_1895).djvu",
+    "pages": 182
+  },
+  "pagination": "original",
+  "textSha256": "546169bb004793cf306183d545ae734e4b315b3d75c005557f67c33ff0a36baa",
+  "charCount": 232267,
+  "wordCount": 40399,
+  "chapters": [
+    {
+      "n": 0,
+      "title": "Front matter",
+      "file": "chapters/00.json",
+      "firstSeq": 1,
+      "lastSeq": 12,
+      "pageCount": 12,
+      "plate": "img/p0001-1.jpg"
+    },
+    {
+      "n": 1,
+      "title": "Chapter 1",
+      "file": "chapters/01.json",
+      "firstSeq": 13,
+      "lastSeq": 21,
+      "pageCount": 9,
+      "plate": null
+    },
+    {
+      "n": 2,
+      "title": "Chapter 2",
+      "file": "chapters/02.json",
+      "firstSeq": 22,
+      "lastSeq": 28,
+      "pageCount": 7,
+      "plate": null
+    },
+    {
+      "n": 3,
+      "title": "Chapter 3",
+      "file": "chapters/03.json",
+      "firstSeq": 29,
+      "lastSeq": 38,
+      "pageCount": 10,
+      "plate": null
+    },
+    {
+      "n": 4,
+      "title": "Chapter 4",
+      "file": "chapters/04.json",
+      "firstSeq": 39,
+      "lastSeq": 48,
+      "pageCount": 10,
+      "plate": null
+    },
+    {
+      "n": 5,
+      "title": "Chapter 5",
+      "file": "chapters/05.json",
+      "firstSeq": 49,
+      "lastSeq": 56,
+      "pageCount": 8,
+      "plate": null
+    },
+    {
+      "n": 6,
+      "title": "Chapter 6",
+      "file": "chapters/06.json",
+      "firstSeq": 57,
+      "lastSeq": 67,
+      "pageCount": 11,
+      "plate": null
+    },
+    {
+      "n": 7,
+      "title": "Chapter 7",
+      "file": "chapters/07.json",
+      "firstSeq": 68,
+      "lastSeq": 78,
+      "pageCount": 11,
+      "plate": null
+    },
+    {
+      "n": 8,
+      "title": "Chapter 8",
+      "file": "chapters/08.json",
+      "firstSeq": 79,
+      "lastSeq": 97,
+      "pageCount": 19,
+      "plate": null
+    },
+    {
+      "n": 9,
+      "title": "Chapter 9",
+      "file": "chapters/09.json",
+      "firstSeq": 98,
+      "lastSeq": 107,
+      "pageCount": 10,
+      "plate": null
+    },
+    {
+      "n": 10,
+      "title": "Chapter 10",
+      "file": "chapters/10.json",
+      "firstSeq": 108,
+      "lastSeq": 118,
+      "pageCount": 11,
+      "plate": null
+    },
+    {
+      "n": 11,
+      "title": "Chapter 11",
+      "file": "chapters/11.json",
+      "firstSeq": 119,
+      "lastSeq": 129,
+      "pageCount": 11,
+      "plate": null
+    },
+    {
+      "n": 12,
+      "title": "Chapter 12",
+      "file": "chapters/12.json",
+      "firstSeq": 130,
+      "lastSeq": 140,
+      "pageCount": 11,
+      "plate": null
+    },
+    {
+      "n": 13,
+      "title": "Chapter 13",
+      "file": "chapters/13.json",
+      "firstSeq": 141,
+      "lastSeq": 145,
+      "pageCount": 5,
+      "plate": null
+    },
+    {
+      "n": 14,
+      "title": "Chapter 14",
+      "file": "chapters/14.json",
+      "firstSeq": 146,
+      "lastSeq": 153,
+      "pageCount": 8,
+      "plate": null
+    },
+    {
+      "n": 15,
+      "title": "Chapter 15",
+      "file": "chapters/15.json",
+      "firstSeq": 154,
+      "lastSeq": 156,
+      "pageCount": 3,
+      "plate": null
+    },
+    {
+      "n": 16,
+      "title": "Chapter 16",
+      "file": "chapters/16.json",
+      "firstSeq": 157,
+      "lastSeq": 164,
+      "pageCount": 8,
+      "plate": null
+    },
+    {
+      "n": 17,
+      "title": "Advertisements",
+      "file": "chapters/17.json",
+      "firstSeq": 165,
+      "lastSeq": 180,
+      "pageCount": 16,
+      "plate": null
+    },
+    {
+      "n": 18,
+      "title": "End matter",
+      "file": "chapters/18.json",
+      "firstSeq": 181,
+      "lastSeq": 182,
+      "pageCount": 2,
+      "plate": "img/p0182-1.jpg"
+    }
+  ],
+  "narration": null,
+  "music": {
+    "url": "audio/dreamer.mp3",
+    "title": "Dreamer",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dreamer_(ISRC_USUAN1600043).mp3",
+    "loop": true,
+    "duckVolume": 0.18
+  },
+  "credits": "credits.json",
+  "pipeline": "1"
+}

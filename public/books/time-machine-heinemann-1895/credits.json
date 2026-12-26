@@ -1,0 +1,39 @@
+{
+  "book": "time-machine-heinemann-1895",
+  "text": {
+    "source": "https://en.wikisource.org/wiki/The_Time_Machine_(Heinemann_text)",
+    "scan": "The Time Machine (H. G. Wells, William Heinemann, 1895).djvu",
+    "license": "Public domain (text); Wikisource transcription",
+    "basis": {
+      "india": "H. G. Wells died 1946: public domain in India since 2007 (author death + 60 years)",
+      "us": "Published 1895, before 1931: public domain in the US",
+      "images": "Pictures from the scan are public domain; pictures added by hand carry their own credit"
+    }
+  },
+  "files": [
+    {
+      "path": "img/p0001-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Time_Machine_(Heinemann_text)_-_front_cover.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Author Herbert George Wells\n\nPublisher William Heinemann",
+      "basis": "Pictures from the scan are public domain; pictures added by hand carry their own credit"
+    },
+    {
+      "path": "img/p0182-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Time_Machine_(Heinemann_text)_-_back_cover.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "Author Herbert George Wells\n\nPublisher William Heinemann",
+      "basis": "Pictures from the scan are public domain; pictures added by hand carry their own credit"
+    },
+    {
+      "path": "audio/dreamer.mp3",
+      "source": "https://commons.wikimedia.org/wiki/File:Dreamer_(ISRC_USUAN1600043).mp3",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "author": "Kevin MacLeod (incompetech.com)",
+      "basis": "Music bed \"Dreamer\", licensed CC BY 3.0 via Wikimedia Commons"
+    }
+  ]
+}

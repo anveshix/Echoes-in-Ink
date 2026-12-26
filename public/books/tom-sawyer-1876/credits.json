@@ -1,0 +1,1343 @@
+{
+  "book": "tom-sawyer-1876",
+  "text": {
+    "source": "https://en.wikisource.org/wiki/The_Adventures_of_Tom_Sawyer",
+    "scan": "The Adventures of Tom Sawyer.djvu",
+    "license": "Public domain (text); Wikisource transcription",
+    "basis": {
+      "india": "Mark Twain died 1910 and True W. Williams died 1897: public domain in India (author death + 60 years)",
+      "us": "Published 1876, before 1931: public domain in the US",
+      "images": "True W. Williams's original illustrations: public domain"
+    }
+  },
+  "files": [
+    {
+      "path": "img/p0001-1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Tom_Sawyer_-_bookcover_(cropped).jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams (1839-1897)",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0014-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventure_of_Tom_Sawyer-pg014.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0027-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventure_of_Tom_Sawyer-pg027.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0028-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventure_of_Tom_Sawyer-pg028.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0029-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventure_of_Tom_Sawyer-pg029.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0033-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventure_of_Tom_Sawyer-pg033.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0035-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventure_of_Tom_Sawyer-pg035.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0036-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventure_of_Tom_Sawyer-pg036.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0038-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg038.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0040-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg040.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0041-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg041.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0042-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg042.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0043-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg043.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0044-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg044.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0045-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg045.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0046-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg046.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0048-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg048.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0049-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg049a.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0049-2.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg049b.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0050-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg050.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0051-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg051.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0052-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg052.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0054-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg054.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0055-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg055.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0057-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg057.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0061-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg061.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0062-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg062.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0063-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg063b.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0063-2.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg063a.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0064-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg064.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0065-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg065.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0067-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg067.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0068-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg068.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0069-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg069.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0070-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg070.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0073-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg073.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0074-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg074.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0077-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg077.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0079-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg079.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0080-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg080.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0081-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg081.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0082-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg082.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0087-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg087.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0088-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg088.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0089-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg089.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0091-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg091.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0093-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg093.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0094-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg094.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0095-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg095.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0096-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg096.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0098-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg098.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0101-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg101.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0102-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg102.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0103-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg103.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0105-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg105.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0108-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg108.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0110-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg110.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0111-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg111.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0112-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg112.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0113-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg113.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0116-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg116.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0117-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg117.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0118-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg118.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0120-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg120.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0122-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg122.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0123-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg123.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0127-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg127.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0128-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg128.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0131-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg131.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0133-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg133.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0134-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg134.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0135-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg135.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0137-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg137.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0138-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg138.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0140-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg140.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0143-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg143.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0144-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg144.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0145-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg145.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0149-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg149.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0151-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg151.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0153-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg153.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0154-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg154.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0157-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg157.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0158-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg158.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0160-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg160.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0162-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg162.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0164-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg164.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0165-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg165.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0166-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg166.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0167-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg167.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0168-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg168.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0170-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg170.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0171-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg171.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0173-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg173.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0175-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg175.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0176-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg176.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0177-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg177.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0178-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg178.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0180-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg180.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0183-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg183.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0184-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg184.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0185-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg185.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0186-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg186.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0187-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg187.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0188-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg188.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0190-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg190.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0191-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg191.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0194-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg194.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0196-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg196.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0198-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg198.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0199-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg199.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0200-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg200.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0201-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg201.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0202-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg202.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0204-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg204.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0205-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg205.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0208-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg208.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0209-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg209.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0210-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg210.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0215-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg215.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0217-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg217.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0218-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg218.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0219-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg219.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0221-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg221.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0222-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg222.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0223-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg223.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0224-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg224.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0226-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg226.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0227-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg227.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0230-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg230.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0231-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg231.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0234-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg234.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0235-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg235.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0236-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg236.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0237-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg237.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0239-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg239.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0242-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg242.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0243-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg243.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0244-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg244.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0245-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg245.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0246-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg246.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0247-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg247.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0248-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg248.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0250-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg250.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0252-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg252.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0255-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg255.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0257-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg257.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0258-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg258.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0259-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg259.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0261-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg261.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0262-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg262.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0263-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg263.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0264-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg264.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0265-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg265.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0267-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg267.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0271-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg271.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0273-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg273.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0274-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg274.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0276-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg276.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0277-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg277.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0278-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg278.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0281-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg281.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0283-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg283.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0284-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-pg284.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "img/p0300-1.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Adventures_of_Tom_Sawyer-back_cover.png",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "author": "True Williams, Mark Twain",
+      "basis": "True W. Williams's original illustrations: public domain"
+    },
+    {
+      "path": "audio/porch-swing-days.mp3",
+      "source": "https://commons.wikimedia.org/wiki/File:Porch_Swing_Days_-_slower_(ISRC_USUAN1100715).mp3",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "author": "Kevin MacLeod (incompetech.com)",
+      "basis": "Music bed \"Porch Swing Days\", licensed CC BY 3.0 via Wikimedia Commons"
+    }
+  ]
+}

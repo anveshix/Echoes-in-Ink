@@ -1,0 +1,29 @@
+{
+  "chapter": 18,
+  "title": "End matter",
+  "pages": [
+    {
+      "seq": 181,
+      "printed": "",
+      "kind": "blank",
+      "quality": 0,
+      "text": "",
+      "images": []
+    },
+    {
+      "seq": 182,
+      "printed": "Cvr",
+      "kind": "plate",
+      "quality": 4,
+      "text": "",
+      "images": [
+        {
+          "src": "img/p0182-1.jpg",
+          "alt": "Illustration on page Cvr",
+          "caption": "",
+          "credit": "img/p0182-1.jpg"
+        }
+      ]
+    }
+  ]
+}
