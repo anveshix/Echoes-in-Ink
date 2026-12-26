@@ -16,7 +16,8 @@
     "test:books": "node --test --experimental-test-coverage --test-coverage-include='tools/book-pipeline/lib/**' --test-coverage-lines=80 --test-coverage-branches=80 tools/book-pipeline/tests/*.test.mjs",
     "books:build": "node tools/book-pipeline/cli.mjs build",
     "books:verify": "node tools/book-pipeline/cli.mjs verify",
-    "media:check": "node tools/media-check/cli.mjs src/data/presets.ts server/lib/jsonExtractor.ts public/assets/books/*.json"
+    "media:check": "node tools/media-check/cli.mjs src/data/presets.ts server/lib/jsonExtractor.ts public/assets/books/*.json",
+    "notices": "node tools/third-party/notices.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

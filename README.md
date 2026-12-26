@@ -70,3 +70,9 @@ library only and never sends book text through an AI model.
   asks Commons that every linked file exists and is public domain, CC0 or CC BY.
 - Kevin MacLeod's CC BY 3.0 music is credited on screen next to the music button, with a link
   to the licence.
+- The home page's **Credits** button lists every outside source (`src/data/credits.ts`).
+  Bundled package licences are in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) (`npm run notices`).
+- Pictures must be public domain in India as well as the US: an artist who died less than 60
+  years ago is not, whatever Commons says about the US.
+- The optional Gemini server mode (`/api/generate-storybook`) falls under Google's Gemini API
+  terms, which do not allow apps for users under 18. The static website does not use it.

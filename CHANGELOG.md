@@ -1,5 +1,26 @@
 # Changelog (परिवर्तन सूची)
 
+## v1.3.0 — whole-app licence audit (Dec 26, 2026)
+
+### Changed
+- The Time Machine: three 1950 illustrations by Virgil Finlay and Norman Saunders, which are not
+  public domain in India, are replaced by three original drawings for Echoes in Ink.
+- Siddhartha: the three CC BY-SA photos now name their photographers, and the pictures made for
+  this app say so instead of pointing to Hesse's 1922 book.
+- Hugh Thomson's plates are labelled public domain (he died in 1920), not "public domain (US)".
+- The reader shows a picture's author and licence under it when its licence asks for that.
+- The P&P reader no longer labels every picture as Hugh Thomson's.
+
+### Added
+- Credits (श्रेय) screen on the home page; `src/data/credits.ts` is its single list.
+- NOTICE lists every outside source, including ideas taken from other claude.ai artifacts.
+- THIRD_PARTY_LICENSES.md with the licence texts of the bundled packages (`npm run notices`).
+- The media licence check also reads Commons source pages and reports each file's author.
+
+### Versions
+- v1.1.0 = Alice finish (merge b48e7c5), v1.2.0 = licence clean-up (merge 24521c0). Git tags
+  could not be pushed from the build session; add them with `git tag` when convenient.
+
 ## Unreleased — licence/media-cleanup branch (Dec 26, 2026)
 
 ### Changed

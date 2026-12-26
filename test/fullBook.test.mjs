@@ -353,7 +353,12 @@ test("The Time Machine full JSON exists with all 17 chapters unabridged and loca
     assert.ok(ch.illustration?.url?.startsWith("./books/time-machine-1895/img/"));
     const diskPath = path.resolve("public", ch.illustration.url.replace(/^\.\//, ""));
     assert.equal(fs.existsSync(diskPath), true, `Missing local plate file: ${diskPath}`);
-    assert.ok(ch.illustration?.sourceUrl?.includes("commons.wikimedia.org/wiki/File:"));
+    // Dec 26: our own drawings (no outside source) replaced the 1950 Finlay and Saunders plates.
+    if (/^Original drawing for Echoes in Ink/.test(ch.illustration.attribution || "")) {
+      assert.equal(ch.illustration.sourceUrl, undefined);
+    } else {
+      assert.ok(ch.illustration?.sourceUrl?.includes("commons.wikimedia.org/wiki/File:"));
+    }
     uniquePlatePaths.add(ch.illustration.url);
     for (const p of ch.pages) {
       assert.ok(p.paragraphs.length >= 1 && p.paragraphs.length <= 5);

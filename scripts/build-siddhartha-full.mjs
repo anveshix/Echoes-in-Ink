@@ -16,12 +16,11 @@ const CHAPTER_SPECS = [
     title: "THE SON OF THE BRAHMAN",
     plate: {
       url: "./books/siddhartha-1922/img/01-brahmin-son.jpg",
-      sourceUrl: "https://www.gutenberg.org/ebooks/2500",
       label: "CH. I",
       title: "Fine-Press Folio · The Son of the Brahman by the River",
       alt: "Archival pen-and-ink and watercolour folio plate of young Siddhartha and his friend Govinda beside the sacred river beneath a spreading banyan tree at dawn.",
       attribution:
-        "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Public-Domain Text (PG #2500)",
+        "Illustration made for Echoes in Ink (not from the 1922 book)",
       blendMode: "normal",
     },
   },
@@ -31,12 +30,11 @@ const CHAPTER_SPECS = [
     title: "WITH THE SAMANAS",
     plate: {
       url: "./books/siddhartha-1922/img/02-samanas-forest.jpg",
-      sourceUrl: "https://www.gutenberg.org/ebooks/2500",
       label: "CH. II",
       title: "Fine-Press Folio · Wandering with the Samanas",
       alt: "Archival pen-and-ink and watercolour folio plate of ascetic Samana wanderers passing along a sunlit Indian forest path with earthen alms bowls.",
       attribution:
-        "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Public-Domain Text (PG #2500)",
+        "Illustration made for Echoes in Ink (not from the 1922 book)",
       blendMode: "normal",
     },
   },
@@ -52,7 +50,7 @@ const CHAPTER_SPECS = [
       title: "Archival Plate · Gotama Teaching in the Grove",
       alt: "Historical painting of Gautama Buddha teaching serenely beneath a flowering tree surrounded by attentive monks and deer in a peaceful grove.",
       attribution:
-        "Wikimedia Commons · CC BY-SA 3.0 · Gautama Buddha Delivering His First Sermon (Sarnath)",
+        "Gautama Buddha delivering his first sermon — photo by Aliva Sahoo · CC BY-SA 3.0 · Wikimedia Commons",
       blendMode: "normal",
     },
   },
@@ -78,12 +76,11 @@ const CHAPTER_SPECS = [
     title: "KAMALA",
     plate: {
       url: "./books/siddhartha-1922/img/05-kamala-garden.jpg",
-      sourceUrl: "https://www.gutenberg.org/ebooks/2500",
       label: "CH. V",
       title: "Fine-Press Folio · Kamala’s Pleasure Grove",
       alt: "Archival pen-and-ink and watercolour folio plate of Kamala’s serene walled lotus garden with arched pavilion, flowering trees, and stone steps.",
       attribution:
-        "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Public-Domain Text (PG #2500)",
+        "Illustration made for Echoes in Ink (not from the 1922 book)",
       blendMode: "normal",
     },
   },
@@ -109,12 +106,11 @@ const CHAPTER_SPECS = [
     title: "SANSARA",
     plate: {
       url: "./books/siddhartha-1922/img/07-samsara-songbird.jpg",
-      sourceUrl: "https://www.gutenberg.org/ebooks/2500",
       label: "CH. VII",
       title: "Fine-Press Folio · The Golden Cage & Sansara",
       alt: "Archival pen-and-ink and watercolour folio plate of a gilded birdcage beside an ornate merchant courtyard, dice, and falling autumn mango leaves.",
       attribution:
-        "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Public-Domain Text (PG #2500)",
+        "Illustration made for Echoes in Ink (not from the 1922 book)",
       blendMode: "normal",
     },
   },
@@ -140,12 +136,11 @@ const CHAPTER_SPECS = [
     title: "THE FERRYMAN",
     plate: {
       url: "./books/siddhartha-1922/img/09-ferryman-river.jpg",
-      sourceUrl: "https://www.gutenberg.org/ebooks/2500",
       label: "CH. IX",
       title: "Fine-Press Folio · Vasudeva’s Wooden Ferry",
       alt: "Archival pen-and-ink and watercolour folio plate of Vasudeva and Siddhartha poling a weathered wooden ferryboat across a wide golden Indian river.",
       attribution:
-        "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Public-Domain Text (PG #2500)",
+        "Illustration made for Echoes in Ink (not from the 1922 book)",
       blendMode: "normal",
     },
   },
@@ -171,12 +166,11 @@ const CHAPTER_SPECS = [
     title: "OM",
     plate: {
       url: "./books/siddhartha-1922/img/11-om-river.jpg",
-      sourceUrl: "https://www.gutenberg.org/ebooks/2500",
       label: "CH. XI",
       title: "Fine-Press Folio · Listening to the River’s Om",
       alt: "Archival pen-and-ink and watercolour folio plate of two elders seated serenely beside luminous flowing river ripples reflecting sky, lotus, and timeless stillness.",
       attribution:
-        "Echoes in Ink Fine-Press Edition · Paired with Hermann Hesse’s 1922 Public-Domain Text (PG #2500)",
+        "Illustration made for Echoes in Ink (not from the 1922 book)",
       blendMode: "normal",
     },
   },

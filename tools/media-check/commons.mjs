@@ -7,6 +7,9 @@ export function commonsFilesIn(text) {
   const out = new Set();
   const re = /https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^"'\s/)?#]+)/g;
   for (const m of text.matchAll(re)) out.add(decodeURIComponent(m[1]));
+  // A file page named as a picture's or a track's source (sourceUrl).
+  const page = /https:\/\/commons\.wikimedia\.org\/wiki\/File:([^"'\s?#]+)/g;
+  for (const m of text.matchAll(page)) out.add(decodeURIComponent(m[1]));
   return [...out].sort();
 }
 
@@ -15,9 +18,20 @@ export function judgeLicence(shortName) {
   const s = (shortName || "").trim();
   if (!s) return "no licence on the file page";
   if (/\b(NC|ND)\b|non-?commercial|no-?deriv/i.test(s)) return `not allowed: ${s}`;
-  if (/^public domain|^PD\b|^PDM|^CC0|^CC BY(?!-SA)\b/i.test(s)) return "ok";
-  if (/^CC BY-SA/i.test(s)) return `share-alike, needs review: ${s}`;
+  // CC BY-SA: fine to show unchanged with the author's name and licence (share-alike binds edits).
+  if (/^public domain|^PD\b|^PDM|^CC0|^CC BY\b/i.test(s)) return "ok";
   return `unknown licence: ${s}`;
+}
+
+/** Commons gives the author as HTML; keep the plain words. */
+export function plainArtist(html) {
+  return (html || "")
+    .replace(/<[^>]*>/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 /** Ask the Commons API about files, 40 at a time. fetchImpl is injected for tests. */
@@ -38,7 +52,7 @@ export async function checkCommonsFiles(files, fetchImpl = fetch) {
       if (page.missing !== undefined || !page.imageinfo) { results.push({ file: name, verdict: "missing on Commons" }); continue; }
       const meta = page.imageinfo[0].extmetadata || {};
       const lic = meta.LicenseShortName?.value || "";
-      results.push({ file: name, licence: lic, verdict: judgeLicence(lic) });
+      results.push({ file: name, licence: lic, artist: plainArtist(meta.Artist?.value), verdict: judgeLicence(lic) });
     }
   }
   return results.sort((a, b) => a.file.localeCompare(b.file));

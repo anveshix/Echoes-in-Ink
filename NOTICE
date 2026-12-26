@@ -1,19 +1,42 @@
 Echoes in Ink (Story-Tler) — NOTICE (सूचना)
 Copyright © 2026 PP Developers · Paras Pranav, for the Proprietor's own work (see LICENSE).
+The same credits are shown in the app under Credits (श्रेय).
 
-This product includes software from Google AI Studio's "audio-storybooks" starter app
-(Google LLC), licensed under the Apache License, Version 2.0. A copy of that licence is in
-LICENSES/Apache-2.0.txt. The starter app's code has been modified by the Proprietor. Google's
-demo pictures, recordings and music that the starter app loaded from Google's servers are
-not used by this product.
+Code
+  - This product includes software from Google AI Studio's "audio-storybooks" starter app
+    (Google LLC), licensed under the Apache License, Version 2.0 (LICENSES/Apache-2.0.txt).
+    The Proprietor has modified it. Google's demo pictures, recordings and music are not used.
+  - React, React DOM and Scheduler (Meta Platforms, Inc. and affiliates) and Tailwind CSS are
+    bundled under the MIT License; their licence texts are in THIRD_PARTY_LICENSES.md.
+  - The Add book catalogue searches the Gutendex API (Gareth Johnson and contributors, MIT).
+    No Gutendex code is copied.
 
-Public-domain books and illustrations (सार्वजनिक डोमेन)
-  - Book texts come from Wikisource and Project Gutenberg editions that are in the public
-    domain. Project Gutenberg's name and licence text are removed, as its licence allows.
-  - Illustrations by John Tenniel (1865-66), Hugh Thomson (1894), Sidney Paget (1901),
-    True Williams (1876) and the 1895 Heinemann edition of The Time Machine are in the
-    public domain. They come from Wikimedia Commons; each book's credits.json lists the
-    source page of every file.
+Ideas credited (no code or text copied, no licence stated by their authors)
+  - The Flock cover grew from Paras Pranav's own "Fly Your Imagination in Flock" skill, whose
+    engine was first learned from a "Swarm" HTML-in-Canvas artifact on claude.ai (author not named).
+  - The home bookshelf layout follows the idea of a "My Bookshelf" artifact on claude.ai
+    (author not named).
+  - An earlier stir-the-page cover followed a "Stir" artifact on claude.ai (author not named).
+    That cover has been removed; only its top-bar style names remain.
+
+Books and pictures (सार्वजनिक डोमेन)
+  - Book texts come from public-domain editions on Project Gutenberg and Wikisource. Project
+    Gutenberg's name and licence text are removed, as its licence allows.
+  - Public-domain illustrations by John Tenniel (1865-66), Hugh Thomson (1894), Sidney Paget
+    (1901), True Williams (1876) and the 1895 Heinemann and Henry Holt editions of
+    The Time Machine; paintings and prints by Thomas Daniell, William Daniell and Marianne North;
+    CC0 and public-domain works from the Rijksmuseum, the Yale Center for British Art, the Art
+    Institute of Chicago, Ajanta and Sarnath. All from Wikimedia Commons; each book's data lists
+    the source page of every picture.
+  - Photos under Creative Commons Attribution-ShareAlike, shown unchanged with credit:
+    "Gautama Buddha delivering his first sermon" by Aliva Sahoo (CC BY-SA 3.0);
+    "Buddha in Sarnath Museum" by พระมหาเทวประภาส วชิรญาณเมธี (CC BY-SA 3.0);
+    "Sacred lotus (Nelumbo nucifera)" by Peripitus (CC BY-SA 4.0).
+  - Three Time Machine drawings (Morlock in the Ruins, Well of the Underworld, Escape Through
+    Time) are original drawings for Echoes in Ink, © PP Creations - Paras Pranav. They replace
+    1950 illustrations by Virgil Finlay and Norman Saunders, which are not public domain in India.
+  - Siddhartha pictures marked "Illustration made for Echoes in Ink" were made for this app and
+    are not from the 1922 book.
 
 Music (संगीत)
   - "Fairytale Waltz", "Dreamer", "Porch Swing Days (slower)", "Meditation Impromptu 01" and

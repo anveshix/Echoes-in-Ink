@@ -7,7 +7,8 @@ const files = [...new Set(process.argv.slice(2).flatMap((p) => commonsFilesIn(fs
 const results = await checkCommonsFiles(files);
 let bad = 0;
 for (const r of results) {
-  console.log(`${r.verdict === "ok" ? "ok  " : "FAIL"} ${r.file}${r.licence ? ` (${r.licence})` : ""}${r.verdict === "ok" ? "" : ` - ${r.verdict}`}`);
+  const by = r.artist ? ` by ${r.artist.slice(0, 80)}` : "";
+  console.log(`${r.verdict === "ok" ? "ok  " : "FAIL"} ${r.file}${r.licence ? ` (${r.licence})` : ""}${by}${r.verdict === "ok" ? "" : ` - ${r.verdict}`}`);
   if (r.verdict !== "ok") bad++;
 }
 console.log(`${results.length} Commons files checked, ${bad} problems`);
