@@ -44,7 +44,21 @@
       "plate": "img/p0132-1.jpg"
     }
   ],
-  "narration": null,
+  "narration": {
+    "kind": "librivox",
+    "reader": "Mark F. Smith",
+    "project": "https://librivox.org/the-prophet-by-kahlil-gibran/",
+    "licence": "LibriVox recordings are in the public domain (version 1, solo reading)",
+    "recordings": {
+      "01": "https://archive.org/download/prophet1_1901_librivox/prophet1_01_gibran_64kb.mp3",
+      "02": "https://archive.org/download/prophet1_1901_librivox/prophet1_02_gibran_64kb.mp3",
+      "03": "https://archive.org/download/prophet1_1901_librivox/prophet1_03_gibran_64kb.mp3",
+      "04": "https://archive.org/download/prophet1_1901_librivox/prophet1_04_gibran_64kb.mp3",
+      "05": "https://archive.org/download/prophet1_1901_librivox/prophet1_05_gibran_64kb.mp3",
+      "06": "https://archive.org/download/prophet1_1901_librivox/prophet1_06_gibran_64kb.mp3",
+      "07": "https://archive.org/download/prophet1_1901_librivox/prophet1_07_gibran_64kb.mp3"
+    }
+  },
   "music": {
     "url": "audio/meditation-impromptu-01.mp3",
     "title": "Meditation Impromptu 01",
