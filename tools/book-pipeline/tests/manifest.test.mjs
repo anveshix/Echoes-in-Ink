@@ -206,3 +206,18 @@ test("verifyBook: duplicate and out-of-range pages, uncredited image, book with 
   assert.equal(empty.stats.words, 0);
   assert.match(coverageReport({ title: "T", textSha256: "s" }, { errors: ["e1"], warnings: [], stats: empty.stats }), /FAIL[\s\S]*- e1/);
 });
+
+// Unit 4c (Dec 26): the check must fail when an illustration listed on a page was never
+// downloaded, so a half-finished image run can't pass as complete.
+test("verifyBook fails when a page's illustration file is missing from the folder", () => {
+  const out = build();
+  const files = [...Object.keys(out.chapterFiles), "book.json", "credits.json", "img/p0002-1.png"].map((p) => ({
+    path: p,
+    bytes: 1000,
+  }));
+  const { errors } = verifyBook({ book: out.book, chapters: Object.values(out.chapterFiles), credits: out.credits, files });
+  assert.deepEqual(errors, ["page 4 image img/p0004-1.jpg is not in the book folder (download unfinished)"]);
+  // without a file list (unit tests of other checks) the image-file check is skipped
+  const skipped = verifyBook({ book: out.book, chapters: Object.values(out.chapterFiles), credits: out.credits });
+  assert.deepEqual(skipped.errors, []);
+});

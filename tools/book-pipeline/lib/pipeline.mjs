@@ -43,10 +43,15 @@ export function runVerify(dir, { writeReport = false } = {}) {
 const sleep = (ms) => (ms ? new Promise((r) => setTimeout(r, ms)) : Promise.resolve());
 
 /** GET with polite pacing and back-off on 429/503 (upload.wikimedia.org rate-limits bursts). */
-export async function politeGet(fetchImpl, url, { tries = 6, baseMs = 3000, delayMs = 1000 } = {}) {
+export async function politeGet(fetchImpl, url, { tries = 6, baseMs = 3000, delayMs = 1000, timeoutMs = 60000 } = {}) {
   for (let attempt = 1; ; attempt++) {
-    const res = await fetchImpl(url, { headers: { "User-Agent": "book-pipeline/1.0 (static site build)" } });
-    if ((res.status === 429 || res.status === 503) && attempt < tries) {
+    let res;
+    try {
+      res = await fetchImpl(url, { headers: { "User-Agent": "book-pipeline/1.0 (static site build)" }, signal: AbortSignal.timeout(timeoutMs) });
+    } catch (err) {
+      res = { ok: false, status: 0, error: err };
+    }
+    if ((res.status === 429 || res.status === 503 || res.status === 0) && attempt < tries) {
       const after = Number(res.headers?.get?.("retry-after"));
       await sleep(Number.isFinite(after) && after > 0 ? after * 1000 : baseMs * 2 ** (attempt - 1));
       continue;
@@ -54,6 +59,19 @@ export async function politeGet(fetchImpl, url, { tries = 6, baseMs = 3000, dela
     await sleep(delayMs);
     return res;
   }
+}
+
+/** Credit entries from the previous credits.json for files the pipeline doesn't make, still on disk. */
+function handAddedCredits(outDir, pipelineFiles) {
+  let prev;
+  try {
+    prev = JSON.parse(fs.readFileSync(path.join(outDir, "credits.json"), "utf8"));
+  } catch {
+    return [];
+  }
+  return (prev.files || []).filter(
+    (f) => f?.path && !pipelineFiles.has(f.path) && !f.path.startsWith("img/") && fs.existsSync(path.join(outDir, f.path)),
+  );
 }
 
 export async function runBuild({ source, client, outDir, fetchImpl = globalThis.fetch, log = () => {}, download = {} }) {
@@ -76,8 +94,13 @@ export async function runBuild({ source, client, outDir, fetchImpl = globalThis.
 
   // Fresh JSON every run; keep already-downloaded images so a re-run resumes
   // (Wikimedia paces downloads; a run that stops early is continued by the next one).
+  // Unit 4d: also keep files added by hand (a music bed, say) that carry a credit entry.
   const keep = new Set(downloads.map((d) => d.path));
   fs.mkdirSync(outDir, { recursive: true });
+  for (const extra of handAddedCredits(outDir, keep)) {
+    keep.add(extra.path);
+    credits.files.push(extra);
+  }
   for (const f of readTree(outDir)) if (!keep.has(f)) fs.rmSync(path.join(outDir, f));
   writeJson(path.join(outDir, "book.json"), book);
   for (const [p, data] of Object.entries(chapterFiles)) writeJson(path.join(outDir, p), data);
@@ -88,10 +111,11 @@ export async function runBuild({ source, client, outDir, fetchImpl = globalThis.
     if (fs.existsSync(path.join(outDir, d.path))) continue;
     fetchedCount++;
     const res = await politeGet(fetchImpl, d.url, download);
-    if (!res.ok) throw new Error(`Image download failed (${res.status}): ${d.url}`);
+    if (!res.ok) throw new Error(`Image download failed (${res.status || res.error?.message}): ${d.url}`);
     const target = path.join(outDir, d.path);
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, Buffer.from(await res.arrayBuffer()));
+    if (fetchedCount % 10 === 0) log(`  ${fetchedCount} images downloaded`);
   }
 
   log(`Images: ${downloads.length} total, ${fetchedCount} downloaded this run`);
