@@ -57,6 +57,17 @@ Output lives in `public/books/<id>/`: `book.json`, `chapters/NN.json`, `img/`, `
 `credits.json` entry. The reader opens these from the Bookshelf. The pipeline uses Node's standard
 library only and never sends book text through an AI model.
 
+### Human narration (वाचन)
+
+A book whose source file has a `narration` block plays a LibriVox recording page by page. The
+**Book narration** workflow (push to a `books/**` branch) transcribes each chapter MP3 with
+`stable-ts` on CPU, matches the heard words to each page, and writes every page's start and end
+time. Pages the recording doesn't read, like the title page or a poem the reader left out, use the
+device voice. Run it locally with `pip install -r tools/book-pipeline/align/requirements.txt`, then
+`python3 tools/book-pipeline/align/transcribe.py --audio <mp3> --out tools/book-pipeline/cache/<id>/words-<rec>.json`
+and `node tools/book-pipeline/cli.mjs narrate <id>`. The audio streams from archive.org and is not
+stored in this repo. In the reader, **Listen (सुनें)** plays the open page and turns to the next one.
+
 ## Licence and credits (लाइसेंस और श्रेय)
 
 *Stage 6 of the Dec 26 licence clean-up.*
