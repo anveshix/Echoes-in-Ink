@@ -16,7 +16,12 @@
           "credit": "img/09-ferryman-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 32.18,
+        "end": 66.3,
+        "conf": 0.96
+      }
     },
     {
       "seq": 256,
@@ -32,7 +37,12 @@
           "credit": "img/09-ferryman-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 68.48,
+        "end": 125.4,
+        "conf": 0.98
+      }
     },
     {
       "seq": 257,
@@ -48,7 +58,12 @@
           "credit": "img/09b-river-boats-shore.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 125.98,
+        "end": 199.5,
+        "conf": 0.96
+      }
     },
     {
       "seq": 258,
@@ -64,7 +79,13 @@
           "credit": "img/09b-river-boats-shore.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 199.5,
+        "end": 246.48,
+        "conf": 0.34,
+        "fill": true
+      }
     },
     {
       "seq": 259,
@@ -80,7 +101,12 @@
           "credit": "img/09c-ferry-at-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 246.48,
+        "end": 291.56,
+        "conf": 0.99
+      }
     },
     {
       "seq": 260,
@@ -96,7 +122,12 @@
           "credit": "img/09c-ferry-at-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 293.06,
+        "end": 336.36,
+        "conf": 0.92
+      }
     },
     {
       "seq": 261,
@@ -112,7 +143,12 @@
           "credit": "img/09c-ferry-at-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 337.86,
+        "end": 390.56,
+        "conf": 0.95
+      }
     },
     {
       "seq": 262,
@@ -128,7 +164,12 @@
           "credit": "img/09c-ferry-at-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 391.82,
+        "end": 440.62,
+        "conf": 0.94
+      }
     },
     {
       "seq": 263,
@@ -144,7 +185,13 @@
           "credit": "img/09c-ferry-at-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 440.62,
+        "end": 471.6,
+        "conf": 0,
+        "fill": true
+      }
     },
     {
       "seq": 264,
@@ -160,7 +207,12 @@
           "credit": "img/09-ferryman-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 471.6,
+        "end": 533.98,
+        "conf": 0.91
+      }
     },
     {
       "seq": 265,
@@ -176,7 +228,12 @@
           "credit": "img/09-ferryman-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 535.4,
+        "end": 557.74,
+        "conf": 1
+      }
     },
     {
       "seq": 266,
@@ -192,7 +249,12 @@
           "credit": "img/09-ferryman-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 559.52,
+        "end": 601.88,
+        "conf": 0.98
+      }
     },
     {
       "seq": 267,
@@ -208,7 +270,12 @@
           "credit": "img/09b-river-boats-shore.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 603.54,
+        "end": 626.2,
+        "conf": 1
+      }
     },
     {
       "seq": 268,
@@ -224,7 +291,12 @@
           "credit": "img/09b-river-boats-shore.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 627.28,
+        "end": 678.88,
+        "conf": 0.94
+      }
     },
     {
       "seq": 269,
@@ -240,7 +312,12 @@
           "credit": "img/09b-river-boats-shore.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 680.18,
+        "end": 731.52,
+        "conf": 0.98
+      }
     },
     {
       "seq": 270,
@@ -256,7 +333,12 @@
           "credit": "img/09c-ferry-at-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 732.26,
+        "end": 769.4,
+        "conf": 0.96
+      }
     },
     {
       "seq": 271,
@@ -272,7 +354,12 @@
           "credit": "img/09c-ferry-at-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 771.12,
+        "end": 824.58,
+        "conf": 0.92
+      }
     },
     {
       "seq": 272,
@@ -288,7 +375,12 @@
           "credit": "img/09c-ferry-at-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 826.2,
+        "end": 890.06,
+        "conf": 0.95
+      }
     },
     {
       "seq": 273,
@@ -304,7 +396,12 @@
           "credit": "img/09-ferryman-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 891.56,
+        "end": 930.34,
+        "conf": 0.99
+      }
     },
     {
       "seq": 274,
@@ -320,7 +417,12 @@
           "credit": "img/09-ferryman-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 932.06,
+        "end": 983.18,
+        "conf": 1
+      }
     },
     {
       "seq": 275,
@@ -336,7 +438,12 @@
           "credit": "img/09-ferryman-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 984.34,
+        "end": 1032.46,
+        "conf": 0.85
+      }
     },
     {
       "seq": 276,
@@ -352,7 +459,13 @@
           "credit": "img/09b-river-boats-shore.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1032.46,
+        "end": 1101,
+        "conf": 0.42,
+        "fill": true
+      }
     },
     {
       "seq": 277,
@@ -368,7 +481,13 @@
           "credit": "img/09b-river-boats-shore.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1101,
+        "end": 1144.8,
+        "conf": 0.53,
+        "fill": true
+      }
     },
     {
       "seq": 278,
@@ -384,7 +503,12 @@
           "credit": "img/09b-river-boats-shore.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1144.8,
+        "end": 1188.3,
+        "conf": 0.99
+      }
     },
     {
       "seq": 279,
@@ -400,7 +524,12 @@
           "credit": "img/09c-ferry-at-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1189.06,
+        "end": 1216.76,
+        "conf": 1
+      }
     },
     {
       "seq": 280,
@@ -416,7 +545,12 @@
           "credit": "img/09c-ferry-at-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1218.72,
+        "end": 1272.18,
+        "conf": 0.98
+      }
     },
     {
       "seq": 281,
@@ -432,7 +566,12 @@
           "credit": "img/09c-ferry-at-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1273.42,
+        "end": 1303.44,
+        "conf": 0.99
+      }
     },
     {
       "seq": 282,
@@ -448,7 +587,12 @@
           "credit": "img/09-ferryman-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1305.2,
+        "end": 1357.66,
+        "conf": 0.99
+      }
     },
     {
       "seq": 283,
@@ -464,7 +608,12 @@
           "credit": "img/09-ferryman-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1358.44,
+        "end": 1387.14,
+        "conf": 1
+      }
     },
     {
       "seq": 284,
@@ -480,7 +629,12 @@
           "credit": "img/09-ferryman-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1389.04,
+        "end": 1447.28,
+        "conf": 0.97
+      }
     },
     {
       "seq": 285,
@@ -496,7 +650,12 @@
           "credit": "img/09b-river-boats-shore.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1448.9,
+        "end": 1478.62,
+        "conf": 1
+      }
     },
     {
       "seq": 286,
@@ -512,7 +671,12 @@
           "credit": "img/09b-river-boats-shore.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1480.14,
+        "end": 1519.02,
+        "conf": 0.98
+      }
     },
     {
       "seq": 287,
@@ -528,7 +692,12 @@
           "credit": "img/09b-river-boats-shore.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1521.02,
+        "end": 1576,
+        "conf": 0.98
+      }
     },
     {
       "seq": 288,
@@ -544,7 +713,12 @@
           "credit": "img/09c-ferry-at-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1577.08,
+        "end": 1635.26,
+        "conf": 0.98
+      }
     },
     {
       "seq": 289,
@@ -560,7 +734,12 @@
           "credit": "img/09c-ferry-at-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1636.74,
+        "end": 1697.5,
+        "conf": 0.94
+      }
     },
     {
       "seq": 290,
@@ -576,7 +755,12 @@
           "credit": "img/09c-ferry-at-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1698.8,
+        "end": 1757.22,
+        "conf": 0.99
+      }
     },
     {
       "seq": 291,
@@ -592,7 +776,12 @@
           "credit": "img/09-ferryman-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1758.72,
+        "end": 1812.84,
+        "conf": 0.94
+      }
     },
     {
       "seq": 292,
@@ -608,7 +797,12 @@
           "credit": "img/09-ferryman-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1814.54,
+        "end": 1835.2,
+        "conf": 1
+      }
     },
     {
       "seq": 293,
@@ -624,7 +818,12 @@
           "credit": "img/09-ferryman-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1836.9,
+        "end": 1890.36,
+        "conf": 0.98
+      }
     },
     {
       "seq": 294,
@@ -640,7 +839,12 @@
           "credit": "img/09b-river-boats-shore.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1892.26,
+        "end": 1914.3,
+        "conf": 1
+      }
     },
     {
       "seq": 295,
@@ -656,7 +860,12 @@
           "credit": "img/09b-river-boats-shore.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1915.74,
+        "end": 1966.44,
+        "conf": 0.99
+      }
     },
     {
       "seq": 296,
@@ -672,7 +881,12 @@
           "credit": "img/09c-ferry-at-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 1967.8,
+        "end": 2019.46,
+        "conf": 0.99
+      }
     },
     {
       "seq": 297,
@@ -688,7 +902,12 @@
           "credit": "img/09c-ferry-at-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 2021.24,
+        "end": 2060.12,
+        "conf": 1
+      }
     },
     {
       "seq": 298,
@@ -704,7 +923,12 @@
           "credit": "img/09c-ferry-at-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "09",
+        "start": 2060.8,
+        "end": 2093.04,
+        "conf": 0.99
+      }
     }
   ]
 }

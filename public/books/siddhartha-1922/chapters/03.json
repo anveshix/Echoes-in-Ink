@@ -16,7 +16,12 @@
           "credit": "img/03a-gotama-grove.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 32.84,
+        "end": 86.08,
+        "conf": 0.95
+      }
     },
     {
       "seq": 65,
@@ -32,7 +37,12 @@
           "credit": "img/03a-gotama-grove.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 86.76,
+        "end": 126.6,
+        "conf": 0.95
+      }
     },
     {
       "seq": 66,
@@ -48,7 +58,13 @@
           "credit": "img/03-gotama-sarnath.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 126.6,
+        "end": 170.09,
+        "conf": 0.28,
+        "fill": true
+      }
     },
     {
       "seq": 67,
@@ -64,7 +80,12 @@
           "credit": "img/03-gotama-sarnath.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 170.09,
+        "end": 207.2,
+        "conf": 0.95
+      }
     },
     {
       "seq": 68,
@@ -80,7 +101,12 @@
           "credit": "img/03c-sarnath-preaching-buddha.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 208.15,
+        "end": 252.46,
+        "conf": 0.98
+      }
     },
     {
       "seq": 69,
@@ -96,7 +122,12 @@
           "credit": "img/03c-sarnath-preaching-buddha.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 253.74,
+        "end": 292.84,
+        "conf": 0.98
+      }
     },
     {
       "seq": 70,
@@ -112,7 +143,12 @@
           "credit": "img/03c-sarnath-preaching-buddha.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 293.96,
+        "end": 349.58,
+        "conf": 0.97
+      }
     },
     {
       "seq": 71,
@@ -128,7 +164,12 @@
           "credit": "img/03c-sarnath-preaching-buddha.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 351.4,
+        "end": 377.38,
+        "conf": 0.95
+      }
     },
     {
       "seq": 72,
@@ -144,7 +185,12 @@
           "credit": "img/03c-sarnath-preaching-buddha.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 379.06,
+        "end": 431.54,
+        "conf": 0.97
+      }
     },
     {
       "seq": 73,
@@ -160,7 +206,12 @@
           "credit": "img/03a-gotama-grove.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 432.98,
+        "end": 462,
+        "conf": 0.99
+      }
     },
     {
       "seq": 74,
@@ -176,7 +227,12 @@
           "credit": "img/03a-gotama-grove.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 463.62,
+        "end": 510.42,
+        "conf": 0.99
+      }
     },
     {
       "seq": 75,
@@ -192,7 +248,12 @@
           "credit": "img/03a-gotama-grove.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 512.4,
+        "end": 563.3,
+        "conf": 0.95
+      }
     },
     {
       "seq": 76,
@@ -208,7 +269,12 @@
           "credit": "img/03-gotama-sarnath.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 565.54,
+        "end": 614.16,
+        "conf": 0.98
+      }
     },
     {
       "seq": 77,
@@ -224,7 +290,12 @@
           "credit": "img/03-gotama-sarnath.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 615.82,
+        "end": 665.12,
+        "conf": 0.98
+      }
     },
     {
       "seq": 78,
@@ -240,7 +311,12 @@
           "credit": "img/03-gotama-sarnath.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 666.98,
+        "end": 713.52,
+        "conf": 0.98
+      }
     },
     {
       "seq": 79,
@@ -256,7 +332,12 @@
           "credit": "img/03c-sarnath-preaching-buddha.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 715.04,
+        "end": 744.44,
+        "conf": 0.97
+      }
     },
     {
       "seq": 80,
@@ -272,7 +353,12 @@
           "credit": "img/03c-sarnath-preaching-buddha.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 746.12,
+        "end": 780.98,
+        "conf": 0.98
+      }
     },
     {
       "seq": 81,
@@ -288,7 +374,12 @@
           "credit": "img/03c-sarnath-preaching-buddha.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 782.22,
+        "end": 836.36,
+        "conf": 0.99
+      }
     },
     {
       "seq": 82,
@@ -304,7 +395,12 @@
           "credit": "img/03a-gotama-grove.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 837.94,
+        "end": 882.78,
+        "conf": 0.98
+      }
     },
     {
       "seq": 83,
@@ -320,7 +416,12 @@
           "credit": "img/03a-gotama-grove.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 884.36,
+        "end": 936.08,
+        "conf": 0.97
+      }
     },
     {
       "seq": 84,
@@ -336,7 +437,12 @@
           "credit": "img/03a-gotama-grove.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 937.88,
+        "end": 972.22,
+        "conf": 0.99
+      }
     },
     {
       "seq": 85,
@@ -352,7 +458,12 @@
           "credit": "img/03-gotama-sarnath.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 972.8,
+        "end": 1017.64,
+        "conf": 1
+      }
     },
     {
       "seq": 86,
@@ -368,7 +479,12 @@
           "credit": "img/03-gotama-sarnath.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 1019.4,
+        "end": 1074.28,
+        "conf": 0.94
+      }
     },
     {
       "seq": 87,
@@ -384,7 +500,12 @@
           "credit": "img/03-gotama-sarnath.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 1075.36,
+        "end": 1127.58,
+        "conf": 0.97
+      }
     },
     {
       "seq": 88,
@@ -400,7 +521,12 @@
           "credit": "img/03c-sarnath-preaching-buddha.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 1129.04,
+        "end": 1181.62,
+        "conf": 0.98
+      }
     },
     {
       "seq": 89,
@@ -416,7 +542,12 @@
           "credit": "img/03c-sarnath-preaching-buddha.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 1182.94,
+        "end": 1217.2,
+        "conf": 0.99
+      }
     },
     {
       "seq": 90,
@@ -432,7 +563,12 @@
           "credit": "img/03c-sarnath-preaching-buddha.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 1218.8,
+        "end": 1275.04,
+        "conf": 0.94
+      }
     },
     {
       "seq": 91,
@@ -448,7 +584,12 @@
           "credit": "img/03c-sarnath-preaching-buddha.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 1276.12,
+        "end": 1328.3,
+        "conf": 0.92
+      }
     },
     {
       "seq": 92,
@@ -464,7 +605,12 @@
           "credit": "img/03c-sarnath-preaching-buddha.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 1329.4,
+        "end": 1376.44,
+        "conf": 0.96
+      }
     },
     {
       "seq": 93,
@@ -480,7 +626,12 @@
           "credit": "img/03c-sarnath-preaching-buddha.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "03",
+        "start": 1378.5,
+        "end": 1424.58,
+        "conf": 0.98
+      }
     }
   ]
 }

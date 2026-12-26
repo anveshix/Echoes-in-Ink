@@ -16,7 +16,12 @@
           "credit": "img/06-childlike-people-bazaar.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 33.32,
+        "end": 92.5,
+        "conf": 0.95
+      }
     },
     {
       "seq": 154,
@@ -32,7 +37,12 @@
           "credit": "img/06-childlike-people-bazaar.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 93.12,
+        "end": 131.06,
+        "conf": 0.98
+      }
     },
     {
       "seq": 155,
@@ -48,7 +58,12 @@
           "credit": "img/06b-ancient-city-gour.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 132.44,
+        "end": 161.16,
+        "conf": 0.97
+      }
     },
     {
       "seq": 156,
@@ -64,7 +79,12 @@
           "credit": "img/06b-ancient-city-gour.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 162.6,
+        "end": 199.88,
+        "conf": 0.97
+      }
     },
     {
       "seq": 157,
@@ -80,7 +100,12 @@
           "credit": "img/06b-ancient-city-gour.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 201.76,
+        "end": 251.08,
+        "conf": 1
+      }
     },
     {
       "seq": 158,
@@ -96,7 +121,12 @@
           "credit": "img/06b-ancient-city-gour.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 251.77,
+        "end": 279.38,
+        "conf": 1
+      }
     },
     {
       "seq": 159,
@@ -112,7 +142,12 @@
           "credit": "img/06-childlike-people-bazaar.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 280.42,
+        "end": 312.18,
+        "conf": 1
+      }
     },
     {
       "seq": 160,
@@ -128,7 +163,12 @@
           "credit": "img/06-childlike-people-bazaar.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 312.18,
+        "end": 359.98,
+        "conf": 1
+      }
     },
     {
       "seq": 161,
@@ -144,7 +184,12 @@
           "credit": "img/06-childlike-people-bazaar.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 361.34,
+        "end": 404.78,
+        "conf": 0.98
+      }
     },
     {
       "seq": 162,
@@ -160,7 +205,12 @@
           "credit": "img/06b-ancient-city-gour.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 405.86,
+        "end": 441.66,
+        "conf": 0.96
+      }
     },
     {
       "seq": 163,
@@ -176,7 +226,12 @@
           "credit": "img/06b-ancient-city-gour.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 442.76,
+        "end": 479.82,
+        "conf": 0.98
+      }
     },
     {
       "seq": 164,
@@ -192,7 +247,12 @@
           "credit": "img/06b-ancient-city-gour.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 481.14,
+        "end": 524.6,
+        "conf": 0.98
+      }
     },
     {
       "seq": 165,
@@ -208,7 +268,12 @@
           "credit": "img/06-childlike-people-bazaar.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 525.52,
+        "end": 571.8,
+        "conf": 0.97
+      }
     },
     {
       "seq": 166,
@@ -224,7 +289,12 @@
           "credit": "img/06-childlike-people-bazaar.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 573.46,
+        "end": 588.92,
+        "conf": 1
+      }
     },
     {
       "seq": 167,
@@ -240,7 +310,12 @@
           "credit": "img/06-childlike-people-bazaar.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 590.7,
+        "end": 641.24,
+        "conf": 1
+      }
     },
     {
       "seq": 168,
@@ -256,7 +331,12 @@
           "credit": "img/06b-ancient-city-gour.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 641.96,
+        "end": 666.62,
+        "conf": 0.97
+      }
     },
     {
       "seq": 169,
@@ -272,7 +352,12 @@
           "credit": "img/06b-ancient-city-gour.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 667.72,
+        "end": 708.1,
+        "conf": 0.96
+      }
     },
     {
       "seq": 170,
@@ -288,7 +373,12 @@
           "credit": "img/06b-ancient-city-gour.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 709.04,
+        "end": 746.8,
+        "conf": 0.99
+      }
     },
     {
       "seq": 171,
@@ -304,7 +394,13 @@
           "credit": "img/06-childlike-people-bazaar.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 746.8,
+        "end": 790.5,
+        "conf": 0.29,
+        "fill": true
+      }
     },
     {
       "seq": 172,
@@ -320,7 +416,12 @@
           "credit": "img/06-childlike-people-bazaar.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 790.5,
+        "end": 820.18,
+        "conf": 0.96
+      }
     },
     {
       "seq": 173,
@@ -336,7 +437,12 @@
           "credit": "img/06-childlike-people-bazaar.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 820.88,
+        "end": 876.22,
+        "conf": 0.99
+      }
     },
     {
       "seq": 174,
@@ -352,7 +458,12 @@
           "credit": "img/06b-ancient-city-gour.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 877.46,
+        "end": 905.46,
+        "conf": 0.98
+      }
     },
     {
       "seq": 175,
@@ -368,7 +479,12 @@
           "credit": "img/06b-ancient-city-gour.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 906.7,
+        "end": 940.2,
+        "conf": 1
+      }
     },
     {
       "seq": 176,
@@ -384,7 +500,12 @@
           "credit": "img/06b-ancient-city-gour.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 941.12,
+        "end": 999.76,
+        "conf": 0.99
+      }
     },
     {
       "seq": 177,
@@ -400,7 +521,13 @@
           "credit": "img/06-childlike-people-bazaar.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 999.76,
+        "end": 1060.74,
+        "conf": 0.54,
+        "fill": true
+      }
     },
     {
       "seq": 178,
@@ -416,7 +543,12 @@
           "credit": "img/06-childlike-people-bazaar.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 1060.74,
+        "end": 1111.48,
+        "conf": 0.88
+      }
     },
     {
       "seq": 179,
@@ -432,7 +564,12 @@
           "credit": "img/06-childlike-people-bazaar.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 1113.34,
+        "end": 1141.98,
+        "conf": 0.99
+      }
     },
     {
       "seq": 180,
@@ -448,7 +585,12 @@
           "credit": "img/06b-ancient-city-gour.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 1143.08,
+        "end": 1196.36,
+        "conf": 0.98
+      }
     },
     {
       "seq": 181,
@@ -464,7 +606,12 @@
           "credit": "img/06b-ancient-city-gour.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 1198.3,
+        "end": 1262.5,
+        "conf": 0.99
+      }
     },
     {
       "seq": 182,
@@ -480,7 +627,12 @@
           "credit": "img/06b-ancient-city-gour.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 1263.24,
+        "end": 1319.88,
+        "conf": 0.98
+      }
     }
   ]
 }

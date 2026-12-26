@@ -16,7 +16,12 @@
           "credit": "img/08a-river-despair.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 29.88,
+        "end": 76.32,
+        "conf": 0.98
+      }
     },
     {
       "seq": 216,
@@ -32,7 +37,12 @@
           "credit": "img/08a-river-despair.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 77.26,
+        "end": 92,
+        "conf": 0.97
+      }
     },
     {
       "seq": 217,
@@ -48,7 +58,12 @@
           "credit": "img/08-by-the-river-benares.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 93.88,
+        "end": 145.16,
+        "conf": 0.96
+      }
     },
     {
       "seq": 218,
@@ -64,7 +79,12 @@
           "credit": "img/08-by-the-river-benares.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 146.3,
+        "end": 196.42,
+        "conf": 0.95
+      }
     },
     {
       "seq": 219,
@@ -80,7 +100,12 @@
           "credit": "img/08c-banks-of-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 198.5,
+        "end": 243.42,
+        "conf": 0.99
+      }
     },
     {
       "seq": 220,
@@ -96,7 +121,12 @@
           "credit": "img/08c-banks-of-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 244.84,
+        "end": 291.82,
+        "conf": 0.98
+      }
     },
     {
       "seq": 221,
@@ -112,7 +142,12 @@
           "credit": "img/08c-banks-of-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 294.22,
+        "end": 336.8,
+        "conf": 0.97
+      }
     },
     {
       "seq": 222,
@@ -128,7 +163,12 @@
           "credit": "img/08c-banks-of-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 338.58,
+        "end": 398.26,
+        "conf": 0.99
+      }
     },
     {
       "seq": 223,
@@ -144,7 +184,12 @@
           "credit": "img/08c-banks-of-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 399.4,
+        "end": 416.24,
+        "conf": 0.97
+      }
     },
     {
       "seq": 224,
@@ -160,7 +205,12 @@
           "credit": "img/08a-river-despair.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 418.46,
+        "end": 464.18,
+        "conf": 0.98
+      }
     },
     {
       "seq": 225,
@@ -176,7 +226,12 @@
           "credit": "img/08a-river-despair.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 465.72,
+        "end": 506.1,
+        "conf": 0.97
+      }
     },
     {
       "seq": 226,
@@ -192,7 +247,12 @@
           "credit": "img/08a-river-despair.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 508.46,
+        "end": 574.72,
+        "conf": 0.98
+      }
     },
     {
       "seq": 227,
@@ -208,7 +268,12 @@
           "credit": "img/08-by-the-river-benares.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 577.82,
+        "end": 628.26,
+        "conf": 0.97
+      }
     },
     {
       "seq": 228,
@@ -224,7 +289,12 @@
           "credit": "img/08-by-the-river-benares.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 629.5,
+        "end": 644.82,
+        "conf": 1
+      }
     },
     {
       "seq": 229,
@@ -240,7 +310,12 @@
           "credit": "img/08-by-the-river-benares.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 645.86,
+        "end": 692.48,
+        "conf": 0.95
+      }
     },
     {
       "seq": 230,
@@ -256,7 +331,12 @@
           "credit": "img/08c-banks-of-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 693.1,
+        "end": 714.74,
+        "conf": 0.96
+      }
     },
     {
       "seq": 231,
@@ -272,7 +352,12 @@
           "credit": "img/08c-banks-of-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 716.42,
+        "end": 730.06,
+        "conf": 1
+      }
     },
     {
       "seq": 232,
@@ -288,7 +373,12 @@
           "credit": "img/08c-banks-of-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 731.36,
+        "end": 781.62,
+        "conf": 0.95
+      }
     },
     {
       "seq": 233,
@@ -304,7 +394,12 @@
           "credit": "img/08a-river-despair.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 783.18,
+        "end": 838.24,
+        "conf": 0.9
+      }
     },
     {
       "seq": 234,
@@ -320,7 +415,12 @@
           "credit": "img/08a-river-despair.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 839.23,
+        "end": 870.34,
+        "conf": 1
+      }
     },
     {
       "seq": 235,
@@ -336,7 +436,12 @@
           "credit": "img/08a-river-despair.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 870.56,
+        "end": 927.92,
+        "conf": 0.97
+      }
     },
     {
       "seq": 236,
@@ -352,7 +457,12 @@
           "credit": "img/08-by-the-river-benares.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 929.48,
+        "end": 968.82,
+        "conf": 0.97
+      }
     },
     {
       "seq": 237,
@@ -368,7 +478,12 @@
           "credit": "img/08-by-the-river-benares.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 970.26,
+        "end": 1012.2,
+        "conf": 0.98
+      }
     },
     {
       "seq": 238,
@@ -384,7 +499,12 @@
           "credit": "img/08-by-the-river-benares.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 1014.22,
+        "end": 1061.54,
+        "conf": 0.83
+      }
     },
     {
       "seq": 239,
@@ -416,7 +536,12 @@
           "credit": "img/08c-banks-of-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 1106.26,
+        "end": 1153.2,
+        "conf": 0.97
+      }
     },
     {
       "seq": 241,
@@ -432,7 +557,12 @@
           "credit": "img/08c-banks-of-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 1154.04,
+        "end": 1200.8,
+        "conf": 0.99
+      }
     },
     {
       "seq": 242,
@@ -448,7 +578,12 @@
           "credit": "img/08a-river-despair.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 1202.56,
+        "end": 1251.42,
+        "conf": 0.98
+      }
     },
     {
       "seq": 243,
@@ -464,7 +599,12 @@
           "credit": "img/08a-river-despair.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 1252.94,
+        "end": 1296.97,
+        "conf": 1
+      }
     },
     {
       "seq": 244,
@@ -480,7 +620,12 @@
           "credit": "img/08a-river-despair.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 1297.6,
+        "end": 1351.18,
+        "conf": 0.98
+      }
     },
     {
       "seq": 245,
@@ -496,7 +641,12 @@
           "credit": "img/08-by-the-river-benares.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 1352.12,
+        "end": 1368.92,
+        "conf": 1
+      }
     },
     {
       "seq": 246,
@@ -512,7 +662,12 @@
           "credit": "img/08-by-the-river-benares.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 1371.02,
+        "end": 1423.11,
+        "conf": 0.96
+      }
     },
     {
       "seq": 247,
@@ -528,7 +683,13 @@
           "credit": "img/08-by-the-river-benares.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 1423.11,
+        "end": 1483.6,
+        "conf": 0.5,
+        "fill": true
+      }
     },
     {
       "seq": 248,
@@ -544,7 +705,12 @@
           "credit": "img/08c-banks-of-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 1483.6,
+        "end": 1536.84,
+        "conf": 0.93
+      }
     },
     {
       "seq": 249,
@@ -560,7 +726,12 @@
           "credit": "img/08c-banks-of-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 1538.58,
+        "end": 1591.94,
+        "conf": 0.99
+      }
     },
     {
       "seq": 250,
@@ -576,7 +747,12 @@
           "credit": "img/08c-banks-of-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 1593.64,
+        "end": 1645.82,
+        "conf": 0.95
+      }
     },
     {
       "seq": 251,
@@ -592,7 +768,12 @@
           "credit": "img/08a-river-despair.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 1647.56,
+        "end": 1711.95,
+        "conf": 0.96
+      }
     },
     {
       "seq": 252,
@@ -608,7 +789,12 @@
           "credit": "img/08c-banks-of-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 1713.38,
+        "end": 1766.76,
+        "conf": 0.98
+      }
     },
     {
       "seq": 253,
@@ -624,7 +810,12 @@
           "credit": "img/08c-banks-of-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 1767.7,
+        "end": 1784.7,
+        "conf": 1
+      }
     },
     {
       "seq": 254,
@@ -640,7 +831,12 @@
           "credit": "img/08c-banks-of-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "08",
+        "start": 1786.68,
+        "end": 1836.54,
+        "conf": 0.97
+      }
     }
   ]
 }

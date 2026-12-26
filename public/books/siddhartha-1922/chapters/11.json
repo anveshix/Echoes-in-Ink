@@ -16,7 +16,12 @@
           "credit": "img/11-om-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 32.46,
+        "end": 72.06,
+        "conf": 0.97
+      }
     },
     {
       "seq": 331,
@@ -32,7 +37,12 @@
           "credit": "img/11-om-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 73.5,
+        "end": 130.6,
+        "conf": 0.97
+      }
     },
     {
       "seq": 332,
@@ -48,7 +58,12 @@
           "credit": "img/11b-beypore-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 131.31,
+        "end": 188.94,
+        "conf": 0.99
+      }
     },
     {
       "seq": 333,
@@ -64,7 +79,12 @@
           "credit": "img/11b-beypore-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 190.58,
+        "end": 250.7,
+        "conf": 0.96
+      }
     },
     {
       "seq": 334,
@@ -80,7 +100,12 @@
           "credit": "img/11c-ajanta-mural.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 252.04,
+        "end": 315.06,
+        "conf": 0.99
+      }
     },
     {
       "seq": 335,
@@ -96,7 +121,12 @@
           "credit": "img/11c-ajanta-mural.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 315.86,
+        "end": 344.22,
+        "conf": 0.99
+      }
     },
     {
       "seq": 336,
@@ -112,7 +142,12 @@
           "credit": "img/11c-ajanta-mural.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 345.34,
+        "end": 395.8,
+        "conf": 0.98
+      }
     },
     {
       "seq": 337,
@@ -128,7 +163,12 @@
           "credit": "img/11c-ajanta-mural.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 396.96,
+        "end": 450.52,
+        "conf": 0.99
+      }
     },
     {
       "seq": 338,
@@ -144,7 +184,12 @@
           "credit": "img/11c-ajanta-mural.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 451.92,
+        "end": 498.4,
+        "conf": 0.96
+      }
     },
     {
       "seq": 339,
@@ -160,7 +205,12 @@
           "credit": "img/11-om-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 499.88,
+        "end": 548.96,
+        "conf": 0.96
+      }
     },
     {
       "seq": 340,
@@ -176,7 +226,12 @@
           "credit": "img/11-om-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 550.48,
+        "end": 610.24,
+        "conf": 1
+      }
     },
     {
       "seq": 341,
@@ -192,7 +247,12 @@
           "credit": "img/11-om-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 611.36,
+        "end": 662.04,
+        "conf": 0.97
+      }
     },
     {
       "seq": 342,
@@ -208,7 +268,12 @@
           "credit": "img/11b-beypore-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 663.82,
+        "end": 694.34,
+        "conf": 0.99
+      }
     },
     {
       "seq": 343,
@@ -224,7 +289,12 @@
           "credit": "img/11b-beypore-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 695.58,
+        "end": 752.42,
+        "conf": 0.99
+      }
     },
     {
       "seq": 344,
@@ -240,7 +310,12 @@
           "credit": "img/11b-beypore-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 753.86,
+        "end": 792.42,
+        "conf": 1
+      }
     },
     {
       "seq": 345,
@@ -256,7 +331,12 @@
           "credit": "img/11c-ajanta-mural.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 794,
+        "end": 855.76,
+        "conf": 0.99
+      }
     },
     {
       "seq": 346,
@@ -272,7 +352,12 @@
           "credit": "img/11c-ajanta-mural.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 857.64,
+        "end": 908.88,
+        "conf": 0.99
+      }
     },
     {
       "seq": 347,
@@ -288,7 +373,12 @@
           "credit": "img/11c-ajanta-mural.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 909.56,
+        "end": 957.7,
+        "conf": 0.96
+      }
     },
     {
       "seq": 348,
@@ -304,7 +394,12 @@
           "credit": "img/11-om-river.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 959.34,
+        "end": 993.66,
+        "conf": 0.98
+      }
     },
     {
       "seq": 349,
@@ -320,7 +415,12 @@
           "credit": "img/11c-ajanta-mural.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 995.8,
+        "end": 1023.68,
+        "conf": 0.97
+      }
     },
     {
       "seq": 350,
@@ -336,7 +436,12 @@
           "credit": "img/11c-ajanta-mural.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 1025.08,
+        "end": 1081.04,
+        "conf": 0.97
+      }
     },
     {
       "seq": 351,
@@ -352,7 +457,12 @@
           "credit": "img/11c-ajanta-mural.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "11",
+        "start": 1082.46,
+        "end": 1100.56,
+        "conf": 0.95
+      }
     }
   ]
 }

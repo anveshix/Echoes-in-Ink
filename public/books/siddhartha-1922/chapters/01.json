@@ -16,7 +16,12 @@
           "credit": "img/01-brahmin-son.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 7.42,
+        "end": 86.26,
+        "conf": 0.98
+      }
     },
     {
       "seq": 2,
@@ -32,7 +37,12 @@
           "credit": "img/01-brahmin-son.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 87.36,
+        "end": 145.56,
+        "conf": 0.96
+      }
     },
     {
       "seq": 3,
@@ -48,7 +58,12 @@
           "credit": "img/01b-ganges-bathing.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 146.9,
+        "end": 175,
+        "conf": 0.99
+      }
     },
     {
       "seq": 4,
@@ -64,7 +79,12 @@
           "credit": "img/01b-ganges-bathing.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 176.12,
+        "end": 225.74,
+        "conf": 1
+      }
     },
     {
       "seq": 5,
@@ -80,7 +100,12 @@
           "credit": "img/01c-father-farewell.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 226.58,
+        "end": 265.24,
+        "conf": 0.98
+      }
     },
     {
       "seq": 6,
@@ -96,7 +121,12 @@
           "credit": "img/01c-father-farewell.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 266.48,
+        "end": 325.58,
+        "conf": 0.98
+      }
     },
     {
       "seq": 7,
@@ -112,7 +142,12 @@
           "credit": "img/01c-father-farewell.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 327.52,
+        "end": 371.94,
+        "conf": 0.97
+      }
     },
     {
       "seq": 8,
@@ -128,7 +163,12 @@
           "credit": "img/01c-father-farewell.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 373.46,
+        "end": 421.64,
+        "conf": 0.96
+      }
     },
     {
       "seq": 9,
@@ -144,7 +184,12 @@
           "credit": "img/01c-father-farewell.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 422.74,
+        "end": 475.02,
+        "conf": 0.96
+      }
     },
     {
       "seq": 10,
@@ -160,7 +205,12 @@
           "credit": "img/01-brahmin-son.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 475.72,
+        "end": 520.96,
+        "conf": 0.96
+      }
     },
     {
       "seq": 11,
@@ -176,7 +226,12 @@
           "credit": "img/01-brahmin-son.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 522.48,
+        "end": 570.96,
+        "conf": 0.95
+      }
     },
     {
       "seq": 12,
@@ -192,7 +247,12 @@
           "credit": "img/01-brahmin-son.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 572.32,
+        "end": 610.9,
+        "conf": 0.98
+      }
     },
     {
       "seq": 13,
@@ -208,7 +268,12 @@
           "credit": "img/01b-ganges-bathing.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 612.14,
+        "end": 663.32,
+        "conf": 0.98
+      }
     },
     {
       "seq": 14,
@@ -224,7 +289,12 @@
           "credit": "img/01b-ganges-bathing.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 664.44,
+        "end": 722.62,
+        "conf": 0.97
+      }
     },
     {
       "seq": 15,
@@ -240,7 +310,12 @@
           "credit": "img/01b-ganges-bathing.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 724.78,
+        "end": 757.34,
+        "conf": 0.99
+      }
     },
     {
       "seq": 16,
@@ -256,7 +331,12 @@
           "credit": "img/01c-father-farewell.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 759.6,
+        "end": 800.38,
+        "conf": 1
+      }
     },
     {
       "seq": 17,
@@ -272,7 +352,12 @@
           "credit": "img/01c-father-farewell.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 801.26,
+        "end": 848.42,
+        "conf": 0.99
+      }
     },
     {
       "seq": 18,
@@ -288,7 +373,12 @@
           "credit": "img/01c-father-farewell.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 849.94,
+        "end": 908.94,
+        "conf": 0.98
+      }
     },
     {
       "seq": 19,
@@ -304,7 +394,12 @@
           "credit": "img/01-brahmin-son.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 910.94,
+        "end": 944.5,
+        "conf": 0.95
+      }
     },
     {
       "seq": 20,
@@ -320,7 +415,12 @@
           "credit": "img/01-brahmin-son.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 945.86,
+        "end": 995.76,
+        "conf": 0.97
+      }
     },
     {
       "seq": 21,
@@ -336,7 +436,12 @@
           "credit": "img/01-brahmin-son.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 997.12,
+        "end": 1034.2,
+        "conf": 0.96
+      }
     },
     {
       "seq": 22,
@@ -352,7 +457,12 @@
           "credit": "img/01b-ganges-bathing.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 1035.92,
+        "end": 1064.12,
+        "conf": 1
+      }
     },
     {
       "seq": 23,
@@ -368,7 +478,12 @@
           "credit": "img/01b-ganges-bathing.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 1065.32,
+        "end": 1114.12,
+        "conf": 0.96
+      }
     },
     {
       "seq": 24,
@@ -384,7 +499,12 @@
           "credit": "img/01b-ganges-bathing.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 1115.12,
+        "end": 1127.1,
+        "conf": 0.97
+      }
     },
     {
       "seq": 25,
@@ -400,7 +520,12 @@
           "credit": "img/01c-father-farewell.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 1128.06,
+        "end": 1136.72,
+        "conf": 1
+      }
     },
     {
       "seq": 26,
@@ -416,7 +541,12 @@
           "credit": "img/01c-father-farewell.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 1137.5,
+        "end": 1149.32,
+        "conf": 1
+      }
     },
     {
       "seq": 27,
@@ -432,7 +562,12 @@
           "credit": "img/01c-father-farewell.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 1150.62,
+        "end": 1182.34,
+        "conf": 1
+      }
     },
     {
       "seq": 28,
@@ -448,7 +583,12 @@
           "credit": "img/01c-father-farewell.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 1183.86,
+        "end": 1229.84,
+        "conf": 0.98
+      }
     },
     {
       "seq": 29,
@@ -464,7 +604,12 @@
           "credit": "img/01c-father-farewell.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "01",
+        "start": 1231.44,
+        "end": 1247.64,
+        "conf": 0.89
+      }
     }
   ]
 }

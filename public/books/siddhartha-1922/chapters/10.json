@@ -16,7 +16,12 @@
           "credit": "img/10-the-son-gumti.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 32.64,
+        "end": 60.3,
+        "conf": 0.91
+      }
     },
     {
       "seq": 300,
@@ -32,7 +37,12 @@
           "credit": "img/10-the-son-gumti.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 61.9,
+        "end": 114.78,
+        "conf": 0.99
+      }
     },
     {
       "seq": 301,
@@ -48,7 +58,12 @@
           "credit": "img/10b-son-crossing.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 116.22,
+        "end": 163.6,
+        "conf": 0.97
+      }
     },
     {
       "seq": 302,
@@ -64,7 +79,12 @@
           "credit": "img/10b-son-crossing.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 165.5,
+        "end": 211.42,
+        "conf": 0.93
+      }
     },
     {
       "seq": 303,
@@ -80,7 +100,12 @@
           "credit": "img/10c-right-bank-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 213.12,
+        "end": 259.62,
+        "conf": 0.96
+      }
     },
     {
       "seq": 304,
@@ -96,7 +121,12 @@
           "credit": "img/10c-right-bank-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 260.96,
+        "end": 307.02,
+        "conf": 0.96
+      }
     },
     {
       "seq": 305,
@@ -112,7 +142,12 @@
           "credit": "img/10c-right-bank-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 309.11,
+        "end": 359.66,
+        "conf": 0.97
+      }
     },
     {
       "seq": 306,
@@ -128,7 +163,12 @@
           "credit": "img/10c-right-bank-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 360.96,
+        "end": 411.6,
+        "conf": 0.99
+      }
     },
     {
       "seq": 307,
@@ -144,7 +184,12 @@
           "credit": "img/10c-right-bank-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 412.7,
+        "end": 450.42,
+        "conf": 0.93
+      }
     },
     {
       "seq": 308,
@@ -160,7 +205,12 @@
           "credit": "img/10-the-son-gumti.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 452.14,
+        "end": 477.04,
+        "conf": 0.98
+      }
     },
     {
       "seq": 309,
@@ -176,7 +226,12 @@
           "credit": "img/10-the-son-gumti.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 479.54,
+        "end": 533.34,
+        "conf": 0.95
+      }
     },
     {
       "seq": 310,
@@ -192,7 +247,12 @@
           "credit": "img/10-the-son-gumti.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 534.52,
+        "end": 586.88,
+        "conf": 0.99
+      }
     },
     {
       "seq": 311,
@@ -208,7 +268,12 @@
           "credit": "img/10b-son-crossing.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 588.4,
+        "end": 634.84,
+        "conf": 1
+      }
     },
     {
       "seq": 312,
@@ -224,7 +289,12 @@
           "credit": "img/10b-son-crossing.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 636.78,
+        "end": 695.16,
+        "conf": 0.99
+      }
     },
     {
       "seq": 313,
@@ -240,7 +310,12 @@
           "credit": "img/10b-son-crossing.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 696.42,
+        "end": 757.64,
+        "conf": 0.99
+      }
     },
     {
       "seq": 314,
@@ -256,7 +331,12 @@
           "credit": "img/10c-right-bank-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 758.76,
+        "end": 791.52,
+        "conf": 0.99
+      }
     },
     {
       "seq": 315,
@@ -272,7 +352,13 @@
           "credit": "img/10c-right-bank-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 791.52,
+        "end": 850.16,
+        "conf": 0.48,
+        "fill": true
+      }
     },
     {
       "seq": 316,
@@ -288,7 +374,12 @@
           "credit": "img/10c-right-bank-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 850.16,
+        "end": 889.42,
+        "conf": 0.99
+      }
     },
     {
       "seq": 317,
@@ -304,7 +395,12 @@
           "credit": "img/10-the-son-gumti.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 890.92,
+        "end": 947.86,
+        "conf": 0.99
+      }
     },
     {
       "seq": 318,
@@ -320,7 +416,12 @@
           "credit": "img/10-the-son-gumti.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 949.52,
+        "end": 989.46,
+        "conf": 0.97
+      }
     },
     {
       "seq": 319,
@@ -336,7 +437,12 @@
           "credit": "img/10-the-son-gumti.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 990.8,
+        "end": 1030.64,
+        "conf": 0.99
+      }
     },
     {
       "seq": 320,
@@ -352,7 +458,12 @@
           "credit": "img/10b-son-crossing.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 1032.46,
+        "end": 1063.5,
+        "conf": 0.96
+      }
     },
     {
       "seq": 321,
@@ -368,7 +479,12 @@
           "credit": "img/10b-son-crossing.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 1064.64,
+        "end": 1108.04,
+        "conf": 0.93
+      }
     },
     {
       "seq": 322,
@@ -384,7 +500,12 @@
           "credit": "img/10b-son-crossing.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 1109,
+        "end": 1157.56,
+        "conf": 0.98
+      }
     },
     {
       "seq": 323,
@@ -400,7 +521,12 @@
           "credit": "img/10c-right-bank-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 1158.32,
+        "end": 1192.92,
+        "conf": 0.97
+      }
     },
     {
       "seq": 324,
@@ -416,7 +542,12 @@
           "credit": "img/10c-right-bank-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 1195,
+        "end": 1261.22,
+        "conf": 0.98
+      }
     },
     {
       "seq": 325,
@@ -432,7 +563,12 @@
           "credit": "img/10c-right-bank-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 1263.2,
+        "end": 1294.1,
+        "conf": 0.96
+      }
     },
     {
       "seq": 326,
@@ -448,7 +584,12 @@
           "credit": "img/10-the-son-gumti.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 1296.14,
+        "end": 1358.08,
+        "conf": 0.98
+      }
     },
     {
       "seq": 327,
@@ -464,7 +605,12 @@
           "credit": "img/10c-right-bank-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 1359.76,
+        "end": 1383.22,
+        "conf": 0.98
+      }
     },
     {
       "seq": 328,
@@ -480,7 +626,12 @@
           "credit": "img/10c-right-bank-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 1384.54,
+        "end": 1431.84,
+        "conf": 0.97
+      }
     },
     {
       "seq": 329,
@@ -496,7 +647,12 @@
           "credit": "img/10c-right-bank-ganges.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "10",
+        "start": 1433.76,
+        "end": 1457.69,
+        "conf": 1
+      }
     }
   ]
 }

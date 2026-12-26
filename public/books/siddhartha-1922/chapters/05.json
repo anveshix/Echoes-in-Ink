@@ -16,7 +16,12 @@
           "credit": "img/05-kamala-garden.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 42,
+        "end": 95.08,
+        "conf": 0.99
+      }
     },
     {
       "seq": 110,
@@ -32,7 +37,12 @@
           "credit": "img/05-kamala-garden.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 96.44,
+        "end": 149.04,
+        "conf": 0.97
+      }
     },
     {
       "seq": 111,
@@ -48,7 +58,12 @@
           "credit": "img/05c-ganges-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 150.64,
+        "end": 215.64,
+        "conf": 0.97
+      }
     },
     {
       "seq": 112,
@@ -64,7 +79,12 @@
           "credit": "img/05c-ganges-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 217.66,
+        "end": 278.08,
+        "conf": 0.98
+      }
     },
     {
       "seq": 113,
@@ -80,7 +100,12 @@
           "credit": "img/05b-zenana-garden-night.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 279.94,
+        "end": 331.5,
+        "conf": 0.89
+      }
     },
     {
       "seq": 114,
@@ -96,7 +121,12 @@
           "credit": "img/05b-zenana-garden-night.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 332.68,
+        "end": 379.36,
+        "conf": 0.97
+      }
     },
     {
       "seq": 115,
@@ -112,7 +142,12 @@
           "credit": "img/05b-zenana-garden-night.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 380.08,
+        "end": 439.22,
+        "conf": 1
+      }
     },
     {
       "seq": 116,
@@ -128,7 +163,12 @@
           "credit": "img/05b-zenana-garden-night.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 440.7,
+        "end": 486.32,
+        "conf": 0.98
+      }
     },
     {
       "seq": 117,
@@ -144,7 +184,12 @@
           "credit": "img/05b-zenana-garden-night.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 488.32,
+        "end": 545.28,
+        "conf": 0.99
+      }
     },
     {
       "seq": 118,
@@ -160,7 +205,12 @@
           "credit": "img/05-kamala-garden.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 545.98,
+        "end": 601.8,
+        "conf": 0.99
+      }
     },
     {
       "seq": 119,
@@ -176,7 +226,12 @@
           "credit": "img/05-kamala-garden.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 603.38,
+        "end": 659.88,
+        "conf": 0.98
+      }
     },
     {
       "seq": 120,
@@ -192,7 +247,12 @@
           "credit": "img/05-kamala-garden.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 663.22,
+        "end": 695.08,
+        "conf": 0.99
+      }
     },
     {
       "seq": 121,
@@ -208,7 +268,12 @@
           "credit": "img/05c-ganges-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 696.6,
+        "end": 743.46,
+        "conf": 0.98
+      }
     },
     {
       "seq": 122,
@@ -224,7 +289,12 @@
           "credit": "img/05c-ganges-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 745.2,
+        "end": 780.3,
+        "conf": 0.99
+      }
     },
     {
       "seq": 123,
@@ -240,7 +310,12 @@
           "credit": "img/05c-ganges-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 781.54,
+        "end": 805.7,
+        "conf": 0.98
+      }
     },
     {
       "seq": 124,
@@ -256,7 +331,12 @@
           "credit": "img/05b-zenana-garden-night.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 807.22,
+        "end": 857.38,
+        "conf": 0.97
+      }
     },
     {
       "seq": 125,
@@ -272,7 +352,12 @@
           "credit": "img/05b-zenana-garden-night.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 859.58,
+        "end": 917.1,
+        "conf": 0.97
+      }
     },
     {
       "seq": 126,
@@ -288,7 +373,12 @@
           "credit": "img/05b-zenana-garden-night.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 918.24,
+        "end": 953.6,
+        "conf": 0.99
+      }
     },
     {
       "seq": 127,
@@ -304,7 +394,12 @@
           "credit": "img/05-kamala-garden.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 955.14,
+        "end": 1011.34,
+        "conf": 0.98
+      }
     },
     {
       "seq": 128,
@@ -320,7 +415,12 @@
           "credit": "img/05-kamala-garden.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1013.34,
+        "end": 1048.54,
+        "conf": 0.99
+      }
     },
     {
       "seq": 129,
@@ -336,7 +436,12 @@
           "credit": "img/05-kamala-garden.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1050.54,
+        "end": 1100.24,
+        "conf": 0.99
+      }
     },
     {
       "seq": 130,
@@ -352,7 +457,12 @@
           "credit": "img/05c-ganges-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1101.32,
+        "end": 1151.42,
+        "conf": 0.99
+      }
     },
     {
       "seq": 131,
@@ -368,7 +478,12 @@
           "credit": "img/05c-ganges-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1152.98,
+        "end": 1206.96,
+        "conf": 0.98
+      }
     },
     {
       "seq": 132,
@@ -384,7 +499,12 @@
           "credit": "img/05c-ganges-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1207.98,
+        "end": 1239.32,
+        "conf": 0.99
+      }
     },
     {
       "seq": 133,
@@ -400,7 +520,12 @@
           "credit": "img/05b-zenana-garden-night.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1241.46,
+        "end": 1280.38,
+        "conf": 0.98
+      }
     },
     {
       "seq": 134,
@@ -416,7 +541,12 @@
           "credit": "img/05b-zenana-garden-night.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1282.18,
+        "end": 1331.36,
+        "conf": 0.99
+      }
     },
     {
       "seq": 135,
@@ -432,7 +562,12 @@
           "credit": "img/05b-zenana-garden-night.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1332.3,
+        "end": 1365.64,
+        "conf": 0.99
+      }
     },
     {
       "seq": 136,
@@ -448,7 +583,12 @@
           "credit": "img/05-kamala-garden.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1366.26,
+        "end": 1418.1,
+        "conf": 0.99
+      }
     },
     {
       "seq": 137,
@@ -464,7 +604,12 @@
           "credit": "img/05-kamala-garden.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1418.68,
+        "end": 1466.96,
+        "conf": 0.99
+      }
     },
     {
       "seq": 138,
@@ -480,7 +625,12 @@
           "credit": "img/05-kamala-garden.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1468.08,
+        "end": 1525.96,
+        "conf": 0.99
+      }
     },
     {
       "seq": 139,
@@ -496,7 +646,12 @@
           "credit": "img/05c-ganges-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1527.34,
+        "end": 1565.99,
+        "conf": 0.99
+      }
     },
     {
       "seq": 140,
@@ -512,7 +667,12 @@
           "credit": "img/05c-ganges-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1567.7,
+        "end": 1588.52,
+        "conf": 0.98
+      }
     },
     {
       "seq": 141,
@@ -528,7 +688,12 @@
           "credit": "img/05c-ganges-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1590.22,
+        "end": 1627.12,
+        "conf": 0.94
+      }
     },
     {
       "seq": 142,
@@ -544,7 +709,12 @@
           "credit": "img/05b-zenana-garden-night.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1628.54,
+        "end": 1681.6,
+        "conf": 0.96
+      }
     },
     {
       "seq": 143,
@@ -560,7 +730,13 @@
           "credit": "img/05b-zenana-garden-night.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1681.6,
+        "end": 1742.3,
+        "conf": 0.51,
+        "fill": true
+      }
     },
     {
       "seq": 144,
@@ -576,7 +752,12 @@
           "credit": "img/05b-zenana-garden-night.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1742.3,
+        "end": 1771.9,
+        "conf": 0.97
+      }
     },
     {
       "seq": 145,
@@ -592,7 +773,12 @@
           "credit": "img/05-kamala-garden.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1773.56,
+        "end": 1814.18,
+        "conf": 0.98
+      }
     },
     {
       "seq": 146,
@@ -608,7 +794,12 @@
           "credit": "img/05-kamala-garden.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1815.86,
+        "end": 1867.84,
+        "conf": 0.98
+      }
     },
     {
       "seq": 147,
@@ -624,7 +815,12 @@
           "credit": "img/05-kamala-garden.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1869.2,
+        "end": 1909.6,
+        "conf": 0.96
+      }
     },
     {
       "seq": 148,
@@ -640,7 +836,12 @@
           "credit": "img/05c-ganges-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1911.26,
+        "end": 1963.48,
+        "conf": 0.96
+      }
     },
     {
       "seq": 149,
@@ -656,7 +857,12 @@
           "credit": "img/05c-ganges-steps.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 1965.08,
+        "end": 2014.98,
+        "conf": 0.99
+      }
     },
     {
       "seq": 150,
@@ -672,7 +878,12 @@
           "credit": "img/05b-zenana-garden-night.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 2016.04,
+        "end": 2059.22,
+        "conf": 0.97
+      }
     },
     {
       "seq": 151,
@@ -688,7 +899,12 @@
           "credit": "img/05b-zenana-garden-night.jpg"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "05",
+        "start": 2060.78,
+        "end": 2121.36,
+        "conf": 0.93
+      }
     },
     {
       "seq": 152,
