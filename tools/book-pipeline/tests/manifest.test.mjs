@@ -287,3 +287,15 @@ test("buildBook: a work kept on one page is one chapter named after the book", (
   const { book } = buildBook({ source, plan: one, pageCount: 4, pages: pg, imageInfo });
   assert.deepEqual(book.chapters.map((c) => c.title), ["Front matter", "Demo Book"]);
 });
+
+// Unit C5a (Dec 26): pictures of our own (or from another edition) placed in a chapter, with credit.
+test("buildBook: extra pictures go on their chapter's first text page, credited, and are copied in", () => {
+  const extraImages = [{ from: "public/books/old/img/m.svg", file: "img/m.svg", chapter: 2, alt: "A Morlock", caption: "", author: "PP Creations - Paras Pranav", license: "Original work", basis: "Original drawing for Echoes in Ink, 2026" }];
+  const pg = pages.map((p) => (p.seq === 4 ? { ...p, kind: "text", text: "Chapter two text." } : p));
+  const { chapterFiles, credits, copies } = buildBook({ source: { ...source, extraImages }, plan, pageCount: 4, pages: pg, imageInfo });
+  const p4 = chapterFiles["chapters/02.json"].pages.find((p) => p.seq === 4);
+  assert.deepEqual(p4.images.map((i) => i.src), ["img/p0004-1.jpg", "img/m.svg"]);
+  assert.equal(credits.files.find((f) => f.path === "img/m.svg").license, "Original work");
+  assert.deepEqual(copies, [{ from: "public/books/old/img/m.svg", path: "img/m.svg" }]);
+  assert.throws(() => buildBook({ source: { ...source, extraImages: [{ ...extraImages[0], chapter: 9 }] }, plan, pageCount: 4, pages: pg, imageInfo }), /no text page in chapter 9/);
+});

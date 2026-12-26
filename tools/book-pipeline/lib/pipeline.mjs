@@ -115,12 +115,12 @@ export async function runBuild({ source, client, commons = client, outDir, fetch
   const files = pages.flatMap((p) => p.images.map((i) => i.file));
   if (source.music?.commons) files.push(source.music.commons); // Unit C3a
   const imageInfo = files.length ? await client.imageInfo(files) : new Map();
-  const { book, chapterFiles, credits, downloads } = buildBook({ source, plan, pageCount, pages, imageInfo, scanUrl });
+  const { book, chapterFiles, credits, downloads, copies } = buildBook({ source, plan, pageCount, pages, imageInfo, scanUrl });
 
   // Fresh JSON every run; keep already-downloaded images so a re-run resumes
   // (Wikimedia paces downloads; a run that stops early is continued by the next one).
   // Unit 4d: also keep files added by hand (a music bed, say) that carry a credit entry.
-  const keep = new Set(downloads.map((d) => d.path));
+  const keep = new Set([...downloads.map((d) => d.path), ...copies.map((c) => c.path)]);
   fs.mkdirSync(outDir, { recursive: true });
   for (const extra of handAddedCredits(outDir, keep)) {
     keep.add(extra.path);
@@ -130,6 +130,11 @@ export async function runBuild({ source, client, commons = client, outDir, fetch
   writeJson(path.join(outDir, "book.json"), book);
   for (const [p, data] of Object.entries(chapterFiles)) writeJson(path.join(outDir, p), data);
   writeJson(path.join(outDir, "credits.json"), credits);
+  for (const c of copies) {
+    const target = path.join(outDir, c.path);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.copyFileSync(path.resolve(c.from), target);
+  }
 
   let fetchedCount = 0;
   for (const d of downloads) {

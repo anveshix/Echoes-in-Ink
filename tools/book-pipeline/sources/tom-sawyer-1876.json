@@ -1,0 +1,25 @@
+{
+  "id": "tom-sawyer-1876",
+  "title": "The Adventures of Tom Sawyer",
+  "author": "Mark Twain",
+  "illustrator": "True W. Williams",
+  "lang": "en",
+  "year": "1876",
+  "edition": "American Publishing Company, Hartford, 1876 (Wikisource scan)",
+  "wikisource": {
+    "site": "en.wikisource.org",
+    "index": "The Adventures of Tom Sawyer.djvu"
+  },
+  "licence": {
+    "india": "Mark Twain died 1910 and True W. Williams died 1897: public domain in India (author death + 60 years)",
+    "us": "Published 1876, before 1931: public domain in the US",
+    "images": "True W. Williams's original illustrations: public domain"
+  },
+  "music": {
+    "commons": "Porch Swing Days - slower (ISRC USUAN1100715).mp3",
+    "file": "audio/porch-swing-days.mp3",
+    "title": "Porch Swing Days",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "duckVolume": 0.18
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "time-machine-heinemann-1895",
+  "title": "The Time Machine",
+  "author": "H. G. Wells",
+  "illustrator": "",
+  "lang": "en",
+  "year": "1895",
+  "edition": "William Heinemann, London, 1895 (Wikisource scan)",
+  "wikisource": {
+    "site": "en.wikisource.org",
+    "index": "The Time Machine (H. G. Wells, William Heinemann, 1895).djvu"
+  },
+  "licence": {
+    "india": "H. G. Wells died 1946: public domain in India since 2007 (author death + 60 years)",
+    "us": "Published 1895, before 1931: public domain in the US",
+    "images": "Pictures from the scan are public domain; pictures added by hand carry their own credit"
+  },
+  "music": {
+    "commons": "Dreamer (ISRC USUAN1600043).mp3",
+    "file": "audio/dreamer.mp3",
+    "title": "Dreamer",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "duckVolume": 0.18
+  }
+}

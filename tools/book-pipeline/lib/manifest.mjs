@@ -59,6 +59,16 @@ export function buildBook({ source, plan, pageCount, pages, imageInfo, scanUrl }
     return { seq: p.seq, printed: p.printed, kind: p.kind, chapter: p.chapter, quality: p.quality, text: p.text, images };
   });
 
+  // Unit C5a: our own pictures (or ones from another edition) placed on a chapter's first text page.
+  const copies = [];
+  for (const x of source.extraImages || []) {
+    const page = pagesOut.find((p) => p.chapter === x.chapter && p.text);
+    if (!page) throw new Error(`buildBook: no text page in chapter ${x.chapter} for ${x.file}`);
+    page.images.push({ src: x.file, alt: x.alt || "", caption: x.caption || "", credit: x.file });
+    creditFiles.push({ path: x.file, source: x.source || "", license: x.license, licenseUrl: x.licenseUrl || "", author: x.author || "", basis: x.basis || "" });
+    copies.push({ from: x.from, path: x.file });
+  }
+
   const groups = new Map();
   for (const p of pagesOut) {
     if (!groups.has(p.chapter)) groups.set(p.chapter, []);
@@ -154,5 +164,5 @@ export function buildBook({ source, plan, pageCount, pages, imageInfo, scanUrl }
     files: creditFiles,
   };
 
-  return { book, chapterFiles, credits, downloads };
+  return { book, chapterFiles, credits, downloads, copies };
 }
