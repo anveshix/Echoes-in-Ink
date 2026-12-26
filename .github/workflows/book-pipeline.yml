@@ -20,6 +20,7 @@ on:
 
 permissions:
   contents: write
+  actions: write  # to start the Book narration workflow when the build ends
 
 # Shared with the Book narration workflow, so the two never write the same branch at once.
 concurrency:
@@ -100,6 +101,12 @@ jobs:
             git commit -m "books: build from Wikisource (pipeline run ${{ github.run_number }})"
             git pull --rebase && git push
           fi
+
+      - name: Start the narration step for books with new recordings
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run book-narration.yml --ref "${{ github.ref_name }}" || echo "Could not start Book narration"
 
       - name: Fail if the completeness check failed
         if: steps.build.outputs.status != '0'

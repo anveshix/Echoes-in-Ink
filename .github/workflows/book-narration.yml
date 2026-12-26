@@ -7,9 +7,10 @@ name: Book narration
 on:
   push:
     branches: ["books/**"]
+    # A source change goes through the Book pipeline first, which starts this workflow when it
+    # ends; starting both on one push let one cancel the other while it waited.
     paths:
       - "tools/book-pipeline/align/**"
-      - "tools/book-pipeline/sources/**"
       - "tools/book-pipeline/lib/narration.mjs"
       - ".github/workflows/book-narration.yml"
   workflow_dispatch:
