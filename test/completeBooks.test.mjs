@@ -15,7 +15,7 @@ const EXPECT = {
   "alice-1866": { pages: 228, reader: "Peter Yearsley", minTimed: 0.8 },
   "the-prophet-1926": { pages: 132, reader: "Mark F. Smith", minTimed: 0.85 },
   "siddhartha-1922": { pages: 386, reader: "Adrian Praetzellis", minTimed: 0.95 },
-  "hound-1902": { pages: 408, reader: "Laurie Anne Walden", minTimed: 0 },
+  "hound-1902": { pages: 408, reader: "Laurie Anne Walden", minTimed: 0.9 },
 };
 
 for (const b of LIBRARY_BOOKS) {

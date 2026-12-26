@@ -8,7 +8,6 @@ import { runShelfAudit } from "../scripts/shelf-audit.mjs";
 import { ALL_CLASSIC_STORYBOOKS } from "../src/data/presets.ts";
 
 const KNOWN_GAPS = [
-  "hound-1902 · narration: device voice only",
   "01_pride_and_prejudice · images: 35 pictures linked from another site, not stored in the app",
   "01_pride_and_prejudice · narration: device voice only",
   "04_the_time_machine · narration: device voice only",

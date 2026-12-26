@@ -6,15 +6,11 @@ Pages, images, music and narration for every book on the shelf. Built by `npm ru
 |---|---|
 | Alice's Adventures in Wonderland (complete edition) | ✓ complete |
 | The Prophet (complete edition) | ✓ complete |
-| The Hound of the Baskervilles (complete edition) | 1 gap |
+| The Hound of the Baskervilles (complete edition) | ✓ complete |
 | Siddhartha (complete edition) | ✓ complete |
 | Pride and Prejudice (classic reader) | 2 gaps |
 | The Time Machine (classic reader) | 1 gap |
 | The Adventures of Tom Sawyer (classic reader) | 2 gaps |
-
-### The Hound of the Baskervilles (complete edition)
-
-- narration: device voice only
 
 ### Pride and Prejudice (classic reader)
 
