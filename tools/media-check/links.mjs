@@ -19,24 +19,45 @@ export function originalCommonsUrl(url) {
   return m ? `https://upload.wikimedia.org/wikipedia/commons/${m[1]}` : url;
 }
 
-async function probe(url, fetchImpl) {
+async function probeOnce(url, fetchImpl) {
   try {
     let res = await fetchImpl(url, { method: "HEAD", headers: UA, redirect: "follow" });
     if (res.status === 405 || res.status === 403) {
       res = await fetchImpl(url, { method: "GET", headers: { ...UA, Range: "bytes=0-0" }, redirect: "follow" });
     }
-    return { url, ok: res.ok, status: res.status };
+    return { url, ok: res.ok, status: res.status, retryAfter: res.headers?.get?.("retry-after") };
   } catch (err) {
     const code = err?.cause?.code || (String(err?.message).match(/E[A-Z]+/) || [String(err?.message)])[0];
     return { url, ok: false, status: code };
   }
 }
 
-/** Check links a few at a time; results in the order given. */
-export async function checkLinks(urls, fetchImpl = fetch, parallel = 6) {
+async function probe(url, fetchImpl, sleep, tries = 5) {
+  let r;
+  for (let t = 0; t < tries; t++) {
+    r = await probeOnce(url, fetchImpl);
+    if (r.status !== 429) break;
+    if (t < tries - 1) await sleep((Number(r.retryAfter) > 0 ? Number(r.retryAfter) : 2 ** (t + 1)) * 1000);
+  }
+  return { url: r.url, ok: r.ok, status: r.status };
+}
+
+const realSleep = (ms) => new Promise((res) => setTimeout(res, ms));
+
+/**
+ * Check links a few at a time; results in the order given. Wikimedia limits how fast a
+ * client may ask, so the default is two at a time with a short pause, and a 429 waits and tries again.
+ */
+export async function checkLinks(urls, fetchImpl = fetch, { parallel = 2, pause = 250, sleep = realSleep } = {}) {
   const out = new Array(urls.length);
   let next = 0;
-  const worker = async () => { while (next < urls.length) { const i = next++; out[i] = await probe(urls[i], fetchImpl); } };
+  const worker = async () => {
+    while (next < urls.length) {
+      const i = next++;
+      out[i] = await probe(urls[i], fetchImpl, sleep);
+      if (pause) await sleep(pause);
+    }
+  };
   await Promise.all(Array.from({ length: Math.min(parallel, urls.length) }, worker));
   return out;
 }

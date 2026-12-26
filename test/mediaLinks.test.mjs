@@ -26,7 +26,7 @@ test("checkLinks: HEAD each link, falls back to GET when HEAD isn't allowed, and
     if (url.endsWith("gone.jpg")) return { ok: false, status: 404 };
     throw new Error("getaddrinfo ENOTFOUND");
   };
-  const r = await checkLinks(["https://a/ok.jpg", "https://a/head.jpg", "https://a/gone.jpg", "https://nohost/x.jpg"], fake);
+  const r = await checkLinks(["https://a/ok.jpg", "https://a/head.jpg", "https://a/gone.jpg", "https://nohost/x.jpg"], fake, { sleep: async () => {} });
   assert.deepEqual(r.map((x) => [x.url.split("/").pop(), x.ok, x.status]), [["ok.jpg", true, 200], ["head.jpg", true, 206], ["gone.jpg", false, 404], ["x.jpg", false, "ENOTFOUND"]]);
   assert.ok(calls.includes("GET https://a/head.jpg"));
 });
@@ -36,4 +36,17 @@ test("the app's books have no link to thumb.wikimedia.org", async () => {
   for (const f of ["public/assets/books/alice_in_wonderland_full.json", "public/assets/books/pride_and_prejudice_full.json", "src/data/presets.ts"]) {
     assert.ok(!fs.readFileSync(f, "utf8").includes("thumb.wikimedia.org"), f);
   }
+});
+
+test("checkLinks: waits and tries again when a site says too many requests (429)", async () => {
+  let n = 0;
+  const waits = [];
+  const fake = async () => (++n < 3 ? { ok: false, status: 429, headers: { get: () => "1" } } : { ok: true, status: 200 });
+  const r = await checkLinks(["https://a/x.jpg"], fake, { parallel: 1, pause: 0, sleep: async (ms) => waits.push(ms) });
+  assert.deepEqual(r.map((x) => [x.ok, x.status]), [[true, 200]]);
+  assert.deepEqual(waits, [1000, 1000]);
+  // gives up after 5 tries
+  const always = async () => ({ ok: false, status: 429, headers: { get: () => null } });
+  const r2 = await checkLinks(["https://a/y.jpg"], always, { parallel: 1, sleep: async () => {} });
+  assert.deepEqual([r2[0].ok, r2[0].status], [false, 429]);
 });
