@@ -61,6 +61,19 @@ export async function politeGet(fetchImpl, url, { tries = 6, baseMs = 3000, dela
   }
 }
 
+/** Credit entries from the previous credits.json for files the pipeline doesn't make, still on disk. */
+function handAddedCredits(outDir, pipelineFiles) {
+  let prev;
+  try {
+    prev = JSON.parse(fs.readFileSync(path.join(outDir, "credits.json"), "utf8"));
+  } catch {
+    return [];
+  }
+  return (prev.files || []).filter(
+    (f) => f?.path && !pipelineFiles.has(f.path) && !f.path.startsWith("img/") && fs.existsSync(path.join(outDir, f.path)),
+  );
+}
+
 export async function runBuild({ source, client, outDir, fetchImpl = globalThis.fetch, log = () => {}, download = {} }) {
   log(`Reading chapter pages of "${source.wikisource.title}"`);
   const subpages = await client.chapterPages(source.wikisource.title);
@@ -81,8 +94,13 @@ export async function runBuild({ source, client, outDir, fetchImpl = globalThis.
 
   // Fresh JSON every run; keep already-downloaded images so a re-run resumes
   // (Wikimedia paces downloads; a run that stops early is continued by the next one).
+  // Unit 4d: also keep files added by hand (a music bed, say) that carry a credit entry.
   const keep = new Set(downloads.map((d) => d.path));
   fs.mkdirSync(outDir, { recursive: true });
+  for (const extra of handAddedCredits(outDir, keep)) {
+    keep.add(extra.path);
+    credits.files.push(extra);
+  }
   for (const f of readTree(outDir)) if (!keep.has(f)) fs.rmSync(path.join(outDir, f));
   writeJson(path.join(outDir, "book.json"), book);
   for (const [p, data] of Object.entries(chapterFiles)) writeJson(path.join(outDir, p), data);
