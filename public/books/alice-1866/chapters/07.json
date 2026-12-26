@@ -247,7 +247,13 @@
           "credit": "img/p0111-1.png"
         }
       ],
-      "voice": "device"
+      "audio": {
+        "rec": "06",
+        "start": 782.18,
+        "end": 815.82,
+        "conf": 0.18,
+        "fill": true
+      }
     },
     {
       "seq": 112,

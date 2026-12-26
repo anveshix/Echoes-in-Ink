@@ -245,3 +245,17 @@ test("verifyBook: narration with device-voice pages and several recordings", () 
   const bad2 = verifyBook({ book, chapters, credits: out.credits, files });
   assert.match(bad2.errors.join("\n"), /unknown recording 09/);
 });
+
+test("verifyBook: pages timed from their neighbours are one warning, not a low-confidence warning each", () => {
+  const out = build();
+  const chapters = structuredClone(Object.values(out.chapterFiles));
+  const pages = chapters.flatMap((c) => c.pages).filter((p) => p.text).sort((a, b) => a.seq - b.seq);
+  pages[0].audio = { rec: "01", start: 0, end: 5, conf: 0.95 };
+  pages[1].audio = { rec: "01", start: 5, end: 9, conf: 0.2, fill: true };
+  pages[2].audio = { rec: "01", start: 9, end: 12, conf: 0.9 };
+  const book = { ...out.book, narration: { recordings: { "01": "u" } } };
+  const r = verifyBook({ book, chapters, credits: out.credits });
+  assert.deepEqual(r.errors, []);
+  assert.ok(r.warnings.includes("1 page timed from the pages around it (the transcript missed its words)"));
+  assert.ok(!r.warnings.some((w) => /needs TTS/.test(w)));
+});

@@ -127,3 +127,61 @@ test("runNarrate: reads cached transcripts, writes book and chapter files, verif
   assert.ok(Array.isArray(res.result.errors));
   assert.throws(() => runNarrate({ source: {}, outDir: out, cacheDir: cache }), /no narration/);
 });
+
+// Unit 5d (Dec 26): Whisper sometimes drops a stretch of speech. A page it missed, between two
+// well-timed pages, takes the time between them when the speaking rate is believable.
+test("pageTimings: a missed page between two timed pages is filled from its neighbours", () => {
+  const pages = [
+    { seq: 1, kind: "text", text: "one two three four five six" },
+    { seq: 2, kind: "text", text: "seven eight nine ten eleven twelve" },
+    { seq: 3, kind: "text", text: "thirteen fourteen fifteen sixteen seventeen eighteen" },
+  ];
+  // page 2's words were not transcribed; the reader took 2.4 s for them (2.5 words/s)
+  const heard = [...words("one two three four five six", 0, 0.4), ...words("thirteen fourteen fifteen sixteen seventeen eighteen", 4.8, 0.4)];
+  const out = pageTimings(pages, heard, "01");
+  assert.equal(out.get(1).audio.end, 2.4);
+  assert.deepEqual(out.get(2).audio, { rec: "01", start: 2.4, end: 4.8, conf: 0, fill: true });
+  assert.equal(out.get(3).audio.start, 4.8);
+});
+
+test("pageTimings: no fill when the gap is too short or too long for the words (title pages, a poem not read)", () => {
+  const pages = [
+    { seq: 1, kind: "text", text: "a long poem that the reader never read aloud at all in this recording of the book" },
+    { seq: 2, kind: "text", text: "chapter one alice was beginning to get very tired" },
+  ];
+  const heard = words("chapter one alice was beginning to get very tired", 1.0, 0.4);
+  const out = pageTimings(pages, heard, "01");
+  assert.equal(out.get(1).voice, "device", "18 words in 1 s is not believable");
+  // too slow: 2 words over 20 s
+  const slow = pageTimings(
+    [{ seq: 1, kind: "text", text: "a b c" }, { seq: 2, kind: "text", text: "x y" }, { seq: 3, kind: "text", text: "d e f" }],
+    [...words("a b c", 0, 0.4), ...words("d e f", 21.2, 0.4)],
+    "01",
+  );
+  assert.equal(slow.get(2).voice, "device");
+  // a missed last page ends with the recording's last heard word
+  const tail = pageTimings(
+    [{ seq: 1, kind: "text", text: "a b c d" }, { seq: 2, kind: "text", text: "w x y z" }],
+    [...words("a b c d", 0, 0.4), { w: "zz", s: 1.6, e: 3.2 }],
+    "01",
+  );
+  assert.equal(tail.get(2).audio.fill, true);
+  assert.equal(tail.get(2).audio.end, 3.2);
+});
+
+test("pageTimings: a recording's first page, partly heard after the LibriVox intro, starts at its first heard word", () => {
+  const pages = [
+    { seq: 1, kind: "text", text: "chapter iii a caucus race they were indeed a queer looking party" },
+    { seq: 2, kind: "text", text: "the birds with draggled feathers the animals with their fur" },
+  ];
+  // intro, then the reader says "chapter three" (not "iii"), and Whisper drops "caucus race"
+  const heard = words("this is a librivox recording chapter three a they were indeed a queer looking party the birds with draggled feathers the animals with their fur", 0, 0.4);
+  const out = pageTimings(pages, heard, "03");
+  const p1 = out.get(1).audio;
+  assert.equal(p1.fill, true);
+  assert.equal(p1.start, 2, "starts at 'chapter', the first heard word of the page");
+  assert.equal(p1.end, out.get(2).audio.start);
+  // nothing of the page heard at all (a title page): still the device voice
+  const none = pageTimings([{ seq: 1, kind: "text", text: "title page words here" }, pages[1]], heard, "03");
+  assert.equal(none.get(1).voice, "device");
+});

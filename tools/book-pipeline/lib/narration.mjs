@@ -2,6 +2,8 @@
 // The recording is transcribed by stable-ts in CI (tools/book-pipeline/align/transcribe.py);
 // here the heard words are matched to the book's words, so the book text stays the master.
 export const MIN_CONF = 0.8;
+// Unit 5d: believable reading speed (words per second) for a page filled from its neighbours.
+export const FILL_RATE = [1.5, 4.5];
 
 /** Plain lower-case word tokens: no accents, no punctuation. */
 export function tokens(text) {
@@ -58,7 +60,8 @@ export function pageTimings(pages, words, rec) {
   const owner = [];
   for (const p of pages) for (const t of tokens(p.text)) { bookTok.push(t); owner.push(p.seq); }
   const match = alignTokens(bookTok, heard.map((h) => h.t));
-  const out = new Map();
+  // Pass 1: pages whose own words were heard well enough.
+  const timed = [];
   let prevEnd = 0;
   for (const p of pages) {
     if (!p.text) continue;
@@ -66,14 +69,48 @@ export function pageTimings(pages, words, rec) {
     let total = 0;
     owner.forEach((s, k) => { if (s === p.seq) { total++; if (match[k] >= 0) idx.push(match[k]); } });
     const conf = total ? idx.length / total : 0;
-    if (conf < MIN_CONF) { out.set(p.seq, { voice: "device" }); continue; }
-    let start = heard[idx[0]].s;
-    const end = heard[idx[idx.length - 1]].e;
-    if (start < prevEnd) start = prevEnd;
-    if (!(end > start)) { out.set(p.seq, { voice: "device" }); continue; }
-    out.set(p.seq, { audio: { rec, start: round(start), end: round(end), conf: round(conf) } });
-    prevEnd = end;
+    const row = { seq: p.seq, words: total, conf, audio: null, firstHeard: idx.length ? heard[idx[0]].s : null };
+    if (conf >= MIN_CONF) {
+      let start = heard[idx[0]].s;
+      const end = heard[idx[idx.length - 1]].e;
+      if (start < prevEnd) start = prevEnd;
+      if (end > start) { row.audio = { rec, start: round(start), end: round(end), conf: round(conf) }; prevEnd = end; }
+    }
+    timed.push(row);
   }
+  // Pass 2 (Unit 5d): a run of missed pages after a timed page takes the time up to the next
+  // timed page (or the recording's last word), split by word count, if the speed is believable.
+  const lastHeard = heard.length ? heard[heard.length - 1].e : 0;
+  for (let i = 0; i < timed.length; i++) {
+    if (timed[i].audio || (i > 0 && !timed[i - 1].audio)) continue;
+    let j = i;
+    while (j < timed.length && !timed[j].audio) j++;
+    let run = timed.slice(i, j);
+    let gStart;
+    if (i > 0) gStart = timed[i - 1].audio.end;
+    else {
+      // The recording's opening run (after the LibriVox intro): start at the first heard word;
+      // pages before it (title, contents, a poem not read) stay with the device voice.
+      const k = run.findIndex((r) => r.firstHeard !== null);
+      if (k === -1 || j === timed.length) { i = j - 1; continue; }
+      run = run.slice(k);
+      gStart = run[0].firstHeard;
+    }
+    const gEnd = j < timed.length ? timed[j].audio.start : lastHeard;
+    const words = run.reduce((n, r) => n + r.words, 0);
+    const rate = gEnd > gStart ? words / (gEnd - gStart) : Infinity;
+    if (rate >= FILL_RATE[0] && rate <= FILL_RATE[1]) {
+      let t = gStart;
+      for (const r of run) {
+        const end = t + ((gEnd - gStart) * r.words) / words;
+        r.audio = { rec, start: round(t), end: round(end), conf: round(r.conf), fill: true };
+        t = end;
+      }
+    }
+    i = j - 1;
+  }
+  const out = new Map();
+  for (const r of timed) out.set(r.seq, r.audio ? { audio: r.audio } : { voice: "device" });
   return out;
 }
 

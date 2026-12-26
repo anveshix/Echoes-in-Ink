@@ -66,6 +66,7 @@ export function verifyBook({ book, chapters, credits, files, sourceSha }) {
   // 6. Narration timings, once audio exists (Unit 5a: several recordings, device-voice pages).
   let narrated = 0;
   let deviceVoice = 0;
+  let filled = 0;
   let prev = null;
   const recs = book.narration?.recordings;
   for (const p of pages) {
@@ -83,11 +84,13 @@ export function verifyBook({ book, chapters, credits, files, sourceSha }) {
     if (sameSource && p.audio.start < prev.audio.end) {
       errors.push(`page ${p.seq} audio starts before page ${prev.seq} ends`);
     }
-    if (typeof p.audio.conf === "number" && p.audio.conf < MIN_AUDIO_CONF) {
+    if (p.audio.fill) filled++;
+    else if (typeof p.audio.conf === "number" && p.audio.conf < MIN_AUDIO_CONF) {
       warnings.push(`page ${p.seq} narration confidence ${p.audio.conf.toFixed(2)} (needs TTS)`);
     }
     prev = p;
   }
+  if (filled) warnings.push(`${filled} page${filled === 1 ? "" : "s"} timed from the pages around it (the transcript missed its words)`);
   if (deviceVoice) warnings.push(`${deviceVoice} page${deviceVoice === 1 ? "" : "s"} read by the device voice (no recording, or the recording didn't match well)`);
   // collapse "no narration yet" into one line when nothing is narrated
   if (!narrated && !book.narration) {
