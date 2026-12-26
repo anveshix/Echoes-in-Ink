@@ -280,3 +280,10 @@ test("buildBook: a music bed that is missing on Commons or not free to reuse sto
     assert.throws(() => buildBook({ source: { ...source, music }, plan, pageCount: 4, pages, imageInfo: info }), /not public domain, CC0 or CC BY/);
   }
 });
+
+test("buildBook: a work kept on one page is one chapter named after the book", () => {
+  const one = { index: plan.index, chapters: [{ n: 1, title: "Opening pages", source: "Demo Book (1866)", from: 2, to: 4 }] };
+  const pg = pages.map((p) => ({ ...p, chapter: p.seq === 1 ? 0 : 1 }));
+  const { book } = buildBook({ source, plan: one, pageCount: 4, pages: pg, imageInfo });
+  assert.deepEqual(book.chapters.map((c) => c.title), ["Front matter", "Demo Book"]);
+});

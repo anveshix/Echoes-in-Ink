@@ -23,7 +23,9 @@ function wikiUrl(site, title) {
  */
 export function buildBook({ source, plan, pageCount, pages, imageInfo, scanUrl }) {
   const site = source.wikisource?.site || "en.wikisource.org";
-  const chapterTitles = new Map(plan.chapters.map((c) => [c.n, c.title]));
+  // A work kept on one Wikisource page (The Prophet) is one chapter: name it after the book.
+  const single = plan.chapters.length === 1 && plan.chapters[0].title === "Opening pages";
+  const chapterTitles = new Map(plan.chapters.map((c) => [c.n, single ? source.title : c.title]));
   const lastN = plan.chapters.length + 1;
   const downloads = [];
   const creditFiles = [];
