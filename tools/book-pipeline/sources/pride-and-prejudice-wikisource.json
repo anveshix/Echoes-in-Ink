@@ -1,0 +1,27 @@
+{
+  "id": "pride-and-prejudice-wikisource",
+  "title": "Pride and Prejudice",
+  "author": "Jane Austen",
+  "illustrator": "",
+  "lang": "en",
+  "year": "1813",
+  "edition": "Wikisource scan",
+  "wikisource": {
+    "site": "en.wikisource.org",
+    "index": "Pride and Prejudice.djvu"
+  },
+  "licence": {
+    "india": "Jane Austen died 1817: public domain in India",
+    "us": "Published 1813: public domain in the US",
+    "images": "Pictures from the scan are public domain; pictures added by hand carry their own credit"
+  },
+  "music": {
+    "from": "public/books/pride-and-prejudice/audio/pillow-waltz.mp3",
+    "file": "audio/pillow-waltz.mp3",
+    "title": "Pillow Waltz",
+    "artist": "DURU-AI",
+    "license": "CC0 1.0",
+    "source": "https://github.com/uncle-sheepsky/duru-ai-cc0-bgm",
+    "duckVolume": 0.18
+  }
+}

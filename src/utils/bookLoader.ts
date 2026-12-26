@@ -200,7 +200,7 @@ export function bookToStorybook(meta: LibraryBookMeta, chapters: LibraryChapter[
     // Unit C3a: the book's own music bed (CC BY music is credited next to the MUSIC button).
     backgroundMusicUrl: meta.music?.url ? baseUrl + meta.music.url : undefined,
     musicAttribution: meta.music
-      ? `${meta.music.title} — ${meta.music.artist} · ${meta.music.license} · Wikimedia Commons`
+      ? `${meta.music.title} — ${meta.music.artist} · ${meta.music.license}${/wikimedia\.org/.test(meta.music.source || "") ? " · Wikimedia Commons" : ""}`
       : undefined,
     musicDuckVolume: meta.music?.duckVolume,
     coverImagePrompt: meta.title,

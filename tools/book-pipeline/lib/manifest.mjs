@@ -28,6 +28,7 @@ export function buildBook({ source, plan, pageCount, pages, imageInfo, scanUrl }
   const chapterTitles = new Map(plan.chapters.map((c) => [c.n, single ? source.title : c.title]));
   const lastN = plan.chapters.length + 1;
   const downloads = [];
+  const copies = [];
   const creditFiles = [];
   const seen = new Map();
 
@@ -60,7 +61,6 @@ export function buildBook({ source, plan, pageCount, pages, imageInfo, scanUrl }
   });
 
   // Unit C5a: our own pictures (or ones from another edition) placed on a chapter's first text page.
-  const copies = [];
   for (const x of source.extraImages || []) {
     const page = pagesOut.find((p) => p.chapter === x.chapter && p.text);
     if (!page) throw new Error(`buildBook: no text page in chapter ${x.chapter} for ${x.file}`);
@@ -98,23 +98,31 @@ export function buildBook({ source, plan, pageCount, pages, imageInfo, scanUrl }
     });
   }
 
-  // Unit C3a: the book's own music bed, from Commons (public domain, CC0 or CC BY only).
+  // Unit C3a: the book's own music bed, from Commons or already in the repo (public domain, CC0 or
+  // CC BY only).
   let music = null;
   if (source.music) {
     const m = source.music;
-    const info = imageInfo.get(m.commons) || imageInfo.get(String(m.commons).replace(/ /g, "_"));
-    if (!info || !info.license) throw new Error(`buildBook: no licence for music ${m.commons}`);
-    if (/BY-SA|\bNC\b|-NC|\bND\b|-ND/i.test(info.license)) {
-      throw new Error(`buildBook: music ${m.commons} is ${info.license}, not public domain, CC0 or CC BY`);
+    const notFree = (lic) => /BY-SA|\bNC\b|-NC|\bND\b|-ND/i.test(lic);
+    let info;
+    if (m.from) {
+      info = { license: m.license, licenseUrl: m.licenseUrl || "", descriptionUrl: m.source || "", artist: m.artist || "" };
+      if (!info.license) throw new Error(`buildBook: no licence for music ${m.from}`);
+      if (notFree(info.license)) throw new Error(`buildBook: music ${m.from} is ${info.license}, not public domain, CC0 or CC BY`);
+      copies.push({ from: m.from, path: m.file });
+    } else {
+      info = imageInfo.get(m.commons) || imageInfo.get(String(m.commons).replace(/ /g, "_"));
+      if (!info || !info.license) throw new Error(`buildBook: no licence for music ${m.commons}`);
+      if (notFree(info.license)) throw new Error(`buildBook: music ${m.commons} is ${info.license}, not public domain, CC0 or CC BY`);
+      downloads.push({ url: info.url || info.thumbUrl, path: m.file });
     }
-    downloads.push({ url: info.url || info.thumbUrl, path: m.file });
     creditFiles.push({
       path: m.file,
       source: info.descriptionUrl,
       license: info.license,
       licenseUrl: info.licenseUrl || "",
       author: m.artist || info.artist || "",
-      basis: `Music bed "${m.title}", licensed ${info.license} via Wikimedia Commons`,
+      basis: `Music bed "${m.title}", licensed ${info.license}${m.from ? "" : " via Wikimedia Commons"}`,
     });
     music = {
       url: m.file,

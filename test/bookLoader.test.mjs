@@ -114,13 +114,15 @@ test("bookToStorybook: the book's music bed plays and is credited", async () => 
     id: "demo", title: "Demo", author: "A", year: "1866",
     edition: { label: "Demo Press", scan: "D.djvu", pages: 1 },
     chapters: [{ n: 1, title: "Ch", file: "chapters/01.json", firstSeq: 1, lastSeq: 1, pageCount: 1, plate: null }],
-    music: { url: "audio/w.mp3", title: "Fairytale Waltz", artist: "Kevin MacLeod (incompetech.com)", license: "CC BY 3.0", loop: true, duckVolume: 0.18 },
+    music: { url: "audio/w.mp3", title: "Fairytale Waltz", artist: "Kevin MacLeod (incompetech.com)", license: "CC BY 3.0", source: "https://commons.wikimedia.org/wiki/File:Fairytale_Waltz.mp3", loop: true, duckVolume: 0.18 },
   };
   const s = bookToStorybook(meta, [{ chapter: 1, title: "Ch", pages: [{ seq: 1, printed: "1", kind: "text", text: "x", images: [] }] }], "./books/demo/");
   assert.equal(s.backgroundMusicUrl, "./books/demo/audio/w.mp3");
   assert.equal(s.musicAttribution, "Fairytale Waltz — Kevin MacLeod (incompetech.com) · CC BY 3.0 · Wikimedia Commons");
   assert.equal(s.musicDuckVolume, 0.18);
   assert.equal(s.modelsUsed.composer, "Fairytale Waltz — Kevin MacLeod (incompetech.com)");
+  const cc0 = bookToStorybook({ ...meta, music: { ...meta.music, title: "Pillow Waltz", artist: "DURU-AI", license: "CC0 1.0", source: "https://example.org" } }, [{ chapter: 1, title: "Ch", pages: [] }], "./b/");
+  assert.equal(cc0.musicAttribution, "Pillow Waltz — DURU-AI · CC0 1.0");
   const quiet = bookToStorybook({ ...meta, music: null }, [{ chapter: 1, title: "Ch", pages: [] }], "./b/");
   assert.equal(quiet.backgroundMusicUrl, undefined);
 });

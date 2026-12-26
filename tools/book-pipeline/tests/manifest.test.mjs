@@ -299,3 +299,14 @@ test("buildBook: extra pictures go on their chapter's first text page, credited,
   assert.deepEqual(copies, [{ from: "public/books/old/img/m.svg", path: "img/m.svg" }]);
   assert.throws(() => buildBook({ source: { ...source, extraImages: [{ ...extraImages[0], chapter: 9 }] }, plan, pageCount: 4, pages: pg, imageInfo }), /no text page in chapter 9/);
 });
+
+test("buildBook: a music bed already in the repo is copied in with its own credit", () => {
+  const music = { from: "public/books/old/audio/w.mp3", file: "audio/w.mp3", title: "Pillow Waltz", artist: "DURU-AI", license: "CC0 1.0", source: "https://example.org/tracks", duckVolume: 0.18 };
+  const { book, credits, copies, downloads } = buildBook({ source: { ...source, music }, plan, pageCount: 4, pages, imageInfo });
+  assert.equal(book.music.license, "CC0 1.0");
+  assert.equal(book.music.title, "Pillow Waltz");
+  assert.ok(copies.some((c) => c.path === "audio/w.mp3" && c.from === "public/books/old/audio/w.mp3"));
+  assert.ok(!downloads.some((d) => d.path === "audio/w.mp3"));
+  assert.equal(credits.files.find((f) => f.path === "audio/w.mp3").author, "DURU-AI");
+  assert.throws(() => buildBook({ source: { ...source, music: { ...music, license: "CC BY-NC 4.0" } }, plan, pageCount: 4, pages, imageInfo }), /not public domain, CC0 or CC BY/);
+});
