@@ -1,5 +1,19 @@
 # Changelog (परिवर्तन सूची)
 
+## v1.4.0 — Alice read aloud by a person (Dec 26, 2026)
+
+### Added
+- Alice's Adventures in Wonderland plays the LibriVox recording read by Peter Yearsley, page by
+  page: 190 of the 228 pages follow the recording, and 8 pages it doesn't read (title, the opening
+  poem, contents and two pages it didn't match) use the device voice.
+- **Listen (सुनें)** in the reader plays the open page's part of the recording and turns the page.
+- Book narration workflow: `stable-ts` (new dependency, approved Dec 26) transcribes each chapter
+  on CPU; `cli narrate` times each page and the completeness check reports pages on the device voice.
+- Credits screen and NOTICE name LibriVox and Peter Yearsley.
+
+### Changed
+- A book rebuild adds the saved narration timings again, so a rebuild doesn't lose them.
+
 ## v1.3.0 — whole-app licence audit (Dec 26, 2026)
 
 ### Changed

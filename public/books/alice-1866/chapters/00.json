@@ -72,7 +72,8 @@
       "kind": "front",
       "quality": 4,
       "text": "ALICE'S ADVENTURES\n\nIN WONDERLAND.",
-      "images": []
+      "images": [],
+      "voice": "device"
     },
     {
       "seq": 10,

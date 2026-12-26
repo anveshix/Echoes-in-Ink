@@ -72,6 +72,8 @@ export interface StorybookPage {
   durationSeconds?: number;
   isChapterStart?: boolean;
   useSpeechNarration?: boolean;
+  /** Unit 5c: this page's part of a human recording (LibriVox), played by the Listen button. */
+  narration?: { url: string; start: number; end: number };
 }
 
 export interface StorybookModelsUsed {
@@ -108,6 +110,8 @@ export interface Storybook {
   backgroundMusicDataUrl?: string;
   musicDuckVolume?: number;
   musicAttribution?: string;
+  /** Unit 5c: credit for the human narration, e.g. "Read by … · LibriVox · public domain". */
+  narrationCredit?: string;
   masterAudioUrl?: string;
   fullAudiobookUrl?: string;
   fullAudiobookDataUrl?: string;

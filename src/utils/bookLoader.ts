@@ -45,6 +45,7 @@ export interface LibraryBookMeta {
   year?: string;
   edition: { label: string; scan: string; pages: number; scanUrl?: string };
   chapters: LibraryChapterMeta[];
+  narration?: { kind: string; reader?: string; project?: string; recordings: Record<string, string> };
 }
 
 export interface LibraryImage {
@@ -59,7 +60,8 @@ export interface LibraryPage {
   kind: "text" | "plate" | "blank" | "front" | "back" | "missing";
   text: string;
   images: LibraryImage[];
-  audio?: { start: number; end: number; conf?: number };
+  audio?: { rec?: string; start: number; end: number; conf?: number };
+  voice?: "device";
 }
 
 export interface LibraryChapter {
@@ -109,6 +111,7 @@ export function pageToStorybookPage(
   chapter: Pick<LibraryChapterMeta, "title">,
   baseUrl: string,
   chapterPlate: string | null,
+  recordings: Record<string, string> = {},
 ): StorybookPage {
   const own = page.images[0];
   const imageSrc = own?.src || (page.kind === "blank" ? null : chapterPlate);
@@ -131,6 +134,10 @@ export function pageToStorybookPage(
     illustrationPrompt: own?.alt || "",
     imageCaption: own?.caption || (page.kind === "blank" ? "Blank page in the original edition" : ""),
     imageUrl: imageSrc ? baseUrl + imageSrc : undefined,
+    narration:
+      page.audio?.rec && recordings[page.audio.rec]
+        ? { url: recordings[page.audio.rec], start: page.audio.start, end: page.audio.end }
+        : undefined,
   };
 }
 
@@ -139,7 +146,7 @@ export function bookToStorybook(meta: LibraryBookMeta, chapters: LibraryChapter[
   const pages = chapters
     .flatMap((ch) => {
       const cm = byN.get(ch.chapter) || { title: ch.title, plate: null };
-      return ch.pages.map((p) => pageToStorybookPage(p, cm, baseUrl, cm.plate));
+      return ch.pages.map((p) => pageToStorybookPage(p, cm, baseUrl, cm.plate, meta.narration?.recordings));
     })
     .sort((a, b) => a.pageNumber - b.pageNumber);
   const cover = meta.chapters.find((c) => c.plate)?.plate;
@@ -158,6 +165,9 @@ export function bookToStorybook(meta: LibraryBookMeta, chapters: LibraryChapter[
     musicPrompt: "",
     coverImagePrompt: meta.title,
     coverImageUrl: cover ? baseUrl + cover : undefined,
+    narrationCredit: meta.narration?.reader
+      ? `Read by ${meta.narration.reader} · LibriVox · public domain`
+      : undefined,
     modelsUsed: {
       orchestrator: "tools/book-pipeline",
       cli: "node tools/book-pipeline/cli.mjs",

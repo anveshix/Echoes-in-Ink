@@ -63,26 +63,35 @@ export function verifyBook({ book, chapters, credits, files, sourceSha }) {
     }
   }
 
-  // 6. Narration timings, once audio exists.
+  // 6. Narration timings, once audio exists (Unit 5a: several recordings, device-voice pages).
   let narrated = 0;
+  let deviceVoice = 0;
+  let filled = 0;
   let prev = null;
+  const recs = book.narration?.recordings;
   for (const p of pages) {
     if (!p.text) continue;
     if (!p.audio) {
-      if (narrated || book.narration) errors.push(`page ${p.seq} has text but no narration`);
+      if (p.voice === "device") deviceVoice++;
+      else if (narrated || book.narration) errors.push(`page ${p.seq} has text but no narration`);
       else warnings.push(`page ${p.seq} has no narration yet`);
       continue;
     }
     narrated++;
+    if (recs && p.audio.rec && !(p.audio.rec in recs)) errors.push(`page ${p.seq} uses unknown recording ${p.audio.rec}`);
     if (!(p.audio.end > p.audio.start)) errors.push(`page ${p.seq} audio ends before it starts`);
-    if (prev && prev.audio && prev.chapter === p.chapter && p.audio.start < prev.audio.end) {
+    const sameSource = prev && prev.audio && (p.audio.rec !== undefined ? prev.audio.rec === p.audio.rec : prev.chapter === p.chapter);
+    if (sameSource && p.audio.start < prev.audio.end) {
       errors.push(`page ${p.seq} audio starts before page ${prev.seq} ends`);
     }
-    if (typeof p.audio.conf === "number" && p.audio.conf < MIN_AUDIO_CONF) {
+    if (p.audio.fill) filled++;
+    else if (typeof p.audio.conf === "number" && p.audio.conf < MIN_AUDIO_CONF) {
       warnings.push(`page ${p.seq} narration confidence ${p.audio.conf.toFixed(2)} (needs TTS)`);
     }
     prev = p;
   }
+  if (filled) warnings.push(`${filled} page${filled === 1 ? "" : "s"} timed from the pages around it (the transcript missed its words)`);
+  if (deviceVoice) warnings.push(`${deviceVoice} page${deviceVoice === 1 ? "" : "s"} read by the device voice (no recording, or the recording didn't match well)`);
   // collapse "no narration yet" into one line when nothing is narrated
   if (!narrated && !book.narration) {
     const n = warnings.filter((w) => / has no narration yet$/.test(w)).length;

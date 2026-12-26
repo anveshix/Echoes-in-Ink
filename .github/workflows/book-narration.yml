@@ -1,0 +1,130 @@
+# Stage 3/4 — Unit 5b: Book narration (पुस्तक वाचन). Runs only on books/** branches, never on main.
+# 1 plan: which recordings have no cached transcript yet
+# 2 transcribe: stable-ts (the one approved new tool) turns each LibriVox chapter into word timings
+# 3 narrate: match the words to the book's pages, run the completeness check, commit to the branch
+name: Book narration
+
+on:
+  push:
+    branches: ["books/**"]
+    paths:
+      - "tools/book-pipeline/align/**"
+      - "tools/book-pipeline/sources/**"
+      - "tools/book-pipeline/lib/narration.mjs"
+      - ".github/workflows/book-narration.yml"
+  workflow_dispatch:
+    inputs:
+      book:
+        description: "Book id (file name in tools/book-pipeline/sources without .json)"
+        required: true
+        default: "alice-1866"
+
+permissions:
+  contents: write
+
+# Shared with the Book pipeline workflow, so the two never write the same branch at once.
+concurrency:
+  group: books-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  BOOK: ${{ github.event.inputs.book || 'alice-1866' }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      todo: ${{ steps.plan.outputs.todo }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        name: Recordings without a transcript
+        run: |
+          node -e '
+            const fs = require("fs");
+            const id = process.env.BOOK;
+            const src = JSON.parse(fs.readFileSync(`tools/book-pipeline/sources/${id}.json`, "utf8"));
+            const todo = (src.narration?.recordings || [])
+              .filter((r) => !fs.existsSync(`tools/book-pipeline/cache/${id}/words-${r.id}.json`))
+              .map((r) => ({ id: r.id, url: r.url }));
+            console.log(`${todo.length} recordings to transcribe`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `todo=${JSON.stringify(todo)}\n`);
+          '
+
+  transcribe:
+    needs: plan
+    if: needs.plan.outputs.todo != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        rec: ${{ fromJson(needs.plan.outputs.todo) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: tools/book-pipeline/align/requirements.txt
+      - name: Install stable-ts (CPU only) and ffmpeg (it decodes the MP3)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch torchaudio
+          python -m pip install -r tools/book-pipeline/align/requirements.txt
+          python -m pip show stable-ts | head -2
+      - name: Unit test
+        working-directory: tools/book-pipeline/align
+        run: python -m unittest test_transcribe -v
+      - name: Download the LibriVox chapter
+        run: curl -fsSL --retry 5 --retry-delay 10 -A "book-pipeline/1.0 (static site build)" -o "$RUNNER_TEMP/rec.mp3" "${{ matrix.rec.url }}"
+      - name: Transcribe with word timings
+        run: python tools/book-pipeline/align/transcribe.py --audio "$RUNNER_TEMP/rec.mp3" --out "words-${{ matrix.rec.id }}.json" --model base.en
+      - uses: actions/upload-artifact@v4
+        with:
+          name: words-${{ matrix.rec.id }}
+          path: words-${{ matrix.rec.id }}.json
+          retention-days: 7
+
+  narrate:
+    needs: [plan, transcribe]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.todo != '[]'
+        continue-on-error: true  # chapters that failed to transcribe stay on the device voice
+        with:
+          pattern: words-*
+          merge-multiple: true
+          path: tools/book-pipeline/cache/${{ env.BOOK }}
+      - name: Unit tests with coverage gate (≥ 80%)
+        run: npm run test:books
+      - name: Match words to pages and check the book
+        id: narrate
+        run: |
+          set +e
+          node tools/book-pipeline/cli.mjs narrate "$BOOK"
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat "public/books/$BOOK/coverage-report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit transcripts and timings back to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p "tools/book-pipeline/cache/$BOOK"
+          git add -A "tools/book-pipeline/cache/$BOOK" "public/books/$BOOK"
+          if git diff --cached --quiet; then echo "No changes to commit"; else
+            git commit -m "books: narration timings for $BOOK (run ${{ github.run_number }})"
+            git pull --rebase && git push
+          fi
+      - name: Fail if the completeness check failed
+        if: steps.narrate.outputs.status != '0'
+        run: exit 1

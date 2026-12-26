@@ -8,6 +8,9 @@ on:
     branches: ["books/**"]
     paths:
       - "tools/book-pipeline/**"
+      - "!tools/book-pipeline/align/**"
+      - "!tools/book-pipeline/cache/**"
+      - "!tools/book-pipeline/lib/narration.mjs"
       - ".github/workflows/book-pipeline.yml"
   workflow_dispatch:
     inputs:
@@ -18,8 +21,9 @@ on:
 permissions:
   contents: write
 
+# Shared with the Book narration workflow, so the two never write the same branch at once.
 concurrency:
-  group: book-pipeline-${{ github.ref }}
+  group: books-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -28,6 +32,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-node@v4
         with:
@@ -50,6 +56,10 @@ jobs:
             echo "::group::Build $id"
             # stop after 40 min so the commit step still saves progress; the next run resumes
             timeout 40m node tools/book-pipeline/cli.mjs build "$id" || status=1
+            # Unit 5b: a rebuild writes fresh pages, so add the cached narration timings again.
+            if grep -q '"narration"' "tools/book-pipeline/sources/$id.json"; then
+              node tools/book-pipeline/cli.mjs narrate "$id" || status=1
+            fi
             echo "::endgroup::"
             if [ -f "public/books/$id/coverage-report.md" ]; then
               cat "public/books/$id/coverage-report.md" >> "$GITHUB_STEP_SUMMARY"
@@ -66,7 +76,7 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "books: build from Wikisource (pipeline run ${{ github.run_number }})"
-            git push
+            git pull --rebase && git push
           fi
 
       - name: Fail if the completeness check failed

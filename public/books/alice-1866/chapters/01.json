@@ -23,7 +23,8 @@
       "kind": "text",
       "quality": 4,
       "text": "ALICE'S ADVENTURES\n\nIN WONDERLAND.\n\nBY\n\nLEWIS CARROLL.\n\nWITH FORTY-TWO ILLUSTRATIONS\n\nBY JOHN TENNIEL.\n\nLondon:\n\nMACMILLAN AND CO.\n\n1866.\n\n[The Right of Translation and Reproduction is Reserved.]",
-      "images": []
+      "images": [],
+      "voice": "device"
     },
     {
       "seq": 14,
@@ -46,7 +47,8 @@
       "kind": "text",
       "quality": 4,
       "text": "All in the golden afternoon\nFull leisurely we glide;\nFor both our oars, with little skill,\nBy little arms are plied,\nWhile little hands make vain pretence\nOur wanderings to guide.\n\nAh, cruel Three! In such an hour.\nBeneath such dreamy weather.\nTo beg a tale of breath too weak\nTo stir the tiniest feather!\nYet what can one poor voice avail\nAgainst three tongues together?",
-      "images": []
+      "images": [],
+      "voice": "device"
     },
     {
       "seq": 16,
@@ -54,7 +56,8 @@
       "kind": "text",
       "quality": 4,
       "text": "Imperious Prima flashes forth\nHer edict \"to begin it\"—\nIn gentler tone Secunda hopes\n\"There will be nonsense in it!\"—\nWhile Tertia interrupts the tale\nNot more than once a minute.\n\nAnon, to sudden silence won,\nIn fancy they pursue\nThe dream-child moving through a land\nOf wonders wild and new,\nIn friendly chat with bird or beast—\nAnd half believe it true.\n\nAnd ever, as the story drained\nThe wells of fancy dry,\nAnd faintly strove that weary one\nTo put the subject by,\n\"The rest next time—\" \"It is next time!\"\nThe happy voices cry.",
-      "images": []
+      "images": [],
+      "voice": "device"
     },
     {
       "seq": 17,
@@ -62,7 +65,8 @@
       "kind": "text",
       "quality": 4,
       "text": "Thus grew the tale of Wonderland:\nThus slowly, one by one,\nIts quaint events were hammered out—\nAnd now the tale is done,\nAnd home we steer, a merry crew,\nBeneath the setting sun.\n\nAlice! a childish story take,\nAnd with a gentle hand\nLay it where Childhood's dreams are twined\nIn Memory's mystic band,\nLike pilgrim's wither'd wreath of flowers\nPluck'd in a far-off land.",
-      "images": []
+      "images": [],
+      "voice": "device"
     },
     {
       "seq": 18,
@@ -78,7 +82,8 @@
       "kind": "text",
       "quality": 4,
       "text": "CONTENTS.\n\nChapter Page\n\nI.\n\nDown the rabbit-hole\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n1\n\nII.\n\nThe pool of tears\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n15\n\nIII.\n\nA caucus-race and a long tale\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n29\n\nIV.\n\nThe rabbit sends in a little bill\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n41\n\nV.\n\nAdvice from a caterpillar\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n59\n\nVI.\n\nPig and pepper\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n67\n\nVII.\n\nA mad tea-party\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n95\n\nVIII.\n\nThe queen's croquet-ground\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n112\n\nIX.\n\nThe mock-turtle's story\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n130\n\nX.\n\nThe lobster quadrille\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n147\n\nXI.\n\nWho stole the tarts?\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n162\n\nXII.\n\nAlice's evidence\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n\n176",
-      "images": []
+      "images": [],
+      "voice": "device"
     },
     {
       "seq": 20,

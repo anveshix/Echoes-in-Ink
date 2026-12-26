@@ -6,10 +6,107 @@
   "lang": "en",
   "year": "1865",
   "edition": "Macmillan, London, 1866 (Wikisource scan)",
-  "wikisource": { "site": "en.wikisource.org", "title": "Alice's Adventures in Wonderland (1866)" },
+  "wikisource": {
+    "site": "en.wikisource.org",
+    "title": "Alice's Adventures in Wonderland (1866)"
+  },
   "licence": {
     "india": "Lewis Carroll died 1898 and John Tenniel died 1914: public domain in India (author death + 60 years)",
     "us": "Published 1866, before 1931: public domain in the US",
     "images": "John Tenniel's original 1866 illustrations: public domain"
+  },
+  "narration": {
+    "kind": "librivox",
+    "reader": "Peter Yearsley",
+    "project": "https://librivox.org/900",
+    "archive": "alice_wonderland_0711_librivox",
+    "licence": "LibriVox recordings are in the public domain (LibriVox, version 3, solo reading)",
+    "recordings": [
+      {
+        "id": "01",
+        "url": "https://archive.org/download/alice_wonderland_0711_librivox/alice_01_carroll_64kb.mp3",
+        "chapters": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "02",
+        "url": "https://archive.org/download/alice_wonderland_0711_librivox/alice_02_carroll_64kb.mp3",
+        "chapters": [
+          3
+        ]
+      },
+      {
+        "id": "03",
+        "url": "https://archive.org/download/alice_wonderland_0711_librivox/alice_03_carroll_64kb.mp3",
+        "chapters": [
+          4
+        ]
+      },
+      {
+        "id": "04",
+        "url": "https://archive.org/download/alice_wonderland_0711_librivox/alice_04_carroll_64kb.mp3",
+        "chapters": [
+          5
+        ]
+      },
+      {
+        "id": "05",
+        "url": "https://archive.org/download/alice_wonderland_0711_librivox/alice_05_carroll_64kb.mp3",
+        "chapters": [
+          6
+        ]
+      },
+      {
+        "id": "06",
+        "url": "https://archive.org/download/alice_wonderland_0711_librivox/alice_06_carroll_64kb.mp3",
+        "chapters": [
+          7
+        ]
+      },
+      {
+        "id": "07",
+        "url": "https://archive.org/download/alice_wonderland_0711_librivox/alice_07_carroll_64kb.mp3",
+        "chapters": [
+          8
+        ]
+      },
+      {
+        "id": "08",
+        "url": "https://archive.org/download/alice_wonderland_0711_librivox/alice_08_carroll_64kb.mp3",
+        "chapters": [
+          9
+        ]
+      },
+      {
+        "id": "09",
+        "url": "https://archive.org/download/alice_wonderland_0711_librivox/alice_09_carroll_64kb.mp3",
+        "chapters": [
+          10
+        ]
+      },
+      {
+        "id": "10",
+        "url": "https://archive.org/download/alice_wonderland_0711_librivox/alice_10_carroll_64kb.mp3",
+        "chapters": [
+          11
+        ]
+      },
+      {
+        "id": "11",
+        "url": "https://archive.org/download/alice_wonderland_0711_librivox/alice_11_carroll_64kb.mp3",
+        "chapters": [
+          12
+        ]
+      },
+      {
+        "id": "12",
+        "url": "https://archive.org/download/alice_wonderland_0711_librivox/alice_12_carroll_64kb.mp3",
+        "chapters": [
+          13
+        ]
+      }
+    ]
   }
 }

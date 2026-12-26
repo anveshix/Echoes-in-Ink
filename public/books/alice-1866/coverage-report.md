@@ -8,13 +8,14 @@ Edition (संस्करण): Macmillan, London, 1866 (Wikisource scan) · sc
 | Pages with text | 198 |
 | Illustrations (चित्र) | 44 |
 | Words (शब्द) | 27875 |
-| Narrated pages (वाचन) | 0 |
+| Narrated pages (वाचन) | 190 |
 | Size | 13.8 MB |
 | Text SHA-256 | `4bafc2670854f76b589c6322866a566109ceda62102bc389d0c45dc9bf97aa1c` |
 
-Result (परिणाम): **PASS** · 0 errors · 2 warnings
+Result (परिणाम): **PASS** · 0 errors · 3 warnings
 
 ## Warnings (चेतावनी)
 
 - Chapter 14 (End matter) has no illustration (image gap)
-- page 9 has no narration yet (and 197 more pages)
+- 7 pages timed from the pages around it (the transcript missed its words)
+- 8 pages read by the device voice (no recording, or the recording didn't match well)
