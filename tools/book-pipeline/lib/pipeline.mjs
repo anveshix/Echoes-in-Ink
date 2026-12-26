@@ -78,8 +78,11 @@ function handAddedCredits(outDir, pipelineFiles) {
 export async function runBuild({ source, client, commons = client, outDir, fetchImpl = globalThis.fetch, log = () => {}, download = {} }) {
   // Unit C3a: a music bed named by a Commons search is resolved to its file name first.
   if (source.music?.search && !source.music.commons) {
-    const name = await commons.findFile(source.music.search.query, source.music.search.match);
-    if (!name) throw new Error(`No Commons file matches the music search "${source.music.search.query}"`);
+    // One search, or several in order of preference: the first that finds a file wins.
+    const tries = [].concat(source.music.search);
+    let name = null;
+    for (const t of tries) if (!name) name = await commons.findFile(t.query, t.match);
+    if (!name) throw new Error(`No Commons file matches the music search "${tries.map((t) => t.query).join('" or "')}"`);
     log(`Music: ${name}`);
     source = { ...source, music: { ...source.music, commons: name } };
   }

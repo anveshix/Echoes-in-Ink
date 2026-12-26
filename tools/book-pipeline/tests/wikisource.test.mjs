@@ -352,3 +352,14 @@ test("client waits and tries again when search is too busy", async () => {
   assert.equal(await client.findFile("q", "^M"), "M (ISRC 1).mp3");
   assert.equal(n, 2);
 });
+
+test("runBuild: several music searches are tried in order until one finds a file", async () => {
+  const source = { id: "x", title: "X", wikisource: { title: "X" }, music: { file: "audio/m.mp3", title: "M", search: [{ query: "a", match: "^A" }, { query: "b", match: "^B" }] } };
+  const asked = [];
+  const commons = { findFile: async (q) => { asked.push(q); return q === "b" ? "B (ISRC 2).mp3" : null; } };
+  const client = { chapterPages: async () => { throw new Error("stop here"); } };
+  const logs = [];
+  await assert.rejects(runBuild({ source, client, commons, outDir: "/nonexistent", log: (m) => logs.push(m) }), /stop here/);
+  assert.deepEqual(asked, ["a", "b"]);
+  assert.ok(logs.includes("Music: B (ISRC 2).mp3"));
+});
