@@ -57,7 +57,7 @@ test("checkCommonsUrls: asks the Commons API once a batch instead of loading eac
   const fake = async (url) => {
     calls.push(url);
     return { ok: true, status: 200, json: async () => ({ query: { normalized: [{ from: "File:Thomson-PP01.jpg", to: "File:Thomson-PP01.jpg" }], pages: {
-      "1": { title: "File:Thomson-PP01.jpg", imageinfo: [{ url: "https://upload.wikimedia.org/wikipedia/commons/1/17/Thomson-PP01.jpg" }] },
+      "1": { title: "File:Thomson-PP01.jpg", imageinfo: [{ url: "https://upload.wikimedia.org/wikipedia/commons/1/17/Thomson-PP01.jpg?utm_source=commons.wikimedia.org" }] },
       "2": { title: "File:Moved.jpg", imageinfo: [{ url: "https://upload.wikimedia.org/wikipedia/commons/a/ab/Moved.jpg" }] },
       "-1": { title: "File:Gone.png", missing: "" },
     } } }) };

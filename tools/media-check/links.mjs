@@ -90,6 +90,6 @@ export async function checkCommonsUrls(urls, fetchImpl = fetch) {
   return urls.map((url) => {
     const real = info.get(fileOf(url));
     if (!real) return { url, ok: false, status: "missing on Commons" };
-    return same(originalCommonsUrl(url), real) ? { url, ok: true, status: 200 } : { url, ok: false, status: "wrong path", real };
+    return same(originalCommonsUrl(url), real.split("?")[0]) ? { url, ok: true, status: 200 } : { url, ok: false, status: "wrong path", real };
   });
 }
