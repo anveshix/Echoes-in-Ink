@@ -11,6 +11,8 @@ export interface LibraryBookEntry {
   pages: number;
   coverId: string;
   summary: string;
+  /** Unit C9: the classic on the shelf that opens this complete edition (presets.ts id). */
+  classicId?: string;
 }
 
 /** Books built by tools/book-pipeline and committed under public/books/. */
@@ -23,6 +25,27 @@ export const LIBRARY_BOOKS: LibraryBookEntry[] = [
     pages: 228,
     coverId: "rose",
     summary: "The complete 1866 Macmillan edition, page by page, with all of John Tenniel's illustrations.",
+    classicId: "03_alice_in_wonderland",
+  },
+  {
+    id: "the-prophet-1926",
+    title: "The Prophet",
+    author: "Kahlil Gibran",
+    year: "1923",
+    pages: 132,
+    coverId: "rose",
+    summary: "The complete Knopf edition, page by page, with Kahlil Gibran's own twelve drawings.",
+    classicId: "06_the_prophet",
+  },
+  {
+    id: "siddhartha-1922",
+    title: "Siddhartha",
+    author: "Hermann Hesse",
+    year: "1922",
+    pages: 386,
+    coverId: "rose",
+    summary: "The complete free English translation (Project Gutenberg #2500), read aloud by Adrian Praetzellis.",
+    classicId: "07_siddhartha",
   },
 ];
 
