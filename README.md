@@ -39,3 +39,17 @@ npm start
 For multi-instance Cloud Run deployments, store `FILE_TOKEN_SECRET` in Secret
 Manager or as a shared service-level environment variable so all instances can
 decrypt and verify opaque tokens across requests.
+
+## Licence and credits (लाइसेंस और श्रेय)
+
+*Stage 6 of the Dec 26 licence clean-up.*
+
+- The app started from Google AI Studio's "audio-storybooks" starter app, licensed under
+  Apache-2.0. See [NOTICE](NOTICE) and [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt).
+- [LICENSE](LICENSE) covers only PP Developers' own work. Public-domain books and pictures,
+  the Apache-2.0 starter code and Creative Commons music keep their own terms.
+- No Google demo pictures, recordings or music are used. Book pictures are public-domain
+  plates from Wikimedia Commons. `npm run media:check` (and the *Media licence check* workflow)
+  asks Commons that every linked file exists and is public domain, CC0 or CC BY.
+- Kevin MacLeod's CC BY 3.0 music is credited on screen next to the music button, with a link
+  to the licence.
