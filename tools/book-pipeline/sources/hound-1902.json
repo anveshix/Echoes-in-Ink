@@ -22,16 +22,16 @@
     "duckVolume": 0.18,
     "search": [
       {
-        "query": "Kevin MacLeod Lightless Dawn",
-        "match": "^Lightless Dawn \\("
+        "query": "Lightless Dawn",
+        "match": "^Lightless Dawn \\(ISRC"
       },
       {
-        "query": "Kevin MacLeod Dark Walk",
-        "match": "^Dark Walk \\("
+        "query": "Dark Walk",
+        "match": "^Dark Walk \\(ISRC"
       },
       {
-        "query": "Kevin MacLeod Ghost Story",
-        "match": "^Ghost Story \\("
+        "query": "Ghost Story",
+        "match": "^Ghost Story \\(ISRC"
       }
     ]
   }
