@@ -152,7 +152,26 @@
       "plate": null
     }
   ],
-  "narration": null,
+  "narration": {
+    "kind": "librivox",
+    "reader": "Peter Yearsley",
+    "project": "https://librivox.org/900",
+    "licence": "LibriVox recordings are in the public domain (LibriVox, version 3, solo reading)",
+    "recordings": {
+      "10": "https://archive.org/download/alice_wonderland_0711_librivox/alice_10_carroll_64kb.mp3",
+      "11": "https://archive.org/download/alice_wonderland_0711_librivox/alice_11_carroll_64kb.mp3",
+      "12": "https://archive.org/download/alice_wonderland_0711_librivox/alice_12_carroll_64kb.mp3",
+      "01": "https://archive.org/download/alice_wonderland_0711_librivox/alice_01_carroll_64kb.mp3",
+      "02": "https://archive.org/download/alice_wonderland_0711_librivox/alice_02_carroll_64kb.mp3",
+      "03": "https://archive.org/download/alice_wonderland_0711_librivox/alice_03_carroll_64kb.mp3",
+      "04": "https://archive.org/download/alice_wonderland_0711_librivox/alice_04_carroll_64kb.mp3",
+      "05": "https://archive.org/download/alice_wonderland_0711_librivox/alice_05_carroll_64kb.mp3",
+      "06": "https://archive.org/download/alice_wonderland_0711_librivox/alice_06_carroll_64kb.mp3",
+      "07": "https://archive.org/download/alice_wonderland_0711_librivox/alice_07_carroll_64kb.mp3",
+      "08": "https://archive.org/download/alice_wonderland_0711_librivox/alice_08_carroll_64kb.mp3",
+      "09": "https://archive.org/download/alice_wonderland_0711_librivox/alice_09_carroll_64kb.mp3"
+    }
+  },
   "music": null,
   "credits": "credits.json",
   "pipeline": "1"
