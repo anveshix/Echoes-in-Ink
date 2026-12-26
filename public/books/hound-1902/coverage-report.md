@@ -8,11 +8,11 @@ Edition (संस्करण): George Newnes, London, 1902 (Wikisource scan) �
 | Pages with text | 381 |
 | Illustrations (चित्र) | 17 |
 | Words (शब्द) | 61147 |
-| Narrated pages (वाचन) | 0 |
-| Size | 23.9 MB |
+| Narrated pages (वाचन) | 356 |
+| Size | 24.0 MB |
 | Text SHA-256 | `514bb0fa23e04b9108488dd029e45178cfbcaccb8480dc3aa80ddee08cc4e75f` |
 
-Result (परिणाम): **PASS** · 0 errors · 8 warnings
+Result (परिणाम): **PASS** · 0 errors · 9 warnings
 
 ## Warnings (चेतावनी)
 
@@ -23,4 +23,5 @@ Result (परिणाम): **PASS** · 0 errors · 8 warnings
 - Chapter 15 (Chapter XIII: Fixing the Nets) has no illustration (image gap)
 - Chapter 17 (Chapter XV: A Retrospection) has no illustration (image gap)
 - Chapter 18 (End matter) has no illustration (image gap)
-- page 5 has no narration yet (and 380 more pages)
+- 49 pages timed from the pages around it (the transcript missed its words)
+- 25 pages read by the device voice (no recording, or the recording didn't match well)
