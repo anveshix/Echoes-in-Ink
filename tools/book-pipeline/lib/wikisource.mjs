@@ -151,6 +151,19 @@ export function createWikisourceClient({ site, fetchImpl = globalThis.fetch, del
     return hit || null;
   }
 
+  /** Unit C4: the main page (before any "/") that transcludes pages of this scan, or null. */
+  async function workForIndex(index, probe = [20, 40, 60, 80]) {
+    const counts = new Map();
+    for (const n of probe) {
+      const j = await call({ action: "query", titles: `Page:${index}/${n}`, prop: "transcludedin", tinamespace: "0", tilimit: "50" });
+      for (const t of j.query?.pages?.[0]?.transcludedin || []) {
+        const main = String(t.title).split("/")[0];
+        counts.set(main, (counts.get(main) || 0) + 1);
+      }
+    }
+    return [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+  }
+
   async function imageInfo(files, width = 1280) {
     const out = new Map();
     const list = [...new Set(files)];
@@ -180,5 +193,5 @@ export function createWikisourceClient({ site, fetchImpl = globalThis.fetch, del
     return out;
   }
 
-  return { call, wikitext, chapterPages, pageCount, fetchPages, imageInfo, findFile };
+  return { call, wikitext, chapterPages, pageCount, fetchPages, imageInfo, findFile, workForIndex };
 }

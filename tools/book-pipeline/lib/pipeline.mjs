@@ -93,6 +93,11 @@ export async function runBuild({ source, client, commons = client, outDir, fetch
     const title = source.music.title || musicTitleFromFile(name);
     source = { ...source, music: { ...source.music, commons: name, title } };
   }
+  if (!source.wikisource.title && source.wikisource.index) {
+    const title = await client.workForIndex(source.wikisource.index);
+    if (!title) throw new Error(`No Wikisource page transcludes ${source.wikisource.index}`);
+    source = { ...source, wikisource: { ...source.wikisource, title } };
+  }
   log(`Reading chapter pages of "${source.wikisource.title}"`);
   const subpages = await client.chapterPages(source.wikisource.title);
   const plan = planChapters(subpages);

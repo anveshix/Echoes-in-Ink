@@ -369,3 +369,29 @@ test("musicTitleFromFile drops the ISRC code and the extension", async () => {
   assert.equal(musicTitleFromFile("Dark Walk (ISRC USUAN1100123).mp3"), "Dark Walk");
   assert.equal(musicTitleFromFile("Lightless_Dawn.ogg"), "Lightless Dawn");
 });
+
+// Unit C4: when a work's main Wikisource page lists several editions, the source names the scan,
+// and the build finds the main page that transcludes that scan's pages.
+test("client.workForIndex finds the main page whose chapters transclude the scan", async () => {
+  const fetchImpl = async (url) => {
+    const u = new URL(url);
+    const t = u.searchParams.get("titles");
+    const n = Number(t.split("/").pop());
+    const pages = [{ title: t, transcludedin: n === 30 ? [{ ns: 0, title: "The Hound of the Baskervilles (Newnes)/Chapter 3" }, { ns: 0, title: "The Hound of the Baskervilles (Newnes)/Chapter 3" }] : [] }];
+    return { ok: true, status: 200, json: async () => ({ query: { pages } }) };
+  };
+  const client = createWikisourceClient({ site: "s", fetchImpl, delayMs: 0 });
+  assert.equal(await client.workForIndex("Hound of Baskervilles.djvu", [10, 30, 60]), "The Hound of the Baskervilles (Newnes)");
+  const none = createWikisourceClient({ site: "s", delayMs: 0, fetchImpl: async (url) => ({ ok: true, status: 200, json: async () => ({ query: { pages: [{ title: new URL(url).searchParams.get("titles") }] } }) }) });
+  assert.equal(await none.workForIndex("X.djvu", [5]), null);
+});
+
+test("runBuild: a source that names only the scan reads the main page found for it", async () => {
+  const source = { id: "x", title: "X", wikisource: { index: "X.djvu" } };
+  let asked;
+  const client = { workForIndex: async () => "X (1902)", chapterPages: async (t) => { asked = t; throw new Error("stop here"); } };
+  await assert.rejects(runBuild({ source, client, outDir: "/nonexistent" }), /stop here/);
+  assert.equal(asked, "X (1902)");
+  const lost = { workForIndex: async () => null };
+  await assert.rejects(runBuild({ source, client: lost, outDir: "/nonexistent" }), /No Wikisource page transcludes X\.djvu/);
+});
