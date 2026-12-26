@@ -21,8 +21,8 @@
     "artist": "Kevin MacLeod (incompetech.com)",
     "duckVolume": 0.18,
     "search": {
-      "query": "Meditation Impromptu 01 Kevin MacLeod",
-      "match": "^Meditation Impromptu 01 \\("
+      "query": "Meditation Impromptu 01",
+      "match": "^Meditation Impromptu 01 \\(ISRC"
     }
   }
 }

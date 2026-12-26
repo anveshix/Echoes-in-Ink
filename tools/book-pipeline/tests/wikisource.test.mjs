@@ -313,17 +313,17 @@ test("runBuild keeps hand-added files that have a credit entry, with their credi
 });
 
 // Unit C3a: find a music file on Commons by search when its exact file name isn't known.
-test("client.findFile returns the first File: title that matches, or null", async () => {
+test("client.findFile lists files by name prefix and returns the first that matches, or null", async () => {
   const seen = [];
   const fetchImpl = async (url) => {
     const u = new URL(url);
     seen.push(Object.fromEntries(u.searchParams));
-    return { ok: true, status: 200, json: async () => ({ query: { search: [{ title: "File:Meditation Impromptu 02 (ISRC USUAN1100162).mp3" }, { title: "File:Meditation Impromptu 01 (ISRC USUAN1100161).mp3" }] } }) };
+    return { ok: true, status: 200, json: async () => ({ query: { allimages: [{ name: "Meditation_Impromptu_01_(ISRC_USUAN1100161).mp3" }, { name: "Meditation_Impromptu_01_extra.ogg" }] } }) };
   };
   const client = createWikisourceClient({ site: "commons.wikimedia.org", fetchImpl, delayMs: 0 });
-  assert.equal(await client.findFile("Meditation Impromptu 01 Kevin MacLeod", "^Meditation Impromptu 01 \\(ISRC"), "Meditation Impromptu 01 (ISRC USUAN1100161).mp3");
-  assert.equal(seen[0].list, "search");
-  assert.equal(seen[0].srnamespace, "6");
+  assert.equal(await client.findFile("Meditation Impromptu 01", "^Meditation Impromptu 01 \\(ISRC"), "Meditation Impromptu 01 (ISRC USUAN1100161).mp3");
+  assert.equal(seen[0].list, "allimages");
+  assert.equal(seen[0].aiprefix, "Meditation_Impromptu_01");
   assert.equal(await client.findFile("x", "^Nothing"), null);
 });
 
@@ -345,7 +345,7 @@ test("runBuild: a music search that matches names the file, then the build goes 
 test("client waits and tries again when search is too busy", async () => {
   const replies = [
     { ok: true, status: 200, json: async () => ({ error: { code: "search-too-busy", info: "Search is currently too busy. Please try again later." } }) },
-    { ok: true, status: 200, json: async () => ({ query: { search: [{ title: "File:M (ISRC 1).mp3" }] } }) },
+    { ok: true, status: 200, json: async () => ({ query: { allimages: [{ name: "M_(ISRC_1).mp3" }] } }) },
   ];
   let n = 0;
   const client = createWikisourceClient({ site: "s", delayMs: 0, retryBaseMs: 0, fetchImpl: async () => replies[n++] });
