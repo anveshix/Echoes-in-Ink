@@ -15,8 +15,9 @@ on:
   workflow_dispatch:
     inputs:
       book:
-        description: "Book id (file name in tools/book-pipeline/sources without .json)"
-        required: true
+        description: "Book id (file name in tools/book-pipeline/sources without .json); empty builds what needs it"
+        required: false
+        default: ""
 
 permissions:
   contents: write
