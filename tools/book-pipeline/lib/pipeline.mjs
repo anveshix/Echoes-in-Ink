@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { planChapters, parsePagelist, buildPages } from "./structure.mjs";
 import { buildBook, canonicalText } from "./manifest.mjs";
+import { importFullBook } from "./importFull.mjs";
 import { verifyBook, coverageReport } from "./verify.mjs";
 import { normalise, sha256 } from "./text.mjs";
 import { applyNarration } from "./narration.mjs";
@@ -136,6 +137,22 @@ export async function runBuild({ source, client, commons = client, outDir, fetch
   fs.writeFileSync(path.join(outDir, "coverage-report.md"), coverageReport(b2, result));
   log(`Verify: ${result.errors.length} errors, ${result.warnings.length} warnings`);
   return result;
+}
+
+/**
+ * Unit C8: a book kept as a Project Gutenberg text (source.from.fullJson) is written into its
+ * book folder from that file, then checked. Pictures and music already in the folder stay.
+ */
+export function runImport({ source, outDir, log = () => {} }) {
+  const full = JSON.parse(fs.readFileSync(source.from.fullJson, "utf8"));
+  const { book, chapterFiles, credits } = importFullBook({ source, full });
+  fs.mkdirSync(outDir, { recursive: true });
+  for (const f of readTree(outDir)) if (/^chapters\//.test(f)) fs.rmSync(path.join(outDir, f));
+  writeJson(path.join(outDir, "book.json"), book);
+  for (const [p, data] of Object.entries(chapterFiles)) writeJson(path.join(outDir, p), data);
+  writeJson(path.join(outDir, "credits.json"), credits);
+  log(`Imported ${book.edition.pages} pages in ${book.chapters.length} chapters from ${source.from.fullJson}`);
+  return runVerify(outDir, { writeReport: true });
 }
 
 /**
