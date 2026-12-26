@@ -197,22 +197,22 @@ test("EPUB3 compiler generates spec-compliant EPUB3 with SMIL 3.0 media overlays
   assert.match(smil, /#turn-1-2/);
 });
 
-test("SSRF asset allowlist permits only official gstatic storybook assets", () => {
+test("SSRF asset allowlist permits only Wikimedia Commons files", () => {
   assert.ok(
     validateRemoteAssetUrl(
-      "https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/master/01_pride_and_prejudice.mp4"
+      "https://upload.wikimedia.org/wikipedia/commons/1/17/Thomson-PP01.jpg"
     )
   );
-  assert.equal(validateRemoteAssetUrl("http://www.gstatic.com/aistudio/starter-apps/audio-storybooks/a.png"), null);
-  assert.equal(validateRemoteAssetUrl("https://evil.example.com/aistudio/starter-apps/audio-storybooks/a.png"), null);
+  assert.equal(validateRemoteAssetUrl("http://upload.wikimedia.org/wikipedia/commons/a.png"), null);
+  assert.equal(validateRemoteAssetUrl("https://evil.example.com/wikipedia/commons/a.png"), null);
   assert.equal(validateRemoteAssetUrl("http://127.0.0.1:3000/api/health"), null);
   assert.equal(validateRemoteAssetUrl("http://169.254.169.254/latest/meta-data/"), null);
   assert.equal(
-    validateRemoteAssetUrl("https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/../secret.txt"),
+    validateRemoteAssetUrl("https://upload.wikimedia.org/wikipedia/commons/../secret.txt"),
     null
   );
   assert.equal(
-    validateRemoteAssetUrl("https://www.gstatic.com/aistudio/starter-apps/audio-storybooks/a.png?redirect=1"),
+    validateRemoteAssetUrl("https://upload.wikimedia.org/wikipedia/commons/a.png?redirect=1"),
     null
   );
 });

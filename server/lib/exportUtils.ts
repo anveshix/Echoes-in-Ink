@@ -1,7 +1,8 @@
 import type { DialogueLine, Storybook, StorybookPage, StorybookPalette } from "../../src/types";
 
-export const ALLOWED_ASSET_HOST = "www.gstatic.com";
-export const ALLOWED_ASSET_PATH_PREFIX = "/aistudio/starter-apps/audio-storybooks/";
+// Public-domain plates come from Wikimedia Commons (Google's demo server is no longer used).
+export const ALLOWED_ASSET_HOST = "upload.wikimedia.org";
+export const ALLOWED_ASSET_PATH_PREFIX = "/wikipedia/commons/";
 
 export const ALLOWED_IMAGE_MIME_MAP: Record<string, string> = {
   "image/png": "png",

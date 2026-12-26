@@ -54,6 +54,7 @@ import {
   resolvePhraseSceneCue,
 } from "./utils/sceneDirector";
 import { loadExpandedStorybook } from "./data/fullBookLoader";
+import { musicCredit } from "./utils/musicCredit";
 import {
   buildChapterIndex,
   loadReadingProgress,
@@ -2811,6 +2812,29 @@ export default function App() {
               >
                 {isMusicEnabled ? "MUSIC ON" : "MUSIC OFF"}
               </button>
+              {(() => {
+                // CC BY music must be credited where readers can see it (licence clean-up, Dec 26).
+                const credit = storybook.backgroundMusicUrl ? musicCredit(storybook.musicAttribution) : null;
+                if (!credit) return null;
+                return (
+                  <>
+                    <span>·</span>
+                    {credit.licenseUrl ? (
+                      <a
+                        className="austen-music-credit"
+                        href={credit.licenseUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-testid="music-credit"
+                      >
+                        {credit.text}
+                      </a>
+                    ) : (
+                      <span className="austen-music-credit" data-testid="music-credit">{credit.text}</span>
+                    )}
+                  </>
+                );
+              })()}
               <label className="austen-volume-control" title="Adjust narration & music volume">
                 <span className="austen-volume-label">VOL</span>
                 <input

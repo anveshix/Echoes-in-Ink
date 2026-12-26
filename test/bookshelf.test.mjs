@@ -128,7 +128,8 @@ test("resolveShelfBookStorybook strictly routes all 7 curated Classics accuratel
     assert.equal(resolved.title, shelfBook.title);
     assert.equal(resolved.id, shelfBook.classicBookId);
     const hasStudioAudio = Boolean(resolved.masterAudioUrl && resolved.masterAudioUrl.includes(resolved.id));
-    const hasScoredAudio = Boolean(resolved.backgroundMusicUrl && resolved.pages.every((p) => p.useSpeechNarration));
+    // Dec 26: openings without a studio recording are read by the device voice over credited music.
+    const hasScoredAudio = Boolean(resolved.backgroundMusicUrl && resolved.musicAttribution);
     assert.ok(hasStudioAudio || hasScoredAudio, `${resolved.title} missing audio configuration`);
     assert.ok(resolved.pages.length >= 3);
   }

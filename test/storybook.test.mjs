@@ -54,8 +54,10 @@ test("Fairytale Bound Book Cover and Jane Austen Two-Page Open Folio Spread matc
   assert.match(presetsSrc, /LONGBOURN, HERTFORDSHIRE/);
   assert.match(presetsSrc, /antigravity-preview-09-2026 \(gemini-4-neon\)/);
   assert.match(presetsSrc, /gemini-api-cli/);
-  assert.match(presetsSrc, /01_pride_and_prejudice_diorama_scene_1\.png/);
-  assert.match(presetsSrc, /https:\/\/www\.gstatic\.com\/aistudio\/starter-apps\/audio-storybooks\/master\/01_pride_and_prejudice\.mp4/);
+  // Dec 26 licence clean-up: Google's demo diorama and master recording were replaced by
+  // Hugh Thomson's 1894 public-domain plates and spoken narration.
+  assert.match(presetsSrc, /Thomson-PP01\.jpg/);
+  assert.doesNotMatch(presetsSrc, /gstatic\.com\/aistudio/);
   assert.match(presetsSrc, /"startSec":\s*5\.4/);
 
   const appSrc = fs.readFileSync(path.join(ROOT, "src/App.tsx"), "utf-8");
