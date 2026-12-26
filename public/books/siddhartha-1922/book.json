@@ -125,7 +125,26 @@
       "plate": "img/12a-govinda-vision.jpg"
     }
   ],
-  "narration": null,
+  "narration": {
+    "kind": "librivox",
+    "reader": "Adrian Praetzellis",
+    "project": "https://librivox.org/siddhartha-by-hermann-hesse/",
+    "licence": "LibriVox recordings are in the public domain",
+    "recordings": {
+      "10": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_10_hesse_64kb.mp3",
+      "11": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_11_hesse_64kb.mp3",
+      "12": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_12_hesse_64kb.mp3",
+      "01": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_01_hesse_64kb.mp3",
+      "02": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_02_hesse_64kb.mp3",
+      "03": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_03_hesse_64kb.mp3",
+      "04": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_04_hesse_64kb.mp3",
+      "05": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_05_hesse_64kb.mp3",
+      "06": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_06_hesse_64kb.mp3",
+      "07": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_07_hesse_64kb.mp3",
+      "08": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_08_hesse_64kb.mp3",
+      "09": "https://archive.org/download/siddhartha_ap_librivox/siddhartha_09_hesse_64kb.mp3"
+    }
+  },
   "music": {
     "url": "audio/meditation-impromptu-02.mp3",
     "title": "Meditation Impromptu 02",

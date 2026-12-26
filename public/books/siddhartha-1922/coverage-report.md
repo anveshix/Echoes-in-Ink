@@ -16,4 +16,4 @@ Result (परिणाम): **PASS** · 0 errors · 1 warnings
 
 ## Warnings (चेतावनी)
 
-- page 1 has no narration yet (and 385 more pages)
+- 386 pages read by the device voice (no recording, or the recording didn't match well)
