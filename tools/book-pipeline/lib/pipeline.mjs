@@ -75,6 +75,11 @@ function handAddedCredits(outDir, pipelineFiles) {
   );
 }
 
+/** "Dark Walk (ISRC USUAN1100123).mp3" → "Dark Walk" */
+export function musicTitleFromFile(name) {
+  return String(name).replace(/\s*\(ISRC[^)]*\)/i, "").replace(/\.[a-z0-9]+$/i, "").replace(/_/g, " ").trim();
+}
+
 export async function runBuild({ source, client, commons = client, outDir, fetchImpl = globalThis.fetch, log = () => {}, download = {} }) {
   // Unit C3a: a music bed named by a Commons search is resolved to its file name first.
   if (source.music?.search && !source.music.commons) {
@@ -84,7 +89,9 @@ export async function runBuild({ source, client, commons = client, outDir, fetch
     for (const t of tries) if (!name) name = await commons.findFile(t.query, t.match);
     if (!name) throw new Error(`No Commons file matches the music search "${tries.map((t) => t.query).join('" or "')}"`);
     log(`Music: ${name}`);
-    source = { ...source, music: { ...source.music, commons: name } };
+    // An unnamed track takes its title from the file: "Dark Walk (ISRC USUAN1100123).mp3" → "Dark Walk".
+    const title = source.music.title || musicTitleFromFile(name);
+    source = { ...source, music: { ...source.music, commons: name, title } };
   }
   log(`Reading chapter pages of "${source.wikisource.title}"`);
   const subpages = await client.chapterPages(source.wikisource.title);

@@ -363,3 +363,9 @@ test("runBuild: several music searches are tried in order until one finds a file
   assert.deepEqual(asked, ["a", "b"]);
   assert.ok(logs.includes("Music: B (ISRC 2).mp3"));
 });
+
+test("musicTitleFromFile drops the ISRC code and the extension", async () => {
+  const { musicTitleFromFile } = await import("../lib/pipeline.mjs");
+  assert.equal(musicTitleFromFile("Dark Walk (ISRC USUAN1100123).mp3"), "Dark Walk");
+  assert.equal(musicTitleFromFile("Lightless_Dawn.ogg"), "Lightless Dawn");
+});
