@@ -9,6 +9,6 @@ const results = [
   ...(await checkLinks(urls.filter((u) => !isCommonsUpload(u)))),
 ];
 const bad = results.filter((r) => !r.ok);
-for (const r of bad) console.log(`FAIL ${r.status} ${r.url}`);
+for (const r of bad) console.log(`FAIL ${r.status} ${r.url}${r.real ? ` (Commons has ${r.real})` : ""}`);
 console.log(`${results.length} remote media links checked, ${bad.length} don't load`);
 process.exit(bad.length ? 1 : 0);
