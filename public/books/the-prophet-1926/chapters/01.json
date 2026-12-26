@@ -13,7 +13,7 @@
         "rec": "01",
         "start": 25.92,
         "end": 74.9,
-        "conf": 0.92
+        "conf": 0.95
       }
     },
     {
@@ -27,7 +27,7 @@
         "rec": "01",
         "start": 76.22,
         "end": 135.98,
-        "conf": 0.97
+        "conf": 0.98
       }
     },
     {
@@ -40,7 +40,7 @@
       "audio": {
         "rec": "01",
         "start": 135.98,
-        "end": 187.62,
+        "end": 187.6,
         "conf": 0.99
       }
     },
@@ -53,10 +53,9 @@
       "images": [],
       "audio": {
         "rec": "01",
-        "start": 187.62,
-        "end": 240.12,
-        "conf": 0.58,
-        "fill": true
+        "start": 188.68,
+        "end": 239.46,
+        "conf": 0.96
       }
     },
     {
@@ -91,10 +90,9 @@
       "images": [],
       "audio": {
         "rec": "01",
-        "start": 240.12,
+        "start": 241.18,
         "end": 296.6,
-        "conf": 0.79,
-        "fill": true
+        "conf": 0.99
       }
     },
     {
@@ -106,9 +104,9 @@
       "images": [],
       "audio": {
         "rec": "01",
-        "start": 296.6,
+        "start": 296.72,
         "end": 344.84,
-        "conf": 0.95
+        "conf": 0.94
       }
     },
     {
@@ -121,7 +119,7 @@
       "audio": {
         "rec": "01",
         "start": 345.76,
-        "end": 400.34,
+        "end": 400.3,
         "conf": 0.97
       }
     },
@@ -134,9 +132,9 @@
       "images": [],
       "audio": {
         "rec": "01",
-        "start": 401.36,
+        "start": 401.38,
         "end": 464.5,
-        "conf": 0.97
+        "conf": 0.96
       }
     },
     {
@@ -150,7 +148,7 @@
         "rec": "01",
         "start": 464.5,
         "end": 523.62,
-        "conf": 0.95
+        "conf": 0.96
       }
     },
     {
@@ -163,7 +161,7 @@
       "audio": {
         "rec": "01",
         "start": 523.62,
-        "end": 570.28,
+        "end": 570.24,
         "conf": 0.97
       }
     },
@@ -199,8 +197,8 @@
       "images": [],
       "audio": {
         "rec": "01",
-        "start": 570.28,
-        "end": 625.46,
+        "start": 570.24,
+        "end": 619.1,
         "conf": 0.98
       }
     },
@@ -974,13 +972,7 @@
       "quality": 4,
       "text": "Then said a teacher, Speak to us of Teaching.\n\nAnd he said:\n\nNo man can reveal to you aught but that which already lies half asleep in the dawning of your knowledge.\n\nThe teacher who walks in the shadow of the temple, among his followers, gives not of his wisdom but rather of his faith and his lovingness.\n\nIf he is indeed wise he does not bid you enter the house of wisdom, but rather leads you to the threshold of your own mind.\n\nThe astronomer may speak to you of his understanding of space, but he cannot give you his understanding.\n\nThe musician may sing to you of the rhythm which is in all space, but he cannot give you the ear which arrests the rhythm nor the voice that echoes it.",
       "images": [],
-      "audio": {
-        "rec": "04",
-        "start": 663.86,
-        "end": 721.96,
-        "conf": 0.43,
-        "fill": true
-      }
+      "voice": "device"
     },
     {
       "seq": 81,
@@ -989,12 +981,7 @@
       "quality": 4,
       "text": "And he who is versed in the science of numbers can tell of the regions of weight and measure, but he cannot conduct you thither.\n\nFor the vision of one man lends not its wings to another man.\n\nAnd even as each one of you stands alone in God's knowledge, so must each one of you be alone in his knowledge of God and in his understanding of the earth.",
       "images": [],
-      "audio": {
-        "rec": "04",
-        "start": 721.96,
-        "end": 745.52,
-        "conf": 0.99
-      }
+      "voice": "device"
     },
     {
       "seq": 82,
@@ -1090,7 +1077,7 @@
       "images": [],
       "audio": {
         "rec": "05",
-        "start": 330.46,
+        "start": 334.12,
         "end": 380.18,
         "conf": 0.97
       }
@@ -1212,7 +1199,7 @@
       "audio": {
         "rec": "06",
         "start": 34.96,
-        "end": 84.6,
+        "end": 84.56,
         "conf": 0.98
       }
     },
@@ -1338,8 +1325,8 @@
       "audio": {
         "rec": "06",
         "start": 486.64,
-        "end": 543.08,
-        "conf": 0.95
+        "end": 543.1,
+        "conf": 0.96
       }
     },
     {
@@ -1351,9 +1338,9 @@
       "images": [],
       "audio": {
         "rec": "06",
-        "start": 543.88,
-        "end": 576.08,
-        "conf": 0.96
+        "start": 543.86,
+        "end": 576.06,
+        "conf": 0.98
       }
     },
     {
@@ -1365,9 +1352,9 @@
       "images": [],
       "audio": {
         "rec": "06",
-        "start": 586.08,
-        "end": 638.9,
-        "conf": 0.97
+        "start": 586.1,
+        "end": 638.98,
+        "conf": 0.98
       }
     },
     {
@@ -1403,7 +1390,7 @@
       "audio": {
         "rec": "06",
         "start": 640.46,
-        "end": 693.96,
+        "end": 693.98,
         "conf": 0.97
       }
     },
@@ -1547,7 +1534,7 @@
       "audio": {
         "rec": "07",
         "start": 485.42,
-        "end": 541.4,
+        "end": 541.38,
         "conf": 0.98
       }
     },
@@ -1561,8 +1548,8 @@
       "audio": {
         "rec": "07",
         "start": 542.44,
-        "end": 597.14,
-        "conf": 0.98
+        "end": 597.16,
+        "conf": 0.99
       }
     },
     {
@@ -1574,9 +1561,9 @@
       "images": [],
       "audio": {
         "rec": "07",
-        "start": 597.9,
-        "end": 656.22,
-        "conf": 0.95
+        "start": 597.88,
+        "end": 656.24,
+        "conf": 0.97
       }
     },
     {
@@ -1588,9 +1575,9 @@
       "images": [],
       "audio": {
         "rec": "07",
-        "start": 657.58,
+        "start": 657.56,
         "end": 713.36,
-        "conf": 0.97
+        "conf": 0.98
       }
     },
     {
@@ -1602,8 +1589,8 @@
       "images": [],
       "audio": {
         "rec": "07",
-        "start": 714.34,
-        "end": 765.2,
+        "start": 714.32,
+        "end": 765.18,
         "conf": 0.98
       }
     },
@@ -1617,8 +1604,8 @@
       "audio": {
         "rec": "07",
         "start": 766.56,
-        "end": 821.6,
-        "conf": 0.99
+        "end": 821.46,
+        "conf": 0.98
       }
     },
     {
@@ -1630,9 +1617,10 @@
       "images": [],
       "audio": {
         "rec": "07",
-        "start": 823.44,
-        "end": 882.52,
-        "conf": 0.97
+        "start": 821.46,
+        "end": 882.5,
+        "conf": 0.5,
+        "fill": true
       }
     },
     {
@@ -1667,9 +1655,9 @@
       "images": [],
       "audio": {
         "rec": "07",
-        "start": 882.52,
-        "end": 899.5,
-        "conf": 0.93
+        "start": 882.5,
+        "end": 899.48,
+        "conf": 0.98
       }
     }
   ]
