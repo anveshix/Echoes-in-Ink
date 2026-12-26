@@ -50,3 +50,24 @@ test("checkLinks: waits and tries again when a site says too many requests (429)
   const r2 = await checkLinks(["https://a/y.jpg"], always, { parallel: 1, sleep: async () => {} });
   assert.deepEqual([r2[0].ok, r2[0].status], [false, 429]);
 });
+
+test("checkCommonsUrls: asks the Commons API once a batch instead of loading each file", async () => {
+  const { checkCommonsUrls } = await import("../tools/media-check/links.mjs");
+  const calls = [];
+  const fake = async (url) => {
+    calls.push(url);
+    return { ok: true, status: 200, json: async () => ({ query: { normalized: [{ from: "File:Thomson-PP01.jpg", to: "File:Thomson-PP01.jpg" }], pages: {
+      "1": { title: "File:Thomson-PP01.jpg", imageinfo: [{ url: "https://upload.wikimedia.org/wikipedia/commons/1/17/Thomson-PP01.jpg" }] },
+      "2": { title: "File:Moved.jpg", imageinfo: [{ url: "https://upload.wikimedia.org/wikipedia/commons/a/ab/Moved.jpg" }] },
+      "-1": { title: "File:Gone.png", missing: "" },
+    } } }) };
+  };
+  const r = await checkCommonsUrls([
+    "https://upload.wikimedia.org/wikipedia/commons/1/17/Thomson-PP01.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Thomson-PP01.jpg/640px-Thomson-PP01.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/9/99/Moved.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/0/00/Gone.png",
+  ], fake);
+  assert.equal(calls.length, 1);
+  assert.deepEqual(r.map((x) => [x.ok, x.status]), [[true, 200], [true, 200], [false, "wrong path"], [false, "missing on Commons"]]);
+});
