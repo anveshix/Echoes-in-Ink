@@ -48,7 +48,8 @@ jobs:
           status=0
           for id in $ids; do
             echo "::group::Build $id"
-            node tools/book-pipeline/cli.mjs build "$id" || status=1
+            # stop after 40 min so the commit step still saves progress; the next run resumes
+            timeout 40m node tools/book-pipeline/cli.mjs build "$id" || status=1
             echo "::endgroup::"
             if [ -f "public/books/$id/coverage-report.md" ]; then
               cat "public/books/$id/coverage-report.md" >> "$GITHUB_STEP_SUMMARY"

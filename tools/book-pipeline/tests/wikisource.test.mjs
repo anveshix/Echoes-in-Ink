@@ -269,3 +269,45 @@ test("runBuild resumes: keeps downloaded images, removes stale files, fetches on
   assert.equal(fs.existsSync(path.join(outDir, "img/old.png")), false);
   assert.ok(logs.some((l) => /Images: 1 total, 0 downloaded this run/.test(l)));
 });
+
+test("network errors and timeouts are retried, then reported", async () => {
+  let n = 0;
+  const client = createWikisourceClient({
+    site: "s", delayMs: 0, retryBaseMs: 0, maxTries: 3,
+    fetchImpl: async () => { n++; if (n < 3) throw new Error("socket hang up"); return { ok: true, status: 200, json: async () => ({ query: { pages: [{ imageinfo: [{ pagecount: 2 }] }] } }) }; },
+  });
+  assert.equal((await client.pageCount("A.djvu")).pages, 2);
+  const dead = createWikisourceClient({ site: "s", delayMs: 0, retryBaseMs: 0, maxTries: 2, fetchImpl: async () => { throw new Error("timed out"); } });
+  await assert.rejects(dead.pageCount("A.djvu"), /HTTP 0 \(timed out\)/);
+  let m = 0;
+  const res = await politeGet(async () => { m++; if (m === 1) throw new Error("reset"); return { ok: true, status: 200 }; }, "u", { baseMs: 0, delayMs: 0 });
+  assert.equal(res.status, 200);
+  const gone = await politeGet(async () => { throw new Error("reset"); }, "u", { tries: 1, delayMs: 0 });
+  assert.equal(gone.status, 0);
+});
+
+// Unit 4d (Dec 26): a music bed or other file added to the book folder by hand, with its own
+// credits.json entry, survives a rebuild (run 6 had deleted Alice's Fairytale Waltz).
+test("runBuild keeps hand-added files that have a credit entry, with their credit", async () => {
+  const { fetchImpl } = fakeApi();
+  const client = createWikisourceClient({ site: "en.wikisource.org", fetchImpl, delayMs: 0 });
+  const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "book-"));
+  fs.mkdirSync(path.join(outDir, "audio"), { recursive: true });
+  fs.writeFileSync(path.join(outDir, "audio/waltz.mp3"), "music");
+  fs.writeFileSync(path.join(outDir, "audio/uncredited.mp3"), "x");
+  const musicCredit = { path: "audio/waltz.mp3", source: "s", license: "CC BY 3.0", licenseUrl: "u", author: "K", basis: "b" };
+  const gone = { path: "audio/missing.mp3", source: "s", license: "CC0", licenseUrl: "", author: "", basis: "" };
+  fs.writeFileSync(path.join(outDir, "credits.json"), JSON.stringify({ files: [musicCredit, gone] }));
+  const result = await runBuild({ source, client, outDir, fetchImpl, download: { delayMs: 0, baseMs: 0 } });
+  assert.deepEqual(result.errors, []);
+  assert.equal(fs.readFileSync(path.join(outDir, "audio/waltz.mp3"), "utf8"), "music");
+  assert.equal(fs.existsSync(path.join(outDir, "audio/uncredited.mp3")), false);
+  const credits = JSON.parse(fs.readFileSync(path.join(outDir, "credits.json"), "utf8"));
+  assert.deepEqual(credits.files.filter((f) => f.path.startsWith("audio/")), [musicCredit]);
+  assert.ok(credits.files.some((f) => f.path === "img/p0002-1.png"));
+  // a broken credits.json from before is not fatal: nothing extra is kept
+  fs.writeFileSync(path.join(outDir, "credits.json"), "{not json");
+  const again = await runBuild({ source, client, outDir, fetchImpl, download: { delayMs: 0, baseMs: 0 } });
+  assert.deepEqual(again.errors, []);
+  assert.equal(fs.existsSync(path.join(outDir, "audio/waltz.mp3")), false);
+});

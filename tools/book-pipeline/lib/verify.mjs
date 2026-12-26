@@ -10,7 +10,9 @@ const OWN_FILES = /^(book\.json|credits\.json|coverage-report\.md|chapters\/\d+\
  * { book, chapters: [chapter json], credits, files: [{path, bytes}], sourceSha? }
  * -> { errors: string[], warnings: string[], stats }
  */
-export function verifyBook({ book, chapters, credits, files = [], sourceSha }) {
+export function verifyBook({ book, chapters, credits, files, sourceSha }) {
+  const checkFiles = Array.isArray(files);
+  files = files || [];
   const errors = [];
   const warnings = [];
   const pages = chapters.flatMap((c) => c.pages).sort((a, b) => a.seq - b.seq);
@@ -35,8 +37,12 @@ export function verifyBook({ book, chapters, credits, files = [], sourceSha }) {
 
   // 4. Images and credits.
   const credited = new Set((credits?.files || []).map((f) => f.path));
+  const onDisk = new Set(files.map((f) => f.path));
   for (const p of pages) for (const img of p.images || []) {
     if (!credited.has(img.src)) errors.push(`page ${p.seq} image ${img.src} has no credit entry`);
+    else if (checkFiles && !onDisk.has(img.src)) {
+      errors.push(`page ${p.seq} image ${img.src} is not in the book folder (download unfinished)`);
+    }
   }
   for (const c of chapters) {
     if (!(c.pages || []).some((p) => (p.images || []).length)) {
