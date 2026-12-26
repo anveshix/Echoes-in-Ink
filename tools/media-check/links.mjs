@@ -61,3 +61,35 @@ export async function checkLinks(urls, fetchImpl = fetch, { parallel = 2, pause 
   await Promise.all(Array.from({ length: Math.min(parallel, urls.length) }, worker));
   return out;
 }
+
+const COMMONS_FILE = /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?#]+)/;
+export const isCommonsUpload = (u) => COMMONS_FILE.test(u);
+
+/**
+ * Upload links to Wikimedia Commons, checked through the Commons API (50 files a call): the file
+ * must exist and sit at that path. Loading each file would be slow and Wikimedia limits it (429).
+ */
+export async function checkCommonsUrls(urls, fetchImpl = fetch) {
+  const fileOf = (u) => decodeURIComponent(u.match(COMMONS_FILE)[1]).replace(/_/g, " ");
+  const names = [...new Set(urls.map(fileOf))];
+  const info = new Map();
+  for (let i = 0; i < names.length; i += 50) {
+    const batch = names.slice(i, i + 50);
+    const api = "https://commons.wikimedia.org/w/api.php?" + new URLSearchParams({
+      action: "query", format: "json", prop: "imageinfo", iiprop: "url", titles: batch.map((f) => `File:${f}`).join("|"),
+    });
+    const res = await fetchImpl(api, { headers: UA });
+    if (!res.ok) throw new Error(`Commons API answered ${res.status}`);
+    const data = await res.json();
+    for (const page of Object.values(data.query?.pages || {})) {
+      const name = String(page.title).replace(/^File:/, "").replace(/_/g, " ");
+      info.set(name, page.missing !== undefined || !page.imageinfo ? null : page.imageinfo[0].url);
+    }
+  }
+  const same = (a, b) => decodeURIComponent(a) === decodeURIComponent(b);
+  return urls.map((url) => {
+    const real = info.get(fileOf(url));
+    if (!real) return { url, ok: false, status: "missing on Commons" };
+    return same(originalCommonsUrl(url), real.split("?")[0]) ? { url, ok: true, status: 200 } : { url, ok: false, status: "wrong path", real };
+  });
+}
