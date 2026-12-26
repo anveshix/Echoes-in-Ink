@@ -38,6 +38,16 @@ export const LIBRARY_BOOKS: LibraryBookEntry[] = [
     classicId: "06_the_prophet",
   },
   {
+    id: "hound-1902",
+    title: "The Hound of the Baskervilles",
+    author: "Arthur Conan Doyle",
+    year: "1902",
+    pages: 408,
+    coverId: "rose",
+    summary: "The complete 1902 Newnes first edition, page by page, with Sidney Paget's illustrations.",
+    classicId: "02_hound_of_the_baskervilles",
+  },
+  {
     id: "siddhartha-1922",
     title: "Siddhartha",
     author: "Hermann Hesse",
